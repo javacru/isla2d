@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ee42pxjelvxj"]
+
+[ext_resource type="Texture2D" uid="uid://dmeyocnmg3uos" path="res://assets/game/tilesets/tileSet.png" id="1_gi3gl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egw4v"]
+atlas = ExtResource("1_gi3gl")
+region = Rect2(160, 336, 80, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t8sap"]
+size = Vector2(64, 20)
+
+[node name="House red A" type="Sprite2D" unique_id=1666791450]
+y_sort_enabled = true
+position = Vector2(0, -24)
+texture = SubResource("AtlasTexture_egw4v")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=468996614]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1185324569]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_t8sap")

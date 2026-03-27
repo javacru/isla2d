@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://ba0xetmqbehbr"]
+
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="1_3mf1d"]
+[ext_resource type="Texture2D" uid="uid://uypprbcpqg0i" path="res://assets/ui/ui pack/Sprite sheets/UI Settings Buttons.png" id="2_385jo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mohaf"]
+atlas = ExtResource("2_385jo")
+region = Rect2(70, 86, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k74dj"]
+atlas = ExtResource("2_385jo")
+region = Rect2(102, 86, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cepnd"]
+atlas = ExtResource("2_385jo")
+region = Rect2(70, 54, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tlns7"]
+atlas = ExtResource("2_385jo")
+region = Rect2(102, 54, 20, 20)
+
+[node name="TouchControls" type="CanvasLayer" unique_id=179248112]
+
+[node name="Virtual Joystick" parent="." unique_id=581916666 instance=ExtResource("1_3mf1d")]
+offset_left = -1.0
+offset_top = -298.0
+offset_right = 299.0
+offset_bottom = 2.0
+pressed_color = Color(0.9708497, 0, 0.1123526, 1)
+joystick_mode = 1
+action_left = "run_left"
+action_right = "run_right"
+action_up = "run_up"
+action_down = "run_down"
+
+[node name="Control" type="Control" parent="." unique_id=1837145666]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -376.0
+offset_top = -264.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="Control" unique_id=157619936]
+position = Vector2(119.99997, -72.000015)
+scale = Vector2(6.3999977, 6.3999996)
+texture_normal = SubResource("AtlasTexture_mohaf")
+texture_pressed = SubResource("AtlasTexture_k74dj")
+action = "sprint"
+
+[node name="TouchScreenButton2" type="TouchScreenButton" parent="Control" unique_id=1279667044]
+position = Vector2(-7.999962, 55.999992)
+scale = Vector2(6.3999977, 6.4000015)
+texture_normal = SubResource("AtlasTexture_cepnd")
+texture_pressed = SubResource("AtlasTexture_tlns7")
+action = "attack"

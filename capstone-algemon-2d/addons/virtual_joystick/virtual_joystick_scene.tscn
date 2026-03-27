@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dmr0fcamx7t56"]
+
+[ext_resource type="Script" uid="uid://dialhmd22h20v" path="res://addons/virtual_joystick/virtual_joystick.gd" id="1_8x4dy"]
+[ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="3_ettsy"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_aghgs"]
+load_path = "res://.godot/imported/joystick_base_outline.png-1529fbc0a23b5af9e961e1a3d047aa0b.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bity"]
+atlas = ExtResource("3_ettsy")
+region = Rect2(454, 36, 20, 22)
+
+[node name="Virtual Joystick" type="Control" unique_id=632108392]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -308.0
+offset_right = 300.0
+offset_bottom = -8.0
+grow_vertical = 0
+script = ExtResource("1_8x4dy")
+
+[node name="Base" type="TextureRect" parent="." unique_id=1630306537]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(100, 100)
+mouse_force_pass_scroll_events = false
+texture = SubResource("CompressedTexture2D_aghgs")
+stretch_mode = 5
+
+[node name="Tip" type="TextureRect" parent="Base" unique_id=1477803725]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(50, 50)
+texture = SubResource("AtlasTexture_0bity")
+stretch_mode = 5

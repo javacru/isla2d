@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://by41fhhug35ic"]
+
+[ext_resource type="Texture2D" uid="uid://dmeyocnmg3uos" path="res://assets/game/tilesets/tileSet.png" id="1_86uuf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_io7u3"]
+atlas = ExtResource("1_86uuf")
+region = Rect2(212, 400, 40, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dy81s"]
+size = Vector2(32, 20)
+
+[node name="2SmallHouseRed" type="Sprite2D" unique_id=525040224]
+position = Vector2(0, -24)
+texture = SubResource("AtlasTexture_io7u3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=43538864]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=167930902]
+position = Vector2(0, 14)
+shape = SubResource("RectangleShape2D_dy81s")

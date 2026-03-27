@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://dfvkj8d6wdq1p"]
+
+[ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="1_ms88n"]
+[ext_resource type="Script" uid="uid://c6qvck32ustlt" path="res://scenes/ui/ingame_menu.gd" id="1_xpr0l"]
+[ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_aw6v6"]
+
+[sub_resource type="Theme" id="Theme_aw6v6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xpr0l"]
+texture = ExtResource("1_ms88n")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+region_rect = Rect2(293, 5, 38, 38)
+
+[sub_resource type="Theme" id="Theme_nitjr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ro13r"]
+texture = ExtResource("1_ms88n")
+region_rect = Rect2(274, 178, 92, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27ixc"]
+texture = ExtResource("1_ms88n")
+region_rect = Rect2(274, 210, 92, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nitjr"]
+texture = ExtResource("1_ms88n")
+region_rect = Rect2(274, 178, 92, 28)
+
+[sub_resource type="Theme" id="Theme_xpr0l"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0omvc"]
+texture = ExtResource("1_ms88n")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(58, 10, 28, 28)
+
+[node name="menu" type="Control" unique_id=773755214]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xpr0l")
+
+[node name="menuPanel" type="Panel" parent="." unique_id=353385063]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -288.0
+offset_right = 320.0
+offset_bottom = 288.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_aw6v6")
+theme_override_styles/panel = SubResource("StyleBoxTexture_xpr0l")
+
+[node name="LogoutButton" type="Button" parent="menuPanel" unique_id=25010018]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 176.0
+offset_top = 480.0
+offset_right = -168.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_nitjr")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("2_aw6v6")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxTexture_ro13r")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_27ixc")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nitjr")
+text = "Logout"
+
+[node name="LabelCounter" type="Label" parent="menuPanel" unique_id=461275809]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 56.0
+offset_right = -319.0
+offset_bottom = -456.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_xpr0l")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_aw6v6")
+theme_override_font_sizes/font_size = 24
+text = "Algemons Defeated: "
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Counter" type="Label" parent="menuPanel" unique_id=1877104542]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 320.0
+offset_top = 56.0
+offset_right = -64.0
+offset_bottom = -456.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_xpr0l")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("2_aw6v6")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_0omvc")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Save" type="Button" parent="menuPanel" unique_id=1738890915]
+visible = false
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 88.0
+
+[connection signal="pressed" from="menuPanel/LogoutButton" to="." method="_on_logout_button_pressed"]
