@@ -183,7 +183,6 @@ script = ExtResource("1_lvnts")
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_iii5c")
 animation = &"walk"
-frame_progress = 0.44610468
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1300554499]
 script = ExtResource("3_emiti")

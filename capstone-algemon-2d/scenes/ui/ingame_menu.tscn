@@ -121,10 +121,13 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_0omvc")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Save" type="Button" parent="menuPanel" unique_id=1738890915]
-visible = false
+[node name="Reset" type="Button" parent="menuPanel" unique_id=1738890915]
 layout_mode = 0
-offset_right = 80.0
-offset_bottom = 88.0
+offset_left = 136.0
+offset_top = 352.0
+offset_right = 498.0
+offset_bottom = 440.0
+text = "reset save data (for testing only)"
 
 [connection signal="pressed" from="menuPanel/LogoutButton" to="." method="_on_logout_button_pressed"]
+[connection signal="pressed" from="menuPanel/Reset" to="." method="_on_reset_pressed"]

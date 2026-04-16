@@ -7,7 +7,6 @@ func _ready():
 		var player = get_tree().get_first_node_in_group("player")
 		if player:
 			player.global_position = GlobalData.last_position
-	# Hide all previously defeated slimes
 	var slimes = get_tree().get_nodes_in_group("slime")
 	for slime in slimes:
 		for defeated_pos in GlobalData.defeated_slime_positions:
@@ -15,6 +14,12 @@ func _ready():
 				slime.defeat()
 				break
 	call_deferred("_check_defeated_algemons")
+	get_tree().set_auto_accept_quit(false)
+
+func _notification(what):
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		await SaveManager.save()
+		get_tree().quit()
 
 func _check_defeated_algemons():
 	await get_tree().physics_frame

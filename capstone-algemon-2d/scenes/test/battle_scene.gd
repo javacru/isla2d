@@ -79,7 +79,7 @@ func win_battle():
 	await get_tree().create_timer(1.0).timeout
 	GlobalData.slime_defeated = true
 	GlobalData.algemons_defeated += 1
-	SaveManager.save()
+	await SaveManager.save()  # ✅ wait for Firebase to finish
 	get_tree().change_scene_to_file(GlobalData.last_scene)
 
 func lose_battle():
@@ -87,7 +87,7 @@ func lose_battle():
 	label_question.text = "You lost!"
 	await get_tree().create_timer(1.0).timeout
 	GlobalData.slime_defeated = false
-	SaveManager.save()
+	await SaveManager.save()  # ✅ wait for Firebase to finish
 	get_tree().change_scene_to_file(GlobalData.last_scene)
 
 func disable_choices():
