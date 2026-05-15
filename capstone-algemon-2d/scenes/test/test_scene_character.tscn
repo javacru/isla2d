@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://d1vcjxe417suh" path="res://scenes/characters/player/character_body_2d.gd" id="1_17ijs"]
 [ext_resource type="Texture2D" uid="uid://cwf0lc5k2cuj0" path="res://assets/game/characters/character.png" id="2_eq1jr"]
-[ext_resource type="Script" uid="uid://bi1ybe2f3n7y6" path="res://scenes/test/state_machine.gd" id="2_s6dlh"]
-[ext_resource type="Script" uid="uid://curpq8oe6rokj" path="res://scripts/state_machine/idle_state.gd" id="4_qe720"]
-[ext_resource type="Script" uid="uid://bxsoivpyvkpc" path="res://scripts/state_machine/run_state.gd" id="5_fpspp"]
+[ext_resource type="Script" uid="uid://bi1ybe2f3n7y6" path="res://scripts/state_machine/state_machine.gd" id="2_s6dlh"]
+[ext_resource type="Script" uid="uid://curpq8oe6rokj" path="res://scenes/characters/player/idle_state.gd" id="4_qe720"]
+[ext_resource type="Script" uid="uid://bxsoivpyvkpc" path="res://scenes/characters/player/run_state.gd" id="5_fpspp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3q3sh"]
 atlas = ExtResource("2_eq1jr")

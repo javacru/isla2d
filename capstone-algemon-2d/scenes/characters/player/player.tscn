@@ -4,9 +4,75 @@
 [ext_resource type="Script" uid="uid://dllrdcchx8uqm" path="res://scenes/characters/player/player.gd" id="1_qd3e3"]
 [ext_resource type="Script" uid="uid://cwlahu37wvxp0" path="res://scripts/state_machine/node_state_machine.gd" id="3_6avc5"]
 [ext_resource type="Script" uid="uid://dta3v6q0vgjp" path="res://scenes/characters/player/hitbox_component.gd" id="3_mk55u"]
-[ext_resource type="Script" uid="uid://curpq8oe6rokj" path="res://scripts/state_machine/idle_state.gd" id="4_mk55u"]
-[ext_resource type="Script" uid="uid://bxsoivpyvkpc" path="res://scripts/state_machine/run_state.gd" id="5_xuses"]
+[ext_resource type="Script" uid="uid://curpq8oe6rokj" path="res://scenes/characters/player/idle_state.gd" id="4_mk55u"]
+[ext_resource type="Script" uid="uid://bxsoivpyvkpc" path="res://scenes/characters/player/run_state.gd" id="5_xuses"]
 [ext_resource type="AudioStream" uid="uid://df2peypkqo1rv" path="res://assets/audio/sfx_walking.mp3" id="6_6avc5"]
+[ext_resource type="Script" uid="uid://vh0eyc6v1din" path="res://scenes/characters/player/attack_state.gd" id="7_42irl"]
+[ext_resource type="Texture2D" uid="uid://c2vhy0xocgy28" path="res://assets/light.png" id="8_xuses"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nfx3"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hnlq"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d73qs"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6wme"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxwvg"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(96, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2v4cy"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(64, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8rto"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(32, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4gk5"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(0, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0hd7"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpigg"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nt8su"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10pim"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(96, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbtrp"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(0, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_es5sa"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(32, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxlma"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(64, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ieypo"]
+atlas = ExtResource("1_7uws0")
+region = Rect2(96, 160, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t61fv"]
 atlas = ExtResource("1_7uws0")
@@ -90,6 +156,74 @@ region = Rect2(48, 64, 16, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7uws0"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nfx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hnlq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d73qs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6wme")
+}],
+"loop": false,
+"name": &"attack_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxwvg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2v4cy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j8rto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4gk5")
+}],
+"loop": false,
+"name": &"attack_left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0hd7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpigg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nt8su")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10pim")
+}],
+"loop": false,
+"name": &"attack_right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbtrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_es5sa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxlma")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ieypo")
+}],
+"loop": false,
+"name": &"attack_up",
+"speed": 8.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_t61fv")
@@ -204,8 +338,7 @@ script = ExtResource("1_qd3e3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1519461706]
 sprite_frames = SubResource("SpriteFrames_7uws0")
-animation = &"run_down"
-frame_progress = 0.26118535
+animation = &"attack_down"
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1345080120]
 script = ExtResource("3_mk55u")
@@ -233,7 +366,26 @@ script = ExtResource("5_xuses")
 player = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
 
-[node name="walking sound" type="AudioStreamPlayer" parent="." unique_id=1898861084]
+[node name="Attack" type="Node" parent="StateMachine" unique_id=922357915 node_paths=PackedStringArray("player", "animated_sprite_2d")]
+script = ExtResource("7_42irl")
+player = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+
+[node name="walking sound" type="AudioStreamPlayer" parent="." unique_id=1898861084 groups=["sound"]]
 stream = ExtResource("6_6avc5")
-volume_db = 0.8
+volume_db = -3.76
 pitch_scale = 1.5
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2109401884]
+visible = false
+energy = 0.5
+shadow_enabled = true
+texture = ExtResource("8_xuses")
+texture_scale = 0.01
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=665425526]
+zoom = Vector2(5, 5)
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true

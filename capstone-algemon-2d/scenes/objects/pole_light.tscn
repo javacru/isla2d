@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b28xy1u5gf1do"]
+
+[ext_resource type="Texture2D" uid="uid://dmeyocnmg3uos" path="res://assets/game/tilesets/tileSet.png" id="1_qitdp"]
+[ext_resource type="Texture2D" uid="uid://c2vhy0xocgy28" path="res://assets/light.png" id="2_uwmke"]
+[ext_resource type="Script" uid="uid://dc4a3wcw81dxh" path="res://scenes/objects/dynamic_light.gd" id="3_uwmke"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uh3ei"]
+atlas = ExtResource("1_qitdp")
+region = Rect2(260, 114, 8, 32)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_qitdp"]
+a = Vector2(0, -8)
+b = Vector2(0, 5)
+
+[node name="pole light" type="Sprite2D" unique_id=1304189919]
+position = Vector2(0, -8)
+texture = SubResource("AtlasTexture_uh3ei")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=526724038]
+y_sort_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1614334167]
+position = Vector2(0, 8)
+shape = SubResource("SegmentShape2D_qitdp")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=457519557]
+z_index = 2
+energy = 0.4
+texture = ExtResource("2_uwmke")
+texture_scale = 0.6
+script = ExtResource("3_uwmke")

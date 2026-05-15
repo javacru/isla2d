@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b5fwhgmtnp1d3"]
+
+[ext_resource type="Texture2D" uid="uid://dmeyocnmg3uos" path="res://assets/game/tilesets/tileSet.png" id="1_jtw2i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8otba"]
+atlas = ExtResource("1_jtw2i")
+region = Rect2(132, 272, 8, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oi2co"]
+size = Vector2(2, 4)
+
+[node name="mail_box_1" type="Sprite2D" unique_id=1059120049]
+position = Vector2(0, -8)
+texture = SubResource("AtlasTexture_8otba")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=697862164]
+y_sort_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1212446826]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_oi2co")

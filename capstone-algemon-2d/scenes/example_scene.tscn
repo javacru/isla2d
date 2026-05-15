@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dcnuscm216vi5"]
+
+[ext_resource type="Script" uid="uid://bid76vlhc31ga" path="res://example_scene.gd" id="1_p35lr"]
+[ext_resource type="Script" uid="uid://0to2hc8t3nd4" path="res://addons/text_to_speech/text_to_speech_2d.gd" id="2_xvif5"]
+
+[node name="ExampleScene" type="Node2D" unique_id=1786152448]
+script = ExtResource("1_p35lr")
+
+[node name="TextToSpeech1" type="AudioStreamPlayer2D" parent="." unique_id=1831036795]
+script = ExtResource("2_xvif5")
+metadata/_custom_type_script = "uid://0to2hc8t3nd4"
+
+[node name="TextToSpeech2" type="AudioStreamPlayer2D" parent="." unique_id=1036920873]
+script = ExtResource("2_xvif5")
+metadata/_custom_type_script = "uid://0to2hc8t3nd4"

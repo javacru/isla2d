@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bt782h2ybs2ug"]
+
+[ext_resource type="AudioStream" uid="uid://pg5vyosb6fgx" path="res://assets/audio/bg_fantasy.mp3" id="1_jooxx"]
+[ext_resource type="AudioStream" uid="uid://bc6vl3bisv5mv" path="res://assets/audio/island_ambience.mp3" id="2_rnotf"]
+
+[node name="Master" type="Node2D" unique_id=272660444]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=911543087 groups=["music"]]
+stream = ExtResource("1_jooxx")
+autoplay = true
+
+[node name="Sound" type="AudioStreamPlayer" parent="." unique_id=1422095514 groups=["sound"]]
+stream = ExtResource("2_rnotf")
+autoplay = true

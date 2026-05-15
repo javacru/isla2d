@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://da6v7f70ctwme"]
+
+[ext_resource type="Script" uid="uid://cyopmvuf8qmsi" path="res://scenes/Orb.gd" id="1_x580g"]
+[ext_resource type="Texture2D" uid="uid://c2vhy0xocgy28" path="res://assets/light.png" id="2"]
+
+[sub_resource type="CanvasItemMaterial" id="1"]
+light_mode = 1
+
+[sub_resource type="AtlasTexture" id="2"]
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="CanvasItemMaterial" id="3"]
+light_mode = 1
+
+[sub_resource type="Curve" id="4"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.161932, 1), 1.91598, 1.91598, 0, 0, Vector2(0.553977, 0.15625), -1.1541, -1.1541, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="5"]
+curve = SubResource("4")
+
+[sub_resource type="ParticleProcessMaterial" id="6"]
+emission_shape = 1
+emission_sphere_radius = 3.0
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.0
+scale_max = 0.0
+scale_curve = SubResource("5")
+color = Color(0.968627, 0.376471, 0.576471, 1)
+
+[node name="Orb" type="Node2D" unique_id=1959314165]
+script = ExtResource("1_x580g")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=382791793]
+material = SubResource("1")
+texture = SubResource("2")
+
+[node name="Light1" type="PointLight2D" parent="." unique_id=1915909219]
+position = Vector2(-0.820454, -0.520168)
+scale = Vector2(0.586486, 0.588037)
+color = Color(0.8, 0.184314, 0.482353, 1)
+energy = 0.8
+shadow_enabled = true
+shadow_filter = 2
+shadow_filter_smooth = 22.4
+texture = ExtResource("2")
+
+[node name="Light2" type="PointLight2D" parent="." unique_id=1025755795]
+position = Vector2(-0.0758057, -1.5384)
+scale = Vector2(0.428781, 0.428781)
+color = Color(1, 0.321569, 0.466667, 1)
+energy = 0.6
+texture = ExtResource("2")
+
+[node name="AttachedParticles" type="GPUParticles2D" parent="." unique_id=699826376]
+material = SubResource("3")
+position = Vector2(-0.236233, -1.85051)
+amount = 3
+lifetime = 1.5
+process_material = SubResource("6")
+
+[node name="DetachedParticles" type="GPUParticles2D" parent="." unique_id=615233226]
+material = SubResource("3")
+position = Vector2(-0.236233, -1.85051)
+amount = 4
+lifetime = 1.5
+process_material = SubResource("6")

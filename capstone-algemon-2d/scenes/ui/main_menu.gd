@@ -1,0 +1,19 @@
+extends Control
+
+func _ready():
+	TransitionManager.fade_in()
+
+func _on_start_game_pressed() -> void:
+	TransitionManager.fade_to("res://scenes/objects/Maps/Numerina Village/safe_zone.tscn")
+
+func _on_options_pressed() -> void:
+	pass
+
+func _on_logout_pressed() -> void:
+	if Firebase.Auth.auth != null:
+		Firebase.Auth.logout()
+	ProjectSettings.set_setting("user/stay_logged_out", true)
+	var config = ConfigFile.new()
+	config.set_value("auth", "stay_logged_out", true)
+	config.save("user://auth.cfg")
+	TransitionManager.fade_to("res://scenes/ui/authentication.tscn")

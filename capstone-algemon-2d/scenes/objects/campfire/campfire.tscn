@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bm6ctir04oysh"]
+
+[ext_resource type="Texture2D" uid="uid://dycmd5jlkpduo" path="res://assets/game/objects/campfire/campfire_16x16.png" id="1_0iu0s"]
+[ext_resource type="Texture2D" uid="uid://c2vhy0xocgy28" path="res://assets/light.png" id="2_rh0sl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sk4yt"]
+atlas = ExtResource("1_0iu0s")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqtuu"]
+atlas = ExtResource("1_0iu0s")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fyjhv"]
+atlas = ExtResource("1_0iu0s")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdl1i"]
+atlas = ExtResource("1_0iu0s")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_irh8k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sk4yt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqtuu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fyjhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdl1i")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Campfire" type="AnimatedSprite2D" unique_id=368310859]
+y_sort_enabled = true
+sprite_frames = SubResource("SpriteFrames_irh8k")
+autoplay = "default"
+frame_progress = 0.1508822
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=74571337]
+visible = false
+z_index = 2
+energy = 0.5
+shadow_enabled = true
+texture = ExtResource("2_rh0sl")
+texture_scale = 0.6

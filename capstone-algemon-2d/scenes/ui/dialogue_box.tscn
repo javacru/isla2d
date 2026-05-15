@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://cnkbebghl1b13"]
+
+[ext_resource type="Script" uid="uid://bb323duqhkoyb" path="res://scenes/ui/dialogue_box.gd" id="1_4mjmi"]
+[ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="2_daetb"]
+[ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="3_h44io"]
+[ext_resource type="Script" uid="uid://0to2hc8t3nd4" path="res://addons/text_to_speech/text_to_speech_2d.gd" id="4_daetb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ggoq5"]
+texture = ExtResource("2_daetb")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(274, 212, 92, 26)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rdkif"]
+texture = ExtResource("2_daetb")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(106, 106, 28, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nfm5p"]
+texture = ExtResource("2_daetb")
+region_rect = Rect2(836, 132, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bjuha"]
+texture = ExtResource("2_daetb")
+region_rect = Rect2(868, 132, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2c88n"]
+texture = ExtResource("2_daetb")
+region_rect = Rect2(836, 132, 24, 24)
+
+[node name="Dialogue" type="Control" unique_id=1320521097]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4mjmi")
+
+[node name="TextToSpeech2D" type="AudioStreamPlayer2D" parent="." unique_id=1361044703]
+visible = false
+script = ExtResource("4_daetb")
+metadata/_custom_type_script = "uid://0to2hc8t3nd4"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2081797442]
+visible = false
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1071686884]
+z_index = 4
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -296.0
+offset_right = 400.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_ggoq5")
+
+[node name="SpeakerLabel" type="Label" parent="CanvasLayer/Panel" unique_id=1658449858]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 712.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.32024416, 0.32024416, 0.32024413, 1)
+theme_override_fonts/font = ExtResource("3_h44io")
+theme_override_font_sizes/font_size = 24
+text = "Name"
+
+[node name="DialogueLabel" type="Label" parent="CanvasLayer/Panel" unique_id=209393389]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 48.0
+offset_right = 712.0
+offset_bottom = 208.0
+theme_override_fonts/font = ExtResource("3_h44io")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_rdkif")
+text = "Text HERE"
+
+[node name="Button" type="Button" parent="CanvasLayer/Panel" unique_id=436984585]
+layout_mode = 0
+offset_left = 728.0
+offset_top = 8.0
+offset_right = 792.0
+offset_bottom = 72.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_nfm5p")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bjuha")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2c88n")

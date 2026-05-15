@@ -14,7 +14,6 @@ func _ready() -> void:
 	call_deferred("character_setup")
 
 func character_setup() -> void:
-	print("Setup starting for: ", character.name)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	set_movement_target()

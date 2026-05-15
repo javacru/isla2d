@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://dfvkj8d6wdq1p"]
+
+[ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="1_ms88n"]
+[ext_resource type="Script" uid="uid://c6qvck32ustlt" path="res://scenes/ui/ingame_menu.gd" id="1_xpr0l"]
+[ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_aw6v6"]
+[ext_resource type="PackedScene" uid="uid://drhdtinp8kf87" path="res://scenes/ui/options.tscn" id="4_nitjr"]
+
+[sub_resource type="Theme" id="Theme_aw6v6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xpr0l"]
+texture = ExtResource("1_ms88n")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+region_rect = Rect2(293, 5, 38, 38)
+
+[sub_resource type="Theme" id="Theme_nitjr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ro13r"]
+texture = ExtResource("1_ms88n")
+region_rect = Rect2(274, 178, 92, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27ixc"]
+texture = ExtResource("1_ms88n")
+region_rect = Rect2(274, 210, 92, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nitjr"]
+texture = ExtResource("1_ms88n")
+region_rect = Rect2(274, 178, 92, 28)
+
+[node name="menu" type="Control" unique_id=773755214]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xpr0l")
+
+[node name="menuPanel" type="Panel" parent="." unique_id=353385063]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -232.0
+offset_right = 264.0
+offset_bottom = 216.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_aw6v6")
+theme_override_styles/panel = SubResource("StyleBoxTexture_xpr0l")
+
+[node name="Options" type="Button" parent="menuPanel" unique_id=77075526]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 232.0
+offset_right = -8.0
+offset_bottom = -112.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_nitjr")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("2_aw6v6")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxTexture_ro13r")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_27ixc")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nitjr")
+text = "Options"
+
+[node name="LogoutButton" type="Button" parent="menuPanel" unique_id=25010018]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 336.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_nitjr")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("2_aw6v6")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxTexture_ro13r")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_27ixc")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nitjr")
+text = "MAIN MENU"
+
+[node name="Reset" type="Button" parent="menuPanel" unique_id=1738890915]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 464.0
+offset_right = 377.0
+offset_bottom = 552.0
+text = "reset save data (for testing only)"
+
+[node name="Record" type="Button" parent="menuPanel" unique_id=545766763]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 128.0
+offset_right = -8.0
+offset_bottom = -216.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_nitjr")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("2_aw6v6")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxTexture_ro13r")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_27ixc")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nitjr")
+text = "Record"
+
+[node name="Label" type="Label" parent="menuPanel" unique_id=205643962]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 512.0
+offset_bottom = 112.0
+theme_override_fonts/font = ExtResource("2_aw6v6")
+theme_override_font_sizes/font_size = 75
+text = "MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionsPanel" parent="." unique_id=662507121 instance=ExtResource("4_nitjr")]
+layout_mode = 1
+
+[connection signal="pressed" from="menuPanel/Options" to="OptionsPanel" method="_on_options_pressed"]
+[connection signal="pressed" from="menuPanel/LogoutButton" to="." method="_on_logout_button_pressed"]
+[connection signal="pressed" from="menuPanel/Reset" to="." method="_on_reset_pressed"]

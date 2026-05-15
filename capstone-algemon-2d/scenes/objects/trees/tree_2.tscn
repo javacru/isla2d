@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://dl764nyh4teha"]
 
+[ext_resource type="Shader" uid="uid://4iitcpp7dbyc" path="res://scenes/objects/trees/wind_tree.gdshader" id="1_bsneh"]
 [ext_resource type="Texture2D" uid="uid://dmeyocnmg3uos" path="res://assets/game/tilesets/tileSet.png" id="1_y73pa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_abnxr"]
+shader = ExtResource("1_bsneh")
+shader_parameter/wind_strength = 4.0
+shader_parameter/wind_speed = 1.5
+shader_parameter/wind_direction = 1.0
+shader_parameter/sway_start = 0.9
+shader_parameter/leaf_extra = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5xkma"]
 atlas = ExtResource("1_y73pa")
@@ -11,6 +20,7 @@ radius = 7.071068
 
 [node name="Tree 2" type="Sprite2D" unique_id=55693319]
 y_sort_enabled = true
+material = SubResource("ShaderMaterial_abnxr")
 position = Vector2(0, -16)
 texture = SubResource("AtlasTexture_5xkma")
 

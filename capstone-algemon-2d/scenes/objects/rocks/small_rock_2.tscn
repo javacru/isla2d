@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cvw17l2ro7f27"]
+
+[ext_resource type="Texture2D" uid="uid://dmeyocnmg3uos" path="res://assets/game/tilesets/tileSet.png" id="1_4l2be"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sq0ye"]
+atlas = ExtResource("1_4l2be")
+region = Rect2(2, 242, 14, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6qop5"]
+radius = 4.1231055
+
+[node name="small_rock 2" type="Sprite2D" unique_id=1322059446]
+texture = SubResource("AtlasTexture_sq0ye")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1105648587]
+y_sort_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1549465850]
+shape = SubResource("CircleShape2D_6qop5")

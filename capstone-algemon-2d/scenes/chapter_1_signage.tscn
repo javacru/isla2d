@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://jcb57i4rc8dn"]
+
+[ext_resource type="Texture2D" uid="uid://dmeyocnmg3uos" path="res://assets/game/tilesets/tileSet.png" id="1_vo2y4"]
+[ext_resource type="Script" uid="uid://d1hblxqal1pv5" path="res://chapter_1_menu.gd" id="2_utfub"]
+[ext_resource type="PackedScene" uid="uid://b865wli3p2nc4" path="res://scenes/ui/chapter_1_selection.tscn" id="3_a43qw"]
+[ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="4_utfub"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7yenj"]
+atlas = ExtResource("1_vo2y4")
+region = Rect2(4, 212, 24, 28)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ob6ke"]
+radius = 32.24903
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xfn0n"]
+radius = 8.0
+
+[node name="chapter 1" type="Sprite2D" unique_id=1248324585]
+z_index = 3
+y_sort_enabled = true
+position = Vector2(1, -10)
+texture = SubResource("AtlasTexture_7yenj")
+script = ExtResource("2_utfub")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1545259601]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=618600176]
+position = Vector2(-1, 2)
+shape = SubResource("CircleShape2D_ob6ke")
+debug_color = Color(0.97553664, 0.054507703, 0.37964126, 0.41960785)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=536023370]
+y_sort_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1794351324]
+position = Vector2(-1, 2)
+shape = SubResource("CircleShape2D_xfn0n")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1063619263]
+layer = 10
+
+[node name="ChapterLabel" type="Label" parent="CanvasLayer" unique_id=1512789939]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -256.0
+offset_right = 256.0
+offset_bottom = 144.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_utfub")
+theme_override_font_sizes/font_size = 50
+text = "Chapter 1
+Basic operations"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chapter 1 Selection" parent="CanvasLayer" unique_id=1535122929 instance=ExtResource("3_a43qw")]
+visible = false
+offset_left = 1.0
+offset_top = -10.0
+offset_right = 1.0
+offset_bottom = -10.0

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cuwumvtmftye4"]
+
+[ext_resource type="Texture2D" uid="uid://dmeyocnmg3uos" path="res://assets/game/tilesets/tileSet.png" id="1_i55xt"]
+[ext_resource type="Script" uid="uid://dxq2nsrq2cpb6" path="res://scenes/objects/signage/spawn_algemon_signange.gd" id="2_pkhqo"]
+[ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="3_5xplm"]
+[ext_resource type="Script" uid="uid://2rrk4tg1wap7" path="res://scenes/objects/signage/area_2d.gd" id="3_ifbr2"]
+[ext_resource type="PackedScene" uid="uid://ca4vvvh4et4sa" path="res://scenes/characters/algemon/addling.tscn" id="3_lepjv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lif8y"]
+atlas = ExtResource("1_i55xt")
+region = Rect2(128, 208, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qfbuo"]
+size = Vector2(2, 4)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pkhqo"]
+
+[node name="Spawn_alg" type="Sprite2D" unique_id=803448549]
+y_sort_enabled = true
+position = Vector2(0, -8)
+texture = SubResource("AtlasTexture_lif8y")
+script = ExtResource("2_pkhqo")
+algemon_scenes = Array[PackedScene]([ExtResource("3_lepjv")])
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=862943983]
+y_sort_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=858224564]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_qfbuo")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2094651908]
+script = ExtResource("3_ifbr2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=845761835]
+shape = SubResource("CircleShape2D_pkhqo")
+debug_color = Color(0.6623389, 0.4912129, 0.42064804, 0.41960785)
+
+[node name="InteractLabel" type="Label" parent="." unique_id=389313535]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -121.0
+offset_top = 24.0
+offset_right = 106.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_5xplm")
+text = "Start Challenge
+"
+horizontal_alignment = 1

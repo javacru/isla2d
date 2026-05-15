@@ -1,17 +1,16 @@
 extends Control
-
 func _ready():
 	Firebase.Auth.login_succeeded.connect(on_login_succeeded)
 	Firebase.Auth.signup_succeeded.connect(on_signup_succeeded)
 	Firebase.Auth.login_failed.connect(on_login_failed)
 	Firebase.Auth.signup_failed.connect(on_signup_failed)
-	
+
 	var config = ConfigFile.new()
 	if config.load("user://auth.cfg") == OK:
 		if config.get_value("auth", "stay_logged_out", false):
 			$CanvasLayer/VBoxContainer2/StatesLabel.text = "Please log in"
 			return
-	
+
 	if Firebase.Auth.check_auth_file():
 		$CanvasLayer/VBoxContainer2/StatesLabel.text = "Logged in"
 		# Wait for login_succeeded signal to fire which will handle load_save
@@ -21,19 +20,16 @@ func _ready():
 		var token = Firebase.Auth.get_token_from_url(provider)
 		if token:
 			Firebase.Auth.login_with_oauth(token, provider)
-
 func _on_login_button_pressed():
 	var email = $CanvasLayer/VBoxContainer/EmailLineEdit.text
 	var password = $CanvasLayer/VBoxContainer/PasswordLineEdit.text
 	Firebase.Auth.login_with_email_and_password(email, password)
 	$CanvasLayer/VBoxContainer2/StatesLabel.text = "Logging in"
-
 func _on_signup_button_pressed():
 	var email = $CanvasLayer/VBoxContainer/EmailLineEdit.text
 	var password = $CanvasLayer/VBoxContainer/PasswordLineEdit.text
 	Firebase.Auth.signup_with_email_and_password(email, password)
 	$CanvasLayer/VBoxContainer2/StatesLabel.text = "Signing up"
-
 func on_login_succeeded(auth):
 	print("Login succeeded: ", auth)
 	$CanvasLayer/VBoxContainer2/StatesLabel.text = "Login success!"
@@ -42,8 +38,8 @@ func on_login_succeeded(auth):
 	config.set_value("auth", "stay_logged_out", false)
 	config.save("user://auth.cfg")
 	await SaveManager.load_save()
-	get_tree().change_scene_to_file("res://scenes/safe_zone.tscn")
-	
+	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+
 func on_signup_succeeded(auth):
 	print("Signup succeeded: ", auth)
 	$CanvasLayer/VBoxContainer2/StatesLabel.text = "Sign up success!"
@@ -53,17 +49,15 @@ func on_signup_succeeded(auth):
 	config.save("user://auth.cfg")
 	await SaveManager.load_save()
 	get_tree().change_scene_to_file("res://scenes/safe_zone.tscn")
-
 func on_login_failed(error_code, message):
 	print(error_code)
 	print(message)
 	$CanvasLayer/VBoxContainer2/StatesLabel.text = "Login failed. Error: %s" % message
-	
+
 func on_signup_failed(error_code, message):
 	print(error_code)
 	print(message)
 	$CanvasLayer/VBoxContainer2/StatesLabel.text = "Sign up failed. Error: %s" % message
-
 func _on_sign_in_google_button_pressed():
 	var provider: AuthProvider = Firebase.Auth.get_GoogleProvider()
 	if OS.get_name() == "Web":

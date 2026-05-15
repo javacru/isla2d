@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://6gmwwj34tbkj"]
+
+[ext_resource type="Texture2D" uid="uid://dmeyocnmg3uos" path="res://assets/game/tilesets/tileSet.png" id="1_d4uul"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvkye"]
+atlas = ExtResource("1_d4uul")
+region = Rect2(112, 210, 16, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4uul"]
+size = Vector2(2, 11)
+
+[node name="signage_4" type="Sprite2D" unique_id=1975186104]
+position = Vector2(0, -14)
+texture = SubResource("AtlasTexture_gvkye")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1173803394]
+y_sort_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1864391754]
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_d4uul")

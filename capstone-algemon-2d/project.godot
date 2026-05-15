@@ -10,16 +10,23 @@ config_version=5
 
 [application]
 
-config/name="Capstone_Algemon_2D"
+config/name="Algemon"
+config/description="A 2D Island adventure game for enchancing Math skills"
+config/version="1.2"
 run/main_scene="uid://cemcg2gwr6djd"
 config/features=PackedStringArray("4.6", "Mobile")
-config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://ev2blngv2337"
 
 [autoload]
 
 Firebase="*uid://cvb26atjckwlq"
 GlobalData="*uid://by3a17e143kq5"
 SaveManager="*uid://b248yd65ww7lo"
+DialogueUI="uid://cnkbebghl1b13"
+TransitionManager="*uid://qawur20qmn05"
 
 [display]
 
@@ -46,6 +53,10 @@ folder_colors={
 "res://shader/": "pink",
 "res://tilesets/": "teal"
 }
+
+[global_group]
+
+sound=""
 
 [input]
 
@@ -80,12 +91,17 @@ sprint={
 ]
 }
 
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
 textures/vram_compression/import_etc2_astc=true

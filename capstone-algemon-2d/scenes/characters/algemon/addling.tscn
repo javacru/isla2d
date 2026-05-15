@@ -49,6 +49,46 @@ region = Rect2(256, 165, 32, 33)
 atlas = ExtResource("2_ucaj0")
 region = Rect2(288, 165, 32, 33)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucaj0"]
+atlas = ExtResource("2_ucaj0")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yr7sx"]
+atlas = ExtResource("2_ucaj0")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2t0jq"]
+atlas = ExtResource("2_ucaj0")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0sosd"]
+atlas = ExtResource("2_ucaj0")
+region = Rect2(96, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gd61p"]
+atlas = ExtResource("2_ucaj0")
+region = Rect2(128, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hg2uq"]
+atlas = ExtResource("2_ucaj0")
+region = Rect2(160, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qc7qg"]
+atlas = ExtResource("2_ucaj0")
+region = Rect2(192, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kv6vu"]
+atlas = ExtResource("2_ucaj0")
+region = Rect2(224, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6bjx"]
+atlas = ExtResource("2_ucaj0")
+region = Rect2(256, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6n50q"]
+atlas = ExtResource("2_ucaj0")
+region = Rect2(288, 192, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_j6100"]
 atlas = ExtResource("2_ucaj0")
 region = Rect2(0, 231, 32, 33)
@@ -128,6 +168,41 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_ucaj0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yr7sx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2t0jq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0sosd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gd61p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hg2uq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qc7qg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kv6vu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6bjx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6n50q")
+}],
+"loop": true,
+"name": &"rolling",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_j6100")
 }, {
 "duration": 1.0,
@@ -168,7 +243,7 @@ radius = 12.0415945
 [sub_resource type="Theme" id="Theme_o4qpb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qc7qg"]
-radius = 100.0
+radius = 30.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ucaj0"]
 radius = 7.0
@@ -182,8 +257,7 @@ script = ExtResource("1_6fo0o")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1767515383]
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_iii5c")
-animation = &"walk"
-frame_progress = 0.44610468
+animation = &"idle"
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1300554499]
 script = ExtResource("3_yr7sx")

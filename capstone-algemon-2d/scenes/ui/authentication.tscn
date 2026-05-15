@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://dw13rjjtwslcc" path="res://scenes/ui/authentication.gd" id="1_ueri0"]
 [ext_resource type="AudioStream" uid="uid://di1hn1nh5x0qw" path="res://assets/audio/Kevin MacLeod - Pixelland  NO COPYRIGHT 8-bit Music.mp3" id="2_dipeu"]
 [ext_resource type="TileSet" uid="uid://ct62fta7olbbk" path="res://tilesets/game.tres" id="2_wm7le"]
-[ext_resource type="Texture2D" uid="uid://b08ktybxyanqg" path="res://assets/Algemon logo.png" id="3_emfw7"]
 [ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="4_4djj1"]
+[ext_resource type="Texture2D" uid="uid://d2q104o00fmda" path="res://assets/I.S.L.A..png" id="4_dipeu"]
 [ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="6_pctey"]
 
 [sub_resource type="Theme" id="Theme_4djj1"]
@@ -122,9 +122,9 @@ tile_map_data = PackedByteArray("AAA4ACAAAAAGAAUAAAA4AB8AAAAFAAUAAAA4AB4AAAAHAAU
 tile_set = ExtResource("2_wm7le")
 
 [node name="AlgemonLogo" type="Sprite2D" parent="CanvasLayer/VBoxContainer" unique_id=2125606318]
-position = Vector2(127.999985, 55.999996)
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("3_emfw7")
+position = Vector2(127.999985, 51.999996)
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("4_dipeu")
 
 [node name="EmailLineEdit" type="LineEdit" parent="CanvasLayer/VBoxContainer" unique_id=303922523]
 layout_mode = 2

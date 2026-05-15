@@ -1,37 +1,53 @@
 extends Control
 
-@onready var counter = $menuPanel/Counter
+@onready var options_panel = $OptionsPanel
+@onready var logout_button = $menuPanel/LogoutButton
+@onready var return_button = $menuPanel/ReturnButton
 
 func _ready():
 	visible = false
-	counter.text = str(GlobalData.algemons_defeated)
+	options_panel.visible = false
+	$menuPanel/Options.pressed.connect(_on_options_pressed)
+	_update_menu_buttons()
+
+func _update_menu_buttons():
+	var in_safe_zone = GlobalData.current_island == "numerina"
+	logout_button.visible = in_safe_zone
+	return_button.visible = not in_safe_zone
 
 func _on_menu_button_pressed() -> void:
 	visible = !visible
-	counter.text = str(GlobalData.algemons_defeated)
+	if not visible:
+		options_panel.visible = false
+	else:
+		_update_menu_buttons()
+
+func _on_options_pressed() -> void:
+	options_panel.visible = !options_panel.visible
 
 func _on_logout_button_pressed():
-	if Firebase.Auth.auth != null:
-		Firebase.Auth.logout()
-	
-	ProjectSettings.set_setting("user/stay_logged_out", true)
-	var config = ConfigFile.new()
-	config.set_value("auth", "stay_logged_out", true)
-	config.save("user://auth.cfg")
-	
-	get_tree().change_scene_to_file("res://scenes/ui/authentication.tscn")
-	
+	TransitionManager.fade_to("res://scenes/ui/main_menu.tscn")
+
+func _on_return_button_pressed():
+	TransitionManager.fade_to("res://scenes/objects/Maps/Numerina Village/safe_zone.tscn")
+
 func _on_reset_pressed() -> void:
 	SaveManager.delete_save()
 	GlobalData.last_scene = ""
 	GlobalData.last_position = Vector2.ZERO
-	GlobalData.slime_position = Vector2.ZERO
-	GlobalData.slime_defeated = false
-	GlobalData.defeated_slime_positions = []
+	GlobalData.algemon_position = Vector2.ZERO
+	GlobalData.algemon_defeated = false
+	GlobalData.defeated_algemon_positions = []
 	GlobalData.battle_file = ""
 	GlobalData.algemon_states = {}
+	GlobalData.algemon_id = []
+	GlobalData.algemon_defeated_count = 0
+	GlobalData.algemon_path = ""
 	GlobalData.defeated_algemon_ids = []
-	GlobalData.algemons_defeated = 0
-	GlobalData.slime_path = ""
-	counter.text = str(GlobalData.algemons_defeated)
-	get_tree().change_scene_to_file("res://scenes/safe_zone.tscn")
+	GlobalData.defeated_slime_positions = []
+	GlobalData.current_island = "numerina"
+	GlobalData.signage_survivors = {}
+	GlobalData.sound_volume = 1.0
+	GlobalData.music_volume = 1.0
+	GlobalData.tts_enabled = true
+	TransitionManager.fade_to("res://scenes/objects/Maps/Numerina Village/safe_zone.tscn")
