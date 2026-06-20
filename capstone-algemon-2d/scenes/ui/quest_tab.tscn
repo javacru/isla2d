@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://jti2gcycggoe"]
+
+[ext_resource type="Script" uid="uid://b82a7pmrsyv57" path="res://scenes/ui/quest.gd" id="1_6mkyl"]
+[ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_dqwn3"]
+[ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="3_mscef"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lm5b4"]
+texture = ExtResource("3_mscef")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+region_rect = Rect2(152, 104, 32, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_se4yl"]
+texture = ExtResource("3_mscef")
+region_rect = Rect2(550, 244, 18, 22)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j2y0v"]
+texture = ExtResource("3_mscef")
+region_rect = Rect2(582, 244, 18, 22)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y8ux0"]
+texture = ExtResource("3_mscef")
+region_rect = Rect2(550, 244, 18, 22)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g1rgr"]
+texture = ExtResource("3_mscef")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(292, 52, 40, 40)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dagi2"]
+texture = ExtResource("3_mscef")
+texture_margin_left = 4.0
+texture_margin_top = 12.0
+texture_margin_right = 4.0
+texture_margin_bottom = 10.0
+region_rect = Rect2(578, 168, 28, 16)
+
+[node name="Quest" type="Control" unique_id=326816747]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_6mkyl")
+
+[node name="TaskLabel" type="Label" parent="." unique_id=1356779998]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 184.0
+offset_right = 112.0
+offset_bottom = 234.0
+theme_override_fonts/font = ExtResource("2_dqwn3")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxTexture_lm5b4")
+text = "Task"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RevealQuestButton" type="Button" parent="." unique_id=308180100]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 184.0
+offset_right = 192.0
+offset_bottom = 232.0
+scale = Vector2(-1, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_se4yl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_j2y0v")
+theme_override_styles/hover = SubResource("StyleBoxTexture_y8ux0")
+
+[node name="QuestPanel" type="Panel" parent="." unique_id=620199904]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 160.0
+offset_right = 288.0
+offset_bottom = 424.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_g1rgr")
+
+[node name="EasyCountLabel" type="Label" parent="QuestPanel" unique_id=726325645]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 88.0
+offset_right = 224.0
+offset_bottom = 136.0
+theme_override_fonts/font = ExtResource("2_dqwn3")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_dagi2")
+text = "EASY: 1"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="MediumCountLabel" type="Label" parent="QuestPanel" unique_id=849760478]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 144.0
+offset_right = 224.0
+offset_bottom = 192.0
+theme_override_fonts/font = ExtResource("2_dqwn3")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_dagi2")
+text = "MEDIUM: "
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="HardCountLabel" type="Label" parent="QuestPanel" unique_id=330431174]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 200.0
+offset_right = 224.0
+offset_bottom = 248.0
+theme_override_fonts/font = ExtResource("2_dqwn3")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_dagi2")
+text = "HARD: "
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="EasyNameLabel" type="Label" parent="QuestPanel" unique_id=1959742007]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 88.0
+offset_right = 112.0
+offset_bottom = 136.0
+theme_override_fonts/font = ExtResource("2_dqwn3")
+theme_override_font_sizes/font_size = 25
+text = "EASY"
+vertical_alignment = 1
+
+[node name="MediumNameLabel" type="Label" parent="QuestPanel" unique_id=1791104779]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 144.0
+offset_right = 112.0
+offset_bottom = 192.0
+theme_override_fonts/font = ExtResource("2_dqwn3")
+theme_override_font_sizes/font_size = 25
+text = "Medium"
+vertical_alignment = 1
+
+[node name="HardNameLabel" type="Label" parent="QuestPanel" unique_id=1211538080]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 200.0
+offset_right = 112.0
+offset_bottom = 248.0
+theme_override_fonts/font = ExtResource("2_dqwn3")
+theme_override_font_sizes/font_size = 25
+text = "HARD"
+vertical_alignment = 1
+
+[node name="DefeatAlgemonsLabel" type="Label" parent="QuestPanel" unique_id=579489761]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 16.0
+offset_right = 208.0
+offset_bottom = 73.0
+theme_override_fonts/font = ExtResource("2_dqwn3")
+theme_override_font_sizes/font_size = 35
+text = "DEFEAT 
+ALGEMONS!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="HideQuestButton" type="Button" parent="QuestPanel" unique_id=983848866]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 24.0
+offset_right = 248.0
+offset_bottom = 72.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_se4yl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_j2y0v")
+theme_override_styles/hover = SubResource("StyleBoxTexture_y8ux0")
+
+[connection signal="pressed" from="RevealQuestButton" to="." method="_on_reveal_quest_button_pressed"]
+[connection signal="pressed" from="QuestPanel/HideQuestButton" to="." method="_on_hide_quest_button_pressed"]

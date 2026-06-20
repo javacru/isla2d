@@ -1,0 +1,22 @@
+[
+	{ "question": "2 × 2 = ?",   "choices": ["4", "6", "2"],    "correct": 0 },
+	{ "question": "3 × 3 = ?",   "choices": ["12", "9", "6"],   "correct": 1 },
+	{ "question": "4 × 2 = ?",   "choices": ["8", "6", "10"],   "correct": 0 },
+	{ "question": "5 × 2 = ?",   "choices": ["12", "10", "8"],  "correct": 1 },
+	{ "question": "6 × 2 = ?",   "choices": ["14", "12", "10"], "correct": 1 },
+	{ "question": "3 × 4 = ?",   "choices": ["11", "12", "10"], "correct": 1 },
+	{ "question": "5 × 3 = ?",   "choices": ["13", "14", "15"], "correct": 2 },
+	{ "question": "4 × 4 = ?",   "choices": ["16", "14", "18"], "correct": 0 },
+	{ "question": "6 × 3 = ?",   "choices": ["20", "18", "16"], "correct": 1 },
+	{ "question": "7 × 2 = ?",   "choices": ["16", "12", "14"], "correct": 2 },
+	{ "question": "8 × 2 = ?",   "choices": ["16", "14", "18"], "correct": 0 },
+	{ "question": "9 × 2 = ?",   "choices": ["20", "18", "16"], "correct": 1 },
+	{ "question": "3 × 5 = ?",   "choices": ["15", "10", "12"], "correct": 0 },
+	{ "question": "4 × 5 = ?",   "choices": ["18", "20", "22"], "correct": 1 },
+	{ "question": "6 × 4 = ?",   "choices": ["24", "22", "26"], "correct": 0 },
+	{ "question": "7 × 3 = ?",   "choices": ["20", "21", "19"], "correct": 1 },
+	{ "question": "8 × 3 = ?",   "choices": ["24", "26", "22"], "correct": 0 },
+	{ "question": "9 × 3 = ?",   "choices": ["27", "25", "24"], "correct": 0 },
+	{ "question": "5 × 5 = ?",   "choices": ["20", "25", "30"], "correct": 1 },
+	{ "question": "10 × 2 = ?",  "choices": ["18", "22", "20"], "correct": 2 }
+]

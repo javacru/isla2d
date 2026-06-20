@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://c6id1psp3f2su"]
+
+[ext_resource type="Script" uid="uid://cajos4gjbj1tn" path="res://scenes/ui/chapter 1/addition_zones/text_handler.gd" id="2_tohrr"]
+[ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="3_3m83i"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wnabm"]
+load_path = "res://.godot/imported/tileSet.png-a69ce6558ea54cb4a44fd4555a771d26.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50a88"]
+atlas = SubResource("CompressedTexture2D_wnabm")
+region = Rect2(128, 224, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xlvfj"]
+radius = 64.0
+
+[node name="Zone 2" type="Sprite2D" unique_id=1568840670]
+position = Vector2(0, -8)
+texture = SubResource("AtlasTexture_50a88")
+script = ExtResource("2_tohrr")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=546092119]
+z_index = 3
+y_sort_enabled = true
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=69434164]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_xlvfj")
+debug_color = Color(0.6143243, 0.5374973, 1.92523e-07, 0.41960785)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1202588499]
+
+[node name="ZoneLabel" type="Label" parent="CanvasLayer" unique_id=1757999368]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -328.0
+offset_top = 72.0
+offset_right = 326.0
+offset_bottom = 168.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_3m83i")
+theme_override_font_sizes/font_size = 70
+text = "Level 2  Zone
+-Medium-"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -2,12 +2,12 @@ extends Control
 
 func _ready():
 	TransitionManager.fade_in()
-
+	$Options.visible = false
 func _on_start_game_pressed() -> void:
 	TransitionManager.fade_to("res://scenes/objects/Maps/Numerina Village/safe_zone.tscn")
 
 func _on_options_pressed() -> void:
-	pass
+	$Options.visible = true
 
 func _on_logout_pressed() -> void:
 	if Firebase.Auth.auth != null:

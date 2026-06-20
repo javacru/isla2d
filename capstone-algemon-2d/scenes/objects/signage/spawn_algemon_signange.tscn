@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dxq2nsrq2cpb6" path="res://scenes/objects/signage/spawn_algemon_signange.gd" id="2_pkhqo"]
 [ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="3_5xplm"]
 [ext_resource type="Script" uid="uid://2rrk4tg1wap7" path="res://scenes/objects/signage/area_2d.gd" id="3_ifbr2"]
-[ext_resource type="PackedScene" uid="uid://ca4vvvh4et4sa" path="res://scenes/characters/algemon/addling.tscn" id="3_lepjv"]
+[ext_resource type="PackedScene" uid="uid://ca4vvvh4et4sa" path="res://scenes/characters/algemon/addition/easy/easy_addling.tscn" id="3_lepjv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lif8y"]
 atlas = ExtResource("1_i55xt")
@@ -49,6 +49,6 @@ offset_bottom = 55.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_5xplm")
-text = "Start Challenge
+text = "Start Trial
 "
 horizontal_alignment = 1

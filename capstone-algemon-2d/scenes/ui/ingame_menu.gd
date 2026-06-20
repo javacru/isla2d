@@ -49,5 +49,14 @@ func _on_reset_pressed() -> void:
 	GlobalData.signage_survivors = {}
 	GlobalData.sound_volume = 1.0
 	GlobalData.music_volume = 1.0
-	GlobalData.tts_enabled = true
+	GlobalData.apply_audio_settings()
+	GlobalData.current_quest = {}
+	GlobalData.completed_quests = {}
+	GlobalData.island_correct_answers = 0
+	GlobalData.island_total_questions = 0
+	GlobalData.island_hints_used = 0
+	GlobalData.island_timeouts = 0
+	GlobalData.island_time_taken = 0.0
+	GlobalData.island_stars = 0
+	GlobalData.island_time = 0.0
 	TransitionManager.fade_to("res://scenes/objects/Maps/Numerina Village/safe_zone.tscn")

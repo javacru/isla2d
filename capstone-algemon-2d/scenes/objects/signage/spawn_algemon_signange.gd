@@ -59,12 +59,10 @@ func _start_dialogue():
 
 func _spawn_algemons():
 	if algemon_scenes.is_empty():
-		print("No algemon scenes assigned!")
 		return
 
 	var nav_region = get_tree().get_first_node_in_group("nav_area")
 	if nav_region == null:
-		print("No NavigationRegion2D found!")
 		return
 
 	spawned_algemons.clear()
@@ -82,9 +80,6 @@ func _spawn_algemons():
 			"position": algemon.global_position,
 			"spawn_name": algemon.name
 		})
-		print("Spawned: ", algemon.name)
-
-	print("Total spawned: ", spawned_algemons.size())
 	GlobalData.signage_survivors[signage_id] = survivors
 	spawned = true
 	$InteractLabel.visible = false

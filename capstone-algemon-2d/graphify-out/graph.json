@@ -1,0 +1,171 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "easy_addition.json",
+      "file_type": "code",
+      "source_file": "addition/easy_addition.json",
+      "source_location": "L1",
+      "id": "addition_easy_addition_json",
+      "community": 0,
+      "norm_label": "easy_addition.json"
+    },
+    {
+      "label": "hard_addition.json",
+      "file_type": "code",
+      "source_file": "addition/hard_addition.json",
+      "source_location": "L1",
+      "id": "addition_hard_addition_json",
+      "community": 1,
+      "norm_label": "hard_addition.json"
+    },
+    {
+      "label": "medium_addition.json",
+      "file_type": "code",
+      "source_file": "addition/medium_addition.json",
+      "source_location": "L1",
+      "id": "addition_medium_addition_json",
+      "community": 2,
+      "norm_label": "medium_addition.json"
+    },
+    {
+      "label": "easy_division.json",
+      "file_type": "code",
+      "source_file": "division/easy_division.json",
+      "source_location": "L1",
+      "id": "division_easy_division_json",
+      "community": 3,
+      "norm_label": "easy_division.json"
+    },
+    {
+      "label": "hard_division.json",
+      "file_type": "code",
+      "source_file": "division/hard_division.json",
+      "source_location": "L1",
+      "id": "division_hard_division_json",
+      "community": 4,
+      "norm_label": "hard_division.json"
+    },
+    {
+      "label": "medium_division.json",
+      "file_type": "code",
+      "source_file": "division/medium_division.json",
+      "source_location": "L1",
+      "id": "division_medium_division_json",
+      "community": 5,
+      "norm_label": "medium_division.json"
+    },
+    {
+      "label": "easy_fractions.json",
+      "file_type": "code",
+      "source_file": "fractions/easy_fractions.json",
+      "source_location": "L1",
+      "id": "fractions_easy_fractions_json",
+      "community": 6,
+      "norm_label": "easy_fractions.json"
+    },
+    {
+      "label": "hard_fractions.json",
+      "file_type": "code",
+      "source_file": "fractions/hard_fractions.json",
+      "source_location": "L1",
+      "id": "fractions_hard_fractions_json",
+      "community": 7,
+      "norm_label": "hard_fractions.json"
+    },
+    {
+      "label": "medium_fractions.json",
+      "file_type": "code",
+      "source_file": "fractions/medium_fractions.json",
+      "source_location": "L1",
+      "id": "fractions_medium_fractions_json",
+      "community": 8,
+      "norm_label": "medium_fractions.json"
+    },
+    {
+      "label": "easy_geometry.json",
+      "file_type": "code",
+      "source_file": "geometry/easy_geometry.json",
+      "source_location": "L1",
+      "id": "geometry_easy_geometry_json",
+      "community": 9,
+      "norm_label": "easy_geometry.json"
+    },
+    {
+      "label": "hard_geometry.json",
+      "file_type": "code",
+      "source_file": "geometry/hard_geometry.json",
+      "source_location": "L1",
+      "id": "geometry_hard_geometry_json",
+      "community": 10,
+      "norm_label": "hard_geometry.json"
+    },
+    {
+      "label": "medium_geometry.json",
+      "file_type": "code",
+      "source_file": "geometry/medium_geometry.json",
+      "source_location": "L1",
+      "id": "geometry_medium_geometry_json",
+      "community": 11,
+      "norm_label": "medium_geometry.json"
+    },
+    {
+      "label": "easy_multiplication.json",
+      "file_type": "code",
+      "source_file": "multiplication/easy_multiplication.json",
+      "source_location": "L1",
+      "id": "multiplication_easy_multiplication_json",
+      "community": 12,
+      "norm_label": "easy_multiplication.json"
+    },
+    {
+      "label": "hard_multiplication.json",
+      "file_type": "code",
+      "source_file": "multiplication/hard_multiplication.json",
+      "source_location": "L1",
+      "id": "multiplication_hard_multiplication_json",
+      "community": 13,
+      "norm_label": "hard_multiplication.json"
+    },
+    {
+      "label": "medium_multiplication.json",
+      "file_type": "code",
+      "source_file": "multiplication/medium_multiplication.json",
+      "source_location": "L1",
+      "id": "multiplication_medium_multiplication_json",
+      "community": 14,
+      "norm_label": "medium_multiplication.json"
+    },
+    {
+      "label": "easy_subtraction.json",
+      "file_type": "code",
+      "source_file": "subtraction/easy_subtraction.json",
+      "source_location": "L1",
+      "id": "subtraction_easy_subtraction_json",
+      "community": 15,
+      "norm_label": "easy_subtraction.json"
+    },
+    {
+      "label": "hard_subtraction.json",
+      "file_type": "code",
+      "source_file": "subtraction/hard_subtraction.json",
+      "source_location": "L1",
+      "id": "subtraction_hard_subtraction_json",
+      "community": 16,
+      "norm_label": "hard_subtraction.json"
+    },
+    {
+      "label": "medium_subtraction.json",
+      "file_type": "code",
+      "source_file": "subtraction/medium_subtraction.json",
+      "source_location": "L1",
+      "id": "subtraction_medium_subtraction_json",
+      "community": 17,
+      "norm_label": "medium_subtraction.json"
+    }
+  ],
+  "links": [],
+  "hyperedges": []
+}

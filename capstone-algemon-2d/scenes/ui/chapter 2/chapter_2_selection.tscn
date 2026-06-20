@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://dm6bn4o4rr1vx"]
+
+[ext_resource type="Script" uid="uid://cuc1yjpoc82yt" path="res://scenes/ui/chapter 2/chapter_2_selection.gd" id="1_pgpir"]
+[ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="2_rhrbr"]
+[ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="3_7b0ut"]
+
+[sub_resource type="Theme" id="Theme_gcywn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nea4x"]
+texture = ExtResource("2_rhrbr")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+region_rect = Rect2(293, 5, 38, 38)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ufxjl"]
+texture = ExtResource("2_rhrbr")
+region_rect = Rect2(836, 132, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wjpfq"]
+texture = ExtResource("2_rhrbr")
+region_rect = Rect2(868, 134, 24, 22)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nj5tw"]
+texture = ExtResource("2_rhrbr")
+region_rect = Rect2(836, 132, 24, 24)
+
+[sub_resource type="Theme" id="Theme_lnhrm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e3fxb"]
+texture = ExtResource("2_rhrbr")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(274, 178, 92, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p865b"]
+texture = ExtResource("2_rhrbr")
+texture_margin_left = 6.0
+texture_margin_top = 8.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(274, 208, 92, 30)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c4xcg"]
+texture = ExtResource("2_rhrbr")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(274, 178, 92, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lmft7"]
+texture = ExtResource("2_rhrbr")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(10, 154, 28, 30)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4tgme"]
+texture = ExtResource("2_rhrbr")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(106, 154, 28, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gcywn"]
+texture = ExtResource("2_rhrbr")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(58, 154, 28, 28)
+
+[node name="Chapter 2 Selection" type="Control" unique_id=1535122929]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pgpir")
+
+[node name="chapterPanel" type="Panel" parent="." unique_id=47758936]
+z_index = 10
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -296.0
+offset_right = 576.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_gcywn")
+theme_override_styles/panel = SubResource("StyleBoxTexture_nea4x")
+
+[node name="ChapterLabel" type="Label" parent="chapterPanel" unique_id=374228704]
+layout_mode = 0
+offset_left = 304.0
+offset_top = 16.0
+offset_right = 842.0
+offset_bottom = 96.0
+theme_override_fonts/font = ExtResource("3_7b0ut")
+theme_override_font_sizes/font_size = 40
+text = "Chapter 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="chapterPanel" unique_id=1453618171]
+layout_mode = 0
+offset_left = 1056.0
+offset_top = 8.0
+offset_right = 1144.0
+offset_bottom = 96.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ufxjl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wjpfq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nj5tw")
+
+[node name="Multiplication island" type="Button" parent="chapterPanel" unique_id=2025966943]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 136.0
+offset_right = -579.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_lnhrm")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("3_7b0ut")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxTexture_e3fxb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_p865b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_c4xcg")
+toggle_mode = true
+text = "×
+Multiplication
+Island"
+
+[node name="Division island" type="Button" parent="chapterPanel" unique_id=2084960899]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 584.0
+offset_top = 136.0
+offset_right = -24.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_lnhrm")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("3_7b0ut")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxTexture_e3fxb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_p865b")
+theme_override_styles/hover = SubResource("StyleBoxTexture_c4xcg")
+toggle_mode = true
+text = "÷
+Division
+Island"
+
+[node name="PlayButton" type="Button" parent="chapterPanel" unique_id=792481413]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 480.0
+offset_right = 720.0
+offset_bottom = 552.0
+theme_override_fonts/font = ExtResource("3_7b0ut")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxTexture_lmft7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4tgme")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gcywn")
+text = "PLAY"
+
+[node name="GuideLabel" type="Label" parent="chapterPanel" unique_id=37109657]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 80.0
+offset_right = 816.0
+offset_bottom = 136.0
+theme_override_fonts/font = ExtResource("3_7b0ut")
+theme_override_font_sizes/font_size = 20
+text = "Choose an Island first:"
+horizontal_alignment = 1
+vertical_alignment = 1

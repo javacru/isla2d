@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://be1n07gnlajko"]
 
-[ext_resource type="Script" uid="uid://t2xyltekqmto" path="res://scenes/test/battle_scene.gd" id="1_tsrtk"]
+[ext_resource type="Script" uid="uid://t2xyltekqmto" path="res://scenes/characters/algemon/battle_scene.gd" id="1_tsrtk"]
 [ext_resource type="Theme" uid="uid://drocnf7cq4owo" path="res://assets/ui/themes/ui.tres" id="2_5o34f"]
 [ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="2_niihm"]
 [ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="4_5vyks"]

@@ -1,5 +1,8 @@
 extends Node
 
+signal quest_updated
+signal quest_completed
+
 var last_scene: String = ""
 var last_position: Vector2 = Vector2.ZERO
 var algemon_position: Vector2 = Vector2.ZERO
@@ -14,10 +17,76 @@ var defeated_algemon_ids: Array = []
 var signage_survivors: Dictionary = {}
 var current_island: String = "numerina"
 var defeated_slime_positions: Array = []
-var tts_enabled: bool = true
 var sound_volume: float = 1.0
 var music_volume: float = 1.0
 var battle_stats: Array = []
+var battle_return_scene: String = "" 
+
+var addition_island_welcomed := false
+var addition_island_started := false
+var easy_addling_defeated_count: int = 0
+var medium_addling_defeated_count: int = 0
+var hard_addling_defeated_count: int = 0
+
+var subtraction_island_welcomed := false
+
+var multiplication_island_welcomed := false
+
+var division_island_welcomed := false
+
+var fraction_island_welcomed := false
+
+var geometry_island_welcomed := false
+
+
+var subject_records: Dictionary = {
+	"addition_easy": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"addition_medium": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"addition_hard": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"division_easy": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"division_medium": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"division_hard": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"fractions_easy": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"fractions_medium": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"fractions_hard": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"geometry_easy": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"geometry_medium": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"geometry_hard": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"multiplication_easy": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"multiplication_medium": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"multiplication_hard": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"subtraction_easy": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"subtraction_medium": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
+	"subtraction_hard": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 }
+}
+
+var island_correct_answers: int = 0
+var island_total_questions: int = 0
+var island_hints_used: int = 0
+var island_timeouts: int = 0
+var island_time_taken: float = 0.0
+var island_stars: int = 0
+var island_time: float = 0.0
+var island_algemon_total: int = 0
+
+var current_quest: Dictionary = {}
+var completed_quests: Dictionary = {}
+
+const DEFAULT_QUEST_TARGETS := {
+	"easy": 5,
+	"medium": 3,
+	"hard": 2
+}
+
+const ISLAND_QUEST_NAMES := {
+	"Addition": "Defeat addlings",
+	"Subtraction": "Defeat subtrons",
+	"Multiplication": "Defeat multiplugs",
+	"Division": "Defeat dividors",
+	"Fraction": "Defeat fracturs",
+	"Fractions": "Defeat fracturs",
+	"Geometry": "Defeat geomons"
+}
 
 # Playtime
 var total_playtime_seconds: float = 0.0
@@ -25,13 +94,147 @@ var _session_start_time: float = 0.0
 
 func _ready() -> void:
 	_session_start_time = Time.get_ticks_msec() / 1000.0
+	get_tree().node_added.connect(_on_node_added)
 	SaveManager.load_save()
+	call_deferred("apply_audio_settings")
 
 func get_total_playtime() -> float:
 	return total_playtime_seconds + (Time.get_ticks_msec() / 1000.0 - _session_start_time)
+
+func apply_audio_settings() -> void:
+	for player in get_tree().get_nodes_in_group("music"):
+		_apply_audio_to_node(player)
+	for player in get_tree().get_nodes_in_group("sound"):
+		_apply_audio_to_node(player)
+
+func _on_node_added(node: Node) -> void:
+	call_deferred("_apply_audio_to_node", node)
+
+func _apply_audio_to_node(node: Node) -> void:
+	if not is_instance_valid(node):
+		return
+	if not (node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D):
+		return
+	if node.is_in_group("music"):
+		node.volume_db = linear_to_db(music_volume)
+	elif node.is_in_group("sound"):
+		node.volume_db = linear_to_db(sound_volume)
 
 func format_playtime(seconds: float) -> String:
 	var h = int(seconds / 3600)
 	var m = int(fmod(seconds, 3600) / 60)
 	var s = int(fmod(seconds, 60))
 	return "%02d:%02d:%02d" % [h, m, s]
+
+func get_quest_name(island: String = "") -> String:
+	if island == "":
+		island = current_island
+	return ISLAND_QUEST_NAMES.get(island, "Defeat Algemons")
+
+func start_island_quest(island: String, targets: Dictionary = {}) -> void:
+	current_island = island
+	if current_quest.get("active", false) and current_quest.get("island", "") == island:
+		quest_updated.emit()
+		return
+	if targets.is_empty():
+		targets = DEFAULT_QUEST_TARGETS.duplicate(true)
+
+	current_quest = {
+		"island": island,
+		"name": get_quest_name(island),
+		"active": true,
+		"completed": false,
+		"started_at": Time.get_unix_time_from_system(),
+		"finished_at": 0,
+		"targets": targets.duplicate(true),
+		"progress": {
+			"easy": 0,
+			"medium": 0,
+			"hard": 0
+		}
+	}
+
+	island_correct_answers = 0
+	island_total_questions = 0
+	island_hints_used = 0
+	island_timeouts = 0
+	island_time_taken = 0.0
+	island_stars = 0
+	island_time = 0.0
+	quest_updated.emit()
+
+func has_active_quest_for_island(island: String = "") -> bool:
+	if island == "":
+		island = current_island
+	return current_quest.get("active", false) and current_quest.get("island", "") == island
+
+func record_quest_defeat(difficulty: String) -> void:
+	if not current_quest.get("active", false) or current_quest.get("completed", false):
+		return
+
+	difficulty = difficulty.to_lower()
+	var progress: Dictionary = current_quest.get("progress", {})
+	var targets: Dictionary = current_quest.get("targets", DEFAULT_QUEST_TARGETS)
+	if not targets.has(difficulty):
+		return
+
+	progress[difficulty] = min(int(progress.get(difficulty, 0)) + 1, int(targets[difficulty]))
+	current_quest["progress"] = progress
+	quest_updated.emit()
+
+func record_quest_defeat_from_battle_file() -> void:
+	var parts = battle_file.split("/")
+	if parts.size() < 2:
+		return
+	record_quest_defeat(parts[1].split("_")[0])
+
+func get_quest_progress(difficulty: String) -> int:
+	return int(current_quest.get("progress", {}).get(difficulty, 0))
+
+func get_quest_target(difficulty: String) -> int:
+	return int(current_quest.get("targets", DEFAULT_QUEST_TARGETS).get(difficulty, 0))
+
+func is_current_quest_complete() -> bool:
+	if not current_quest.get("active", false):
+		return false
+
+	var targets: Dictionary = current_quest.get("targets", DEFAULT_QUEST_TARGETS)
+	var progress: Dictionary = current_quest.get("progress", {})
+	for difficulty in targets.keys():
+		if int(progress.get(difficulty, 0)) < int(targets[difficulty]):
+			return false
+	return true
+
+func finish_current_quest() -> bool:
+	if not is_current_quest_complete() or current_quest.get("completed", false):
+		return false
+
+	current_quest["active"] = false
+	current_quest["completed"] = true
+	current_quest["finished_at"] = Time.get_unix_time_from_system()
+	island_time = island_time_taken
+	island_algemon_total = get_quest_target("easy") + get_quest_target("medium") + get_quest_target("hard")
+	island_stars = _calculate_island_stars()
+	current_quest["results"] = {
+		"correct_answers": island_correct_answers,
+		"total_questions": island_total_questions,
+		"hints_used": island_hints_used,
+		"timeouts": island_timeouts,
+		"time_taken": island_time_taken,
+		"stars": island_stars
+	}
+	completed_quests[current_quest.get("island", current_island)] = current_quest.duplicate(true)
+	quest_completed.emit()
+	quest_updated.emit()
+	return true
+
+func _calculate_island_stars() -> int:
+	if island_total_questions <= 0:
+		return 1
+
+	var accuracy = float(island_correct_answers) / float(island_total_questions)
+	if accuracy >= 0.9:
+		return 3
+	if accuracy >= 0.7:
+		return 2
+	return 1

@@ -1,0 +1,84 @@
+{
+  "communities": {
+    "0": [
+      "addition_easy_addition_json"
+    ],
+    "1": [
+      "addition_hard_addition_json"
+    ],
+    "2": [
+      "addition_medium_addition_json"
+    ],
+    "3": [
+      "division_easy_division_json"
+    ],
+    "4": [
+      "division_hard_division_json"
+    ],
+    "5": [
+      "division_medium_division_json"
+    ],
+    "6": [
+      "fractions_easy_fractions_json"
+    ],
+    "7": [
+      "fractions_hard_fractions_json"
+    ],
+    "8": [
+      "fractions_medium_fractions_json"
+    ],
+    "9": [
+      "geometry_easy_geometry_json"
+    ],
+    "10": [
+      "geometry_hard_geometry_json"
+    ],
+    "11": [
+      "geometry_medium_geometry_json"
+    ],
+    "12": [
+      "multiplication_easy_multiplication_json"
+    ],
+    "13": [
+      "multiplication_hard_multiplication_json"
+    ],
+    "14": [
+      "multiplication_medium_multiplication_json"
+    ],
+    "15": [
+      "subtraction_easy_subtraction_json"
+    ],
+    "16": [
+      "subtraction_hard_subtraction_json"
+    ],
+    "17": [
+      "subtraction_medium_subtraction_json"
+    ]
+  },
+  "cohesion": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 1.0,
+    "5": 1.0,
+    "6": 1.0,
+    "7": 1.0,
+    "8": 1.0,
+    "9": 1.0,
+    "10": 1.0,
+    "11": 1.0,
+    "12": 1.0,
+    "13": 1.0,
+    "14": 1.0,
+    "15": 1.0,
+    "16": 1.0,
+    "17": 1.0
+  },
+  "gods": [],
+  "surprises": [],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

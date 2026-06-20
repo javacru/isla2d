@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://d2q104o00fmda" path="res://assets/I.S.L.A..png" id="2_1g8jr"]
 [ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="3_m1kxf"]
 [ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="4_x2yvf"]
+[ext_resource type="PackedScene" uid="uid://drhdtinp8kf87" path="res://scenes/ui/options.tscn" id="7_btxxm"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uhagc"]
 texture = ExtResource("4_x2yvf")
@@ -40,7 +41,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_uhagc")
 
-[node name="KevinMacLeodPixellandNoCopyright8BitMusic" type="AudioStreamPlayer" parent="." unique_id=1876410792]
+[node name="MainMenuBG" type="AudioStreamPlayer" parent="." unique_id=1876410792 groups=["music"]]
 stream = ExtResource("1_x2yvf")
 autoplay = true
 parameters/looping = true
@@ -113,6 +114,10 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_wb0q5")
 action_mode = 0
 text = "Logout"
 icon_alignment = 1
+
+[node name="Options" parent="." unique_id=662507121 instance=ExtResource("7_btxxm")]
+visible = false
+layout_mode = 1
 
 [connection signal="pressed" from="VBoxContainer/Start Game" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]

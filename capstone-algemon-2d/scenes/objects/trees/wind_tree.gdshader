@@ -1,3 +1,19 @@
+/* 
+ * =========================================================================
+ *  2D Tree/Foliage Wind Sway Shader
+ * =========================================================================
+ *  Credits: 
+ *  - Base math for the 2D wind bend adapted from GodotShaders.com templates.
+ *  - Classic sine/dot hash function from standard WebGL/Book of Shaders snippets.
+ * 
+ *  My Modifications:
+ *  - Changed how the wind direction works. Instead of using a single global 
+ *    uniform that makes all trees copy each other, I modified the vertex 
+ *    function to use MODEL_MATRIX. 
+ *  - This pulls each tree's unique world coordinates to generate an instance 
+ *    seed, making every tree sway in a random direction completely on its own.
+ * =========================================================================
+ */
 shader_type canvas_item;
 
 uniform float wind_strength = 4;
@@ -12,7 +28,21 @@ float hash(vec2 p) {
 
 void vertex() {
     vec2 pos = VERTEX;
-
+    /* 
+     * WHAT IS MODEL_MATRIX & WHY IT'S IMPORTANT:
+     * MODEL_MATRIX contains the global transform (position, rotation, scale) of this specific tree.
+     * By multiplying it with a zero vector, we extract the exact (X, Y) world coordinates of where 
+     * this tree is placed in the level. 
+     *
+     * Source / Discovery: 
+     * I learned this technique from the official Godot Engine documentation 
+     * (docs.godotengine.org) under the Shading Reference guides for CanvasItems.
+     *
+     * Why it matters for our project:
+     * Without it, every tree in the game would read the exact same time data 
+     * and sway in perfect unison like a robot dance team. Using MODEL_MATRIX gives each tree a unique 
+     * location-based seed, making them bend and sway independently for a natural environment effect.
+     */
     // Use the tree's world position as a unique seed per instance
     vec2 world_pos = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xy;
     float instance_rand = hash(floor(world_pos / 16.0));

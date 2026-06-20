@@ -14,20 +14,6 @@ texture_margin_right = 7.0
 texture_margin_bottom = 7.0
 region_rect = Rect2(293, 5, 38, 38)
 
-[sub_resource type="Theme" id="Theme_pykmj"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gdfy8"]
-texture = ExtResource("1_lr2b1")
-region_rect = Rect2(274, 178, 92, 28)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b0jeg"]
-texture = ExtResource("1_lr2b1")
-region_rect = Rect2(274, 210, 92, 28)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_epl0h"]
-texture = ExtResource("1_lr2b1")
-region_rect = Rect2(274, 178, 92, 28)
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_shnbx"]
 texture = ExtResource("1_lr2b1")
 texture_margin_left = 8.0
@@ -48,11 +34,27 @@ region_rect = Rect2(868, 134, 24, 22)
 texture = ExtResource("1_lr2b1")
 region_rect = Rect2(836, 132, 24, 24)
 
+[sub_resource type="Theme" id="Theme_l4ffv"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gdfy8"]
+texture = ExtResource("1_lr2b1")
+region_rect = Rect2(274, 178, 92, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b0jeg"]
+texture = ExtResource("1_lr2b1")
+region_rect = Rect2(274, 210, 92, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_epl0h"]
+texture = ExtResource("1_lr2b1")
+region_rect = Rect2(274, 178, 92, 28)
+
 [node name="Options" type="Control" unique_id=662507121]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l4ffv")
@@ -72,26 +74,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_hhwow")
 theme_override_styles/panel = SubResource("StyleBoxTexture_wby6m")
-
-[node name="TTS" type="Button" parent="menuPanel" unique_id=220980663]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 328.0
-offset_right = -8.0
-offset_bottom = -16.0
-grow_horizontal = 2
-grow_vertical = 0
-theme = SubResource("Theme_pykmj")
-theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
-theme_override_fonts/font = ExtResource("2_l4ffv")
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxTexture_gdfy8")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_b0jeg")
-theme_override_styles/hover = SubResource("StyleBoxTexture_epl0h")
-text = "Text-to-Speech (Read Aloud)"
 
 [node name="Options" type="Label" parent="menuPanel" unique_id=1971641189]
 layout_mode = 0
@@ -172,3 +154,54 @@ offset_right = 440.0
 offset_bottom = 56.0
 tick_count = 6
 ticks_position = 2
+
+[node name="SyncPanel" type="Panel" parent="menuPanel" unique_id=1828925251]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 312.0
+offset_right = 489.0
+offset_bottom = 376.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_shnbx")
+
+[node name="ProgressBar" type="ProgressBar" parent="menuPanel/SyncPanel" unique_id=223073952]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 280.0
+offset_bottom = 56.0
+show_percentage = false
+
+[node name="QuestionsLabel" type="Label" parent="menuPanel/SyncPanel" unique_id=1875613511]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 280.0
+offset_bottom = 56.0
+theme_override_fonts/font = ExtResource("2_l4ffv")
+theme_override_font_sizes/font_size = 40
+text = "Questions"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SyncButton" type="Button" parent="menuPanel" unique_id=1370484767]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 33.0
+offset_top = 312.0
+offset_right = -319.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_l4ffv")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("2_l4ffv")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_gdfy8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_b0jeg")
+theme_override_styles/hover = SubResource("StyleBoxTexture_epl0h")
+text = "Update"
+
+[connection signal="pressed" from="menuPanel/SyncButton" to="." method="_on_sync_button_pressed"]

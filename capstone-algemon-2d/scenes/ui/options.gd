@@ -2,9 +2,9 @@ extends Control
 
 @onready var music_slider = $menuPanel/MusicPanel/MusicHSlider
 @onready var sound_slider = $menuPanel/SoundPanel/HSlider
-@onready var tts_button = $menuPanel/TTS
 @onready var back = $menuPanel/BackButton
-
+@onready var progress = $menuPanel/SyncPanel/ProgressBar
+@onready var update = $menuPanel/SyncPanel/QuestionsLabel
 func _ready():
 	music_slider.min_value = 0.0
 	music_slider.max_value = 1.0
@@ -19,32 +19,41 @@ func _ready():
 	music_slider.value_changed.connect(_on_music_changed)
 	sound_slider.value_changed.connect(_on_sound_changed)
 
-	_update_tts_button()
-	tts_button.pressed.connect(_on_tts_pressed)
 	back.pressed.connect(_on_back_pressed)
 
 func _on_music_changed(value: float):
 	GlobalData.music_volume = value
-	for player in get_tree().get_nodes_in_group("music"):
-		player.volume_db = linear_to_db(value)
+	GlobalData.apply_audio_settings()
 	SaveManager.save()
 
 func _on_sound_changed(value: float):
 	GlobalData.sound_volume = value
-	for player in get_tree().get_nodes_in_group("sound"):
-		player.volume_db = linear_to_db(value)
+	GlobalData.apply_audio_settings()
 	SaveManager.save()
 
-func _on_tts_pressed():
-	GlobalData.tts_enabled = !GlobalData.tts_enabled
-	_update_tts_button()
-	SaveManager.save()
-
-func _update_tts_button():
-	if GlobalData.tts_enabled:
-		tts_button.text = "Read Questions Aloud: ON"
-	else:
-		tts_button.text = "Read Questions Aloud: OFF"
 
 func _on_back_pressed():
 	visible = false
+	
+func _on_sync_progress(current: int, total: int):
+	progress.value = current
+	var pct = int(float(current) / total * 100)
+	update.text = str(pct) + "%"
+	
+func _on_sync_button_pressed() -> void:
+	# Prepare the progress bar
+	progress.max_value = QuestionsSync.FILES.size()
+	progress.value = 0
+	update.text = "Starting…"
+
+	# Connect to the signal
+	QuestionsSync.progress_updated.connect(_on_sync_progress)
+
+	# Run the sync
+	await QuestionsSync.sync_all()
+
+	# Disconnect and show final state
+	QuestionsSync.progress_updated.disconnect(_on_sync_progress)
+	progress.value = progress.max_value
+	update.text = "Complete"
+	
