@@ -20,7 +20,9 @@ extends Control
 @onready var click_sound    = $ChoiceClickSFX
 
 # Battle state
+## Tracks player health during the battle.
 var player_hp = 100
+## Tracks enemy health during the battle.
 var slime_hp = 90
 var current_answer = 0
 var questions = []
@@ -32,6 +34,7 @@ var current_hint = ""
 
 # Timer variables
 var timer_active = false
+## Sets how long the player has to answer.
 var time_limit = 30.0
 var time_remaining = 0.0
 
@@ -41,12 +44,14 @@ var shake_intensity = 0.0
 var original_position: Vector2
 
 # Battle tracking
+## Saves when the battle started for result timing.
 var battle_start_time: float = 0.0
 var correct_answers: int = 0
 var incorrect_answers: int = 0
 var hints_used: int = 0
 var timeouts: int = 0
 
+## Sets up UI, buttons, questions, and the first battle state.
 func _ready():
 	TransitionManager.fade_in()
 	original_position = position
@@ -117,6 +122,7 @@ func update_slime_hp():
 # --------------------------------------------------------------------
 # Questions
 # --------------------------------------------------------------------
+## Loads questions based on the enemy difficulty.
 func load_question_bank():
 	questions.clear()
 	
@@ -134,6 +140,7 @@ func load_question_bank():
 	question_pool = questions.duplicate()
 	question_pool.shuffle()
 
+## Shows the next question and restarts the answer timer.
 func load_next_question():
 	timer_active = false
 	timer_bar.modulate = Color.WHITE
@@ -156,7 +163,7 @@ func load_next_question():
 	if q == null:
 		print("ERROR: popped a null question.")
 		return
-
+## Will not work if running current scene due to not loading choices and questions on cloud(Firebase)
 	label_question.text = q["question"]
 	label_choice1.text  = q["choices"][0]
 	label_choice2.text  = q["choices"][1]
@@ -171,6 +178,7 @@ func load_next_question():
 # --------------------------------------------------------------------
 # Hint
 # --------------------------------------------------------------------
+## Shows a hint once and lowers player health.
 func _on_hint_pressed():
 	if hint_used:
 		return
@@ -189,6 +197,7 @@ func _on_hint_pressed():
 # --------------------------------------------------------------------
 # Timer + Shake
 # --------------------------------------------------------------------
+## Counts down the timer and shakes the screen near the end.
 func _process(delta):
 	if timer_active:
 		time_remaining -= delta
@@ -236,6 +245,7 @@ func _on_timer_timeout():
 # --------------------------------------------------------------------
 # Answer handling
 # --------------------------------------------------------------------
+## Checks the answer and applies damage.
 func _on_choice_pressed(index: int):
 	if not timer_active:
 		return
@@ -285,6 +295,7 @@ func get_accuracy() -> float:
 		return 0.0
 	return float(correct_answers) / float(total) * 100.0
 
+## Adds this battle's score into the island results.
 func save_battle_results(won: bool):
 	var time_taken = get_battle_time()
 	var accuracy = get_accuracy()
@@ -339,6 +350,7 @@ func _shake(intensity: float, duration: float):
 # --------------------------------------------------------------------
 # Battle end
 # --------------------------------------------------------------------
+## Marks the enemy defeated and returns to the island.
 func win_battle():
 	timer_active = false
 	shake_active = false
@@ -354,6 +366,7 @@ func win_battle():
 	await SaveManager.save()
 	TransitionManager.fade_to(GlobalData.battle_return_scene)
 
+## Saves the loss and returns to the island.
 func lose_battle():
 	timer_active = false
 	shake_active = false

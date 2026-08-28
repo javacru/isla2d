@@ -69,9 +69,12 @@ var island_stars: int = 0
 var island_time: float = 0.0
 var island_algemon_total: int = 0
 
+## Stores the island quest that is running now.
 var current_quest: Dictionary = {}
+## Stores finished island quests for results and replay checks.
 var completed_quests: Dictionary = {}
 
+## Used when an island does not give its own target numbers.
 const DEFAULT_QUEST_TARGETS := {
 	"easy": 5,
 	"medium": 3,
@@ -131,6 +134,7 @@ func get_quest_name(island: String = "") -> String:
 		island = current_island
 	return ISLAND_QUEST_NAMES.get(island, "Defeat Algemons")
 
+## Starts a new island quest and resets result numbers.
 func start_island_quest(island: String, targets: Dictionary = {}) -> void:
 	current_island = island
 	if current_quest.get("active", false) and current_quest.get("island", "") == island:
@@ -168,6 +172,7 @@ func has_active_quest_for_island(island: String = "") -> bool:
 		island = current_island
 	return current_quest.get("active", false) and current_quest.get("island", "") == island
 
+## Adds one defeated Algemon to the quest progress.
 func record_quest_defeat(difficulty: String) -> void:
 	if not current_quest.get("active", false) or current_quest.get("completed", false):
 		return
@@ -205,6 +210,7 @@ func is_current_quest_complete() -> bool:
 			return false
 	return true
 
+## Marks the quest complete and prepares the result data.
 func finish_current_quest() -> bool:
 	if not is_current_quest_complete() or current_quest.get("completed", false):
 		return false

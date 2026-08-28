@@ -3,6 +3,7 @@ extends Node
 const SAVE_PATH = "user://savegame.json"
 const COLLECTION_ID = "saves"
 
+## Saves progress locally and to cloud when logged in.
 func save():
 	var data = {
 		"last_position": {
@@ -41,6 +42,7 @@ func save():
 		var collection: FirestoreCollection = Firebase.Firestore.collection(COLLECTION_ID)
 		await collection.set_doc(auth.localid, data)
 
+## Loads cloud progress first, or local progress offline.
 func load_save():
 	var auth = Firebase.Auth.auth
 	if auth and auth.localid:
@@ -68,6 +70,7 @@ func _load_local():
 	if parsed is Dictionary:
 		_apply_save(parsed)
 
+## Copies loaded save data back into the game state.
 func _apply_save(data: Dictionary):
 	GlobalData.last_position = Vector2(data["last_position"]["x"], data["last_position"]["y"])
 	GlobalData.last_scene = data.get("last_scene", "")

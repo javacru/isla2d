@@ -1,12 +1,15 @@
 extends NonPlayableCharacter
 
+## Tells the battle scene which question file to use.
 @export var add_file: String = "addition/hard_addition.json"
+## Saves this enemy's path so it can stay defeated after battle.
 @export var algemon_id: String = ""
 
 var player_nearby: bool = false
 var is_defeated: bool = false
 var is_chasing: bool = false
 
+## Sets up this enemy and hides it if it was already defeated.
 func _ready() -> void:
 	algemon_id = str(get_path())
 	algemon_id = str(get_path())
@@ -21,6 +24,7 @@ func _ready() -> void:
 		is_defeated = true
 		_hide_defeated()
 
+## Starts battle when the player attacks nearby.
 func _process(_delta) -> void:
 	if is_defeated:
 		return
@@ -36,6 +40,7 @@ func _process(_delta) -> void:
 		GlobalData.algemon_path = str(get_path())
 		TransitionManager.fade_to_battle("res://scenes/characters/algemon/addition/addition_battle_scene.tscn")
 
+## Marks this enemy defeated and saves it.
 func defeat() -> void:
 	if is_defeated:
 		return
@@ -45,6 +50,7 @@ func defeat() -> void:
 	if algemon_id not in GlobalData.defeated_algemon_ids:
 		GlobalData.defeated_algemon_ids.append(algemon_id)
 	SaveManager.save()
+## Hides this enemy and turns off its touch areas.
 func _hide_defeated() -> void:
 	hide()
 	$Spacing.set_deferred("disabled", true)

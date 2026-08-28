@@ -2,11 +2,14 @@ extends NodeState
 
 @export var player: Player
 @export var animated_sprite_2d: AnimatedSprite2D
+## Sets normal walking speed.
 @export var speed: int = 60
+## Sets faster movement when sprinting.
 @export var sprint_speed: int = 110
 
 @onready var walking_sound: AudioStreamPlayer = $"../../walking sound"
 
+## Moves the player, handles sprint stamina, and plays run animations.
 func _on_physics_process(delta: float) -> void:
 	# Sprint only if stamina available
 	var is_sprinting = GameInputEvents.is_sprint_input() and player.can_sprint and player.stamina > 0
@@ -51,6 +54,7 @@ func _on_physics_process(delta: float) -> void:
 	player.velocity = direction * current_speed
 	player.move_and_slide()
 
+## Changes to idle or attack when movement input changes.
 func _on_next_transitions() -> void:
 	if !GameInputEvents.is_movement_input():
 		transition.emit("Idle")
@@ -59,6 +63,7 @@ func _on_next_transitions() -> void:
 func _on_enter() -> void:
 	pass
 
+## Stops movement sounds when leaving this state.
 func _on_exit() -> void:
 	animated_sprite_2d.stop()
 	if walking_sound.playing:
