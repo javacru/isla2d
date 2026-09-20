@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://dj7352d1njo0"]
+
+[ext_resource type="PackedScene" uid="uid://jti2gcycggoe" path="res://scenes/ui/quest_tab.tscn" id="1_wm4y2"]
+[ext_resource type="Script" uid="uid://150n3nmqw2wf" path="res://scenes/characters/player/stamina_bar.gd" id="2_yrfg3"]
+[ext_resource type="PackedScene" uid="uid://ba0xetmqbehbr" path="res://scenes/test/touch_controls.tscn" id="3_llniq"]
+[ext_resource type="PackedScene" uid="uid://dfvkj8d6wdq1p" path="res://scenes/ui/ingame_menu.tscn" id="4_ayl2b"]
+[ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="5_yh683"]
+[ext_resource type="Shader" uid="uid://dm5y0mnpovlj2" path="res://shader/minimap_circle.gdshader" id="6_bjiww"]
+[ext_resource type="Script" uid="uid://dpirqxji6qwgt" path="res://scripts/Minimap.gd" id="7_gbuk3"]
+[ext_resource type="Script" uid="uid://b5qrnex1bo3qg" path="res://scripts/MinimapCamera.gd" id="8_l7mll"]
+[ext_resource type="PackedScene" uid="uid://k7qcspcvxfi2" path="res://scenes/ui/start_screen.tscn" id="9_6ng2q"]
+[ext_resource type="PackedScene" uid="uid://bpnoxayftdov7" path="res://scenes/ui/badges_panel.tscn" id="10_snth3"]
+[ext_resource type="PackedScene" uid="uid://cnce5mxybybc" path="res://scenes/ui/screenshot.tscn" id="11_yrfg3"]
+[ext_resource type="Texture2D" uid="uid://c5a4j2a3tjv48" path="res://assets/ui/screenshot_button.png" id="12_llniq"]
+
+[sub_resource type="Theme" id="Theme_2vyo8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lc5bm"]
+texture = ExtResource("5_yh683")
+region_rect = Rect2(836, 228, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jywwm"]
+texture = ExtResource("5_yh683")
+region_rect = Rect2(868, 228, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lrtdk"]
+texture = ExtResource("5_yh683")
+region_rect = Rect2(836, 228, 24, 24)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dagi2"]
+shader = ExtResource("6_bjiww")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lm5b4"]
+texture = ExtResource("5_yh683")
+region_rect = Rect2(709, 100, 22, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dagi2"]
+texture = ExtResource("5_yh683")
+region_rect = Rect2(741, 100, 22, 24)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_se4yl"]
+load_path = "res://.godot/imported/basic_ui_sprites.png-f1365ff47f1f008f610f3c558cf47256.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g1rgr"]
+texture = SubResource("CompressedTexture2D_se4yl")
+region_rect = Rect2(740, 100, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ayl2b"]
+texture = ExtResource("12_llniq")
+region_rect = Rect2(5, 4, 22, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yh683"]
+texture = ExtResource("12_llniq")
+region_rect = Rect2(37, 4, 22, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bjiww"]
+texture = ExtResource("12_llniq")
+region_rect = Rect2(5, 4, 22, 24)
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=32958868]
+
+[node name="Quest" parent="." unique_id=326816747 instance=ExtResource("1_wm4y2")]
+
+[node name="StaminaBar" type="Control" parent="." unique_id=368678244]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -56.0
+offset_right = 72.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("2_yrfg3")
+
+[node name="BG" type="ColorRect" parent="StaminaBar" unique_id=1095692301]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+
+[node name="Fill" type="ColorRect" parent="StaminaBar" unique_id=1639893696]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="." unique_id=1240097830]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TouchControls" parent="Control" unique_id=179248112 instance=ExtResource("3_llniq")]
+
+[node name="Menu" parent="." unique_id=773755214 instance=ExtResource("4_ayl2b")]
+visible = false
+offset_top = 8.0
+offset_bottom = 8.0
+
+[node name="MenuButton" type="Button" parent="." unique_id=1853207297]
+offset_right = 128.0
+offset_bottom = 128.0
+theme = SubResource("Theme_2vyo8")
+theme_override_styles/normal = SubResource("StyleBoxTexture_lc5bm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jywwm")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lrtdk")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1754016225]
+material = SubResource("ShaderMaterial_dagi2")
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_bottom = 320.0
+grow_horizontal = 0
+script = ExtResource("7_gbuk3")
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=839438511]
+handle_input_locally = false
+size = Vector2i(300, 300)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport" unique_id=337192967]
+script = ExtResource("8_l7mll")
+
+[node name="StartScreen" parent="." unique_id=2016954245 instance=ExtResource("9_6ng2q")]
+visible = false
+
+[node name="BadgesButton" type="Button" parent="." unique_id=57453787]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -384.0
+offset_top = 16.0
+offset_right = -320.0
+offset_bottom = 80.0
+grow_horizontal = 0
+theme = SubResource("Theme_2vyo8")
+theme_override_styles/normal = SubResource("StyleBoxTexture_lm5b4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dagi2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g1rgr")
+
+[node name="BadgesPanel" parent="." unique_id=1554971228 instance=ExtResource("10_snth3")]
+visible = false
+
+[node name="Screenshot" parent="." unique_id=646707093 instance=ExtResource("11_yrfg3")]
+visible = false
+offset_left = -388.0
+offset_top = -196.0
+offset_right = 388.0
+offset_bottom = 196.0
+
+[node name="ScreenshotButton" type="Button" parent="." unique_id=485999898]
+visible = false
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = -0.011000001
+anchor_right = 1.0
+anchor_bottom = -0.011000001
+offset_left = -456.0
+offset_top = 23.92
+offset_right = -392.0
+offset_bottom = 87.92
+theme_override_styles/normal = SubResource("StyleBoxTexture_ayl2b")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_yh683")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bjiww")
+
+[connection signal="pressed" from="MenuButton" to="Menu" method="_on_menu_button_pressed"]
+[connection signal="pressed" from="BadgesButton" to="BadgesPanel" method="_on_badges_button_pressed"]
+[connection signal="pressed" from="ScreenshotButton" to="Screenshot" method="take_screenshot"]

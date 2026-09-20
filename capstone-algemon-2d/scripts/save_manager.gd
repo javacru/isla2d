@@ -33,6 +33,7 @@ func save():
 		"island_time_taken": GlobalData.island_time_taken,
 		"island_stars": GlobalData.island_stars,
 		"island_time": GlobalData.island_time,
+		"safe_zone_intro_seen": GlobalData.safe_zone_intro_seen,
 	}
 
 	_save_local(data)
@@ -115,6 +116,7 @@ func _apply_save(data: Dictionary):
 	GlobalData.island_time_taken = data.get("island_time_taken", 0.0)
 	GlobalData.island_stars = data.get("island_stars", 0)
 	GlobalData.island_time = data.get("island_time", 0.0)
+	GlobalData.safe_zone_intro_seen = data.get("safe_zone_intro_seen", false)
 	GlobalData.apply_audio_settings()
 
 func load_from_firestore():

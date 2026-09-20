@@ -1,0 +1,302 @@
+[gd_scene format=3 uid="uid://bpnoxayftdov7"]
+
+[ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="1_d0o60"]
+[ext_resource type="Script" uid="uid://b6y0sjciglr4b" path="res://scenes/ui/badges_panel.gd" id="1_sgvl0"]
+[ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_sgvl0"]
+[ext_resource type="Texture2D" uid="uid://dl5ftaupdumo6" path="res://assets/Badges/Addition_badge.png" id="3_k63x1"]
+[ext_resource type="Texture2D" uid="uid://4507mm26whli" path="res://assets/Badges/Subtraction_badge.png" id="4_oeyv3"]
+[ext_resource type="Texture2D" uid="uid://ch1jwl4i2wssv" path="res://assets/Badges/Multiplication_badge.png" id="5_tngox"]
+[ext_resource type="Texture2D" uid="uid://lrjn4q6m2x4k" path="res://assets/Badges/Division_badge.png" id="6_fiioh"]
+[ext_resource type="Texture2D" uid="uid://ca85coaksiixi" path="res://assets/Badges/Fraction_badge.png" id="7_q538t"]
+[ext_resource type="Texture2D" uid="uid://du2kt7t1bnid7" path="res://assets/Badges/Geometry_badge.png" id="8_l6yhu"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pfvy7"]
+texture = ExtResource("1_d0o60")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(292, 4, 40, 40)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d0o60"]
+texture = ExtResource("1_d0o60")
+region_rect = Rect2(836, 132, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sgvl0"]
+texture = ExtResource("1_d0o60")
+region_rect = Rect2(868, 132, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k63x1"]
+texture = ExtResource("1_d0o60")
+region_rect = Rect2(836, 132, 24, 24)
+
+[node name="Badges Panel" type="Control" unique_id=1554971228]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_sgvl0")
+
+[node name="Panel" type="Panel" parent="." unique_id=88235300]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18100001
+anchor_top = 0.089
+anchor_right = 0.694
+anchor_bottom = 0.88900006
+offset_left = 88.31999
+offset_top = -0.08000183
+offset_right = 71.67999
+offset_bottom = -0.08001709
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_pfvy7")
+
+[node name="ExitButton" type="Button" parent="Panel" unique_id=42462637]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.841
+anchor_top = 0.042000003
+anchor_right = 0.96300006
+anchor_bottom = 0.18100001
+offset_left = 0.3040161
+offset_top = -0.19200134
+offset_right = 0.27197266
+offset_bottom = -0.25600433
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_d0o60")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sgvl0")
+theme_override_styles/hover = SubResource("StyleBoxTexture_k63x1")
+
+[node name="LabelTitle" type="Label" parent="Panel" unique_id=1234291570]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.024
+anchor_right = 0.98800004
+anchor_bottom = 0.22200002
+offset_left = -7.7440004
+offset_top = 8.0
+offset_right = -0.12805176
+offset_bottom = 0.12799072
+theme_override_fonts/font = ExtResource("2_sgvl0")
+theme_override_font_sizes/font_size = 50
+text = "Badges"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Addition" type="TextureButton" parent="Panel" unique_id=1434995728]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.037
+anchor_top = 0.22200002
+anchor_right = 0.32500002
+anchor_bottom = 0.55600005
+offset_left = -0.27199936
+offset_top = 0.12799072
+offset_bottom = -0.25604248
+mouse_filter = 1
+texture_normal = ExtResource("3_k63x1")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="AdditionLabel" type="Label" parent="Panel" unique_id=1461874657]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.037
+anchor_top = 0.22200002
+anchor_right = 0.32500002
+anchor_bottom = 0.55600005
+offset_left = 8.32
+offset_top = 64.12799
+offset_right = -1.5258789e-05
+offset_bottom = -64.25604
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_sgvl0")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtraction" type="TextureButton" parent="Panel" unique_id=1548164016]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35000002
+anchor_top = 0.22200002
+anchor_right = 0.65000004
+anchor_bottom = 0.55600005
+offset_left = -1.5258789e-05
+offset_top = 0.12799072
+offset_right = -3.0517578e-05
+offset_bottom = -0.25604248
+mouse_filter = 1
+texture_normal = ExtResource("4_oeyv3")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SubtractionLabel" type="Label" parent="Panel" unique_id=422091210]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35000002
+anchor_top = 0.22200002
+anchor_right = 0.65000004
+anchor_bottom = 0.55600005
+offset_left = -1.5258789e-05
+offset_top = 64.12799
+offset_right = -3.0517578e-05
+offset_bottom = -64.25604
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_sgvl0")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Multiplication" type="TextureButton" parent="Panel" unique_id=1723587855]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.675
+anchor_top = 0.22200002
+anchor_right = 0.9620001
+anchor_bottom = 0.55600005
+offset_left = -3.0517578e-05
+offset_top = 0.12799072
+offset_right = 0.3199463
+offset_bottom = -0.25604248
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("5_tngox")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MultiplicationLabel" type="Label" parent="Panel" unique_id=1407895917]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.675
+anchor_top = 0.22200002
+anchor_right = 0.9620001
+anchor_bottom = 0.55600005
+offset_top = 64.12799
+offset_right = 0.3199463
+offset_bottom = -64.25604
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_sgvl0")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Division" type="TextureButton" parent="Panel" unique_id=35758501]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.038000003
+anchor_top = 0.583
+anchor_right = 0.32500002
+anchor_bottom = 0.91700006
+offset_left = -0.31999016
+offset_top = 0.19198608
+offset_bottom = -0.1920166
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("6_fiioh")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="DivisionLabel" type="Label" parent="Panel" unique_id=2042510553]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.037
+anchor_top = 0.583
+anchor_right = 0.32500002
+anchor_bottom = 0.91700006
+offset_left = 0.3199997
+offset_top = 56.191986
+offset_right = -1.5258789e-05
+offset_bottom = -72.19202
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_sgvl0")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fraction" type="TextureButton" parent="Panel" unique_id=965336128]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35000002
+anchor_top = 0.583
+anchor_right = 0.65000004
+anchor_bottom = 0.91700006
+offset_left = -1.5258789e-05
+offset_top = 0.19198608
+offset_right = -3.0517578e-05
+offset_bottom = -0.1920166
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("7_q538t")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="FractionLabel" type="Label" parent="Panel" unique_id=205850398]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35000002
+anchor_top = 0.583
+anchor_right = 0.65000004
+anchor_bottom = 0.91700006
+offset_left = -1.5258789e-05
+offset_top = 56.191986
+offset_right = -3.0517578e-05
+offset_bottom = -72.19202
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_sgvl0")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Geometry" type="TextureButton" parent="Panel" unique_id=1965718375]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.66200006
+anchor_top = 0.583
+anchor_right = 0.96300006
+anchor_bottom = 0.91700006
+offset_left = 0.31991577
+offset_top = 0.19198608
+offset_right = 0.27197266
+offset_bottom = -0.1920166
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("8_l6yhu")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="GeometryLabel" type="Label" parent="Panel" unique_id=273658942]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.66200006
+anchor_top = 0.583
+anchor_right = 0.9620001
+anchor_bottom = 0.91700006
+offset_left = 0.3199463
+offset_top = 56.191986
+offset_right = 0.3199463
+offset_bottom = -72.19202
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_sgvl0")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Panel/ExitButton" to="." method="_on_exit_button_pressed"]

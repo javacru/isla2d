@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://k06fo4qo4ybw"]
+
+[ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="1_k8r76"]
+[ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="3_4de72"]
+[ext_resource type="Texture2D" uid="uid://cag6sh83fosef" path="res://assets/game/enemies/slime spritesheet calciumtrice.png" id="3_6e533"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xlqdv"]
+texture = ExtResource("1_k8r76")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+region_rect = Rect2(293, 5, 38, 38)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k8r76"]
+texture = ExtResource("1_k8r76")
+region_rect = Rect2(836, 132, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6e533"]
+texture = ExtResource("1_k8r76")
+region_rect = Rect2(868, 132, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4de72"]
+texture = ExtResource("1_k8r76")
+region_rect = Rect2(836, 132, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gcvyo"]
+texture = ExtResource("1_k8r76")
+region_rect = Rect2(421, 66, 7, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nrihu"]
+texture = ExtResource("1_k8r76")
+region_rect = Rect2(437, 66, 7, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_egd42"]
+texture = ExtResource("1_k8r76")
+region_rect = Rect2(421, 66, 7, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ysljr"]
+texture = ExtResource("1_k8r76")
+region_rect = Rect2(420, 82, 7, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_suxr8"]
+texture = ExtResource("1_k8r76")
+region_rect = Rect2(436, 82, 7, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wlew2"]
+texture = ExtResource("1_k8r76")
+region_rect = Rect2(420, 82, 7, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4de72"]
+atlas = ExtResource("3_6e533")
+region = Rect2(10, 182, 12, 10)
+
+[node name="Tutorial" type="Control" unique_id=558600396]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=379151502]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.089
+anchor_right = 0.85
+anchor_bottom = 0.90000004
+offset_top = -0.08000183
+theme_override_styles/panel = SubResource("StyleBoxTexture_xlqdv")
+
+[node name="Button" type="Button" parent="Panel" unique_id=889486184]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_k8r76")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6e533")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4de72")
+
+[node name="RightButton" type="Button" parent="Panel" unique_id=1204637674]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.929
+anchor_top = 0.425
+anchor_right = 1.0
+anchor_bottom = 0.56200004
+offset_left = -0.3840332
+offset_top = -0.2000122
+offset_right = -8.0
+offset_bottom = -0.20800781
+theme_override_styles/normal = SubResource("StyleBoxTexture_gcvyo")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_nrihu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_egd42")
+
+[node name="LeftButton" type="Button" parent="Panel" unique_id=915696499]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.009000001
+anchor_top = 0.425
+anchor_right = 0.071
+anchor_bottom = 0.56200004
+offset_left = -0.06400013
+offset_top = -0.2000122
+offset_right = 0.38399887
+offset_bottom = -0.20800781
+theme_override_styles/normal = SubResource("StyleBoxTexture_ysljr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_suxr8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wlew2")
+
+[node name="Algemons" type="Label" parent="Panel" unique_id=868110186]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.21400002
+anchor_top = 0.014
+anchor_right = 0.786
+anchor_bottom = 0.116000004
+offset_left = 0.25598145
+offset_top = -0.1760006
+offset_right = -0.25598145
+offset_bottom = 0.2559967
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 50
+text = "Algemons"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Addition" type="TextureRect" parent="Panel/Algemons" unique_id=653796493]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.125
+anchor_top = 1.067
+anchor_right = 0.125
+anchor_bottom = 3.0670002
+offset_top = 7.9799957
+offset_bottom = -0.020004272
+texture = SubResource("AtlasTexture_4de72")
+expand_mode = 1
+
+[node name="Addition2" type="TextureRect" parent="Panel/Algemons" unique_id=1140543082]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.37500003
+anchor_top = 1.067
+anchor_right = 0.625
+anchor_bottom = 3.0670002
+offset_left = -1.5258789e-05
+offset_top = 7.9799957
+offset_bottom = -0.020004272
+texture = SubResource("AtlasTexture_4de72")
+expand_mode = 1
+
+[node name="Addition3" type="TextureRect" parent="Panel/Algemons" unique_id=1497986843]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.87500006
+anchor_top = 1.067
+anchor_right = 1.125
+anchor_bottom = 3.0670002
+offset_left = -3.0517578e-05
+offset_top = 7.9799957
+offset_bottom = -0.020004272
+texture = SubResource("AtlasTexture_4de72")
+expand_mode = 1
+
+[node name="Addition4" type="TextureRect" parent="Panel/Algemons" unique_id=421528490]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.125
+anchor_top = 5.4670005
+anchor_right = 0.125
+anchor_bottom = 7.333
+offset_top = -0.020019531
+offset_bottom = 0.019989014
+texture = SubResource("AtlasTexture_4de72")
+expand_mode = 1
+
+[node name="Addition5" type="TextureRect" parent="Panel/Algemons" unique_id=812856485]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.125
+anchor_top = 1.067
+anchor_right = 0.125
+anchor_bottom = 3.0670002
+offset_left = 256.0
+offset_top = 263.97998
+offset_right = 256.0
+offset_bottom = 255.98
+texture = SubResource("AtlasTexture_4de72")
+expand_mode = 1
+
+[node name="Addition6" type="TextureRect" parent="Panel/Algemons" unique_id=458205824]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.125
+anchor_top = 1.067
+anchor_right = 0.125
+anchor_bottom = 3.0670002
+offset_left = 512.0
+offset_top = 263.97998
+offset_right = 512.0
+offset_bottom = 255.98
+texture = SubResource("AtlasTexture_4de72")
+expand_mode = 1

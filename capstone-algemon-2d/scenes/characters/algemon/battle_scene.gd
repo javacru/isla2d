@@ -15,9 +15,21 @@ extends Control
 @onready var slime_hp_bar   = $VBoxContainer/CanvasLayer/questionsPanel/slimeHpPanel/slimeHpBar
 @onready var label_slime_hp = $VBoxContainer/CanvasLayer/questionsPanel/slimeHpPanel/slimeHpBar/labelSlimeHP
 @onready var timer_bar      = $VBoxContainer/CanvasLayer/choicesPanel/hpPanel/hpBar/TimerBar
-@onready var algemon_anim   = $VBoxContainer/CanvasLayer/choicesPanel/AlgemonBody/Algemon
+@onready var algemon_body   = $VBoxContainer/CanvasLayer/choicesPanel/AlgemonBody
+@onready var algemon_anim: AnimatedSprite2D = null
 @onready var hint           = $VBoxContainer/CanvasLayer/questionsPanel/hintButon
 @onready var click_sound    = $ChoiceClickSFX
+
+const BATTLE_SCENE_PATH := "res://scenes/characters/algemon/battle_scene.tscn"
+const ALGEMON_SPRITE_NAMES := {
+	"addition": "Addition",
+	"subtraction": "Subtraction",
+	"multiplication": "Multiplication",
+	"division": "Division",
+	"fractions": "Fractions",
+	"fraction": "Fractions",
+	"geometry": "Geometry"
+}
 
 # Battle state
 ## Tracks player health during the battle.
@@ -56,6 +68,7 @@ func _ready():
 	TransitionManager.fade_in()
 	original_position = position
 	battle_start_time = Time.get_ticks_msec() / 1000.0
+	_select_algemon_sprite()
 
 	hp_bar.min_value = 0
 	hp_bar.max_value = 100
@@ -86,15 +99,50 @@ func _ready():
 
 	load_question_bank()
 	load_next_question()
-	algemon_anim.play("idle")
+	_play_active_idle()
 
 # --------------------------------------------------------------------
 # Algemon Animation
 # --------------------------------------------------------------------
 func _play_algemon_anim(anim: String):
+	if algemon_anim == null:
+		return
+	if not _has_algemon_animation(anim):
+		_play_active_idle()
+		return
 	algemon_anim.play(anim)
 	await algemon_anim.animation_finished
-	algemon_anim.play("idle")
+	_play_active_idle()
+
+func _select_algemon_sprite() -> void:
+	var topic = get_battle_topic()
+	var sprite_name = ALGEMON_SPRITE_NAMES.get(topic, "Addition")
+	var fallback_sprite: AnimatedSprite2D = null
+
+	for child in algemon_body.get_children():
+		if child is AnimatedSprite2D:
+			if fallback_sprite == null:
+				fallback_sprite = child
+			child.visible = false
+			child.stop()
+			if child.name == sprite_name:
+				algemon_anim = child
+
+	if algemon_anim == null:
+		algemon_anim = fallback_sprite
+
+	if algemon_anim != null:
+		algemon_anim.visible = true
+		_play_active_idle()
+
+func _play_active_idle() -> void:
+	if algemon_anim == null:
+		return
+	if _has_algemon_animation("idle"):
+		algemon_anim.play("idle")
+
+func _has_algemon_animation(anim: String) -> bool:
+	return algemon_anim.sprite_frames != null and algemon_anim.sprite_frames.has_animation(anim)
 
 # --------------------------------------------------------------------
 # HP updates
@@ -126,17 +174,16 @@ func update_slime_hp():
 func load_question_bank():
 	questions.clear()
 	
-	var parts = GlobalData.battle_file.split("/")
-	var topic = parts[0]                    # "addition"
-	var difficulty = parts[1].split("_")[0] # "easy"
+	var topic = get_battle_topic()
+	var difficulty = get_battle_difficulty() # "easy"
 	
 	questions = QuestionsSync.get_questions(topic, difficulty)
 	
 	if questions.is_empty():
-		print("ERROR: No questions loaded for ", GlobalData.battle_file)
+		#print("ERROR: No questions loaded for ", GlobalData.battle_file)
 		return
 	
-	print("Total questions loaded: ", questions.size())
+	#print("Total questions loaded: ", questions.size())
 	question_pool = questions.duplicate()
 	question_pool.shuffle()
 
@@ -152,16 +199,16 @@ func load_next_question():
 	if question_pool.is_empty():
 		question_pool = questions.duplicate()
 		question_pool.shuffle()
-		print("Question pool refilled and reshuffled")
+		#print("Question pool refilled and reshuffled")
 
 	if question_pool.is_empty():
-		print("ERROR: question_pool is still empty. Check JSON path and format.")
+		#print("ERROR: question_pool is still empty. Check JSON path and format.")
 		label_question.text = "No questions loaded."
 		return
 
 	var q = question_pool.pop_back()
 	if q == null:
-		print("ERROR: popped a null question.")
+		#print("ERROR: popped a null question.")
 		return
 ## Will not work if running current scene due to not loading choices and questions on cloud(Firebase)
 	label_question.text = q["question"]
@@ -281,10 +328,19 @@ func _on_choice_pressed(index: int):
 # Battle tracking
 # --------------------------------------------------------------------
 func get_subject_key() -> String:
-	var parts = GlobalData.battle_file.split("/")
-	var subject = parts[0]
-	var difficulty = parts[1].split("_")[0]
-	return subject + "_" + difficulty
+	return get_battle_topic() + "_" + get_battle_difficulty()
+
+func get_battle_topic() -> String:
+	var parts = GlobalData.battle_file.replace(".json", "").split("/")
+	if parts.is_empty():
+		return "addition"
+	return parts[0].to_lower()
+
+func get_battle_difficulty() -> String:
+	var parts = GlobalData.battle_file.replace(".json", "").split("/")
+	if parts.size() < 2:
+		return "easy"
+	return parts[1].split("_")[0].to_lower()
 
 func get_battle_time() -> float:
 	return (Time.get_ticks_msec() / 1000.0) - battle_start_time
@@ -296,9 +352,9 @@ func get_accuracy() -> float:
 	return float(correct_answers) / float(total) * 100.0
 
 ## Adds this battle's score into the island results.
-func save_battle_results(won: bool):
+func save_battle_results(_won: bool):
 	var time_taken = get_battle_time()
-	var accuracy = get_accuracy()
+	var _accuracy = get_accuracy()
 	var key = get_subject_key()
 
 	# update subject specific record
@@ -315,16 +371,16 @@ func save_battle_results(won: bool):
 	GlobalData.island_timeouts += timeouts
 	GlobalData.island_time_taken += time_taken
 
-	print("--- Battle Results ---")
-	print("Subject: ", key)
-	print("Result: ", "WIN" if won else "LOSE")
-	print("Time taken: %.1f sec" % time_taken)
-	print("Correct: ", correct_answers)
-	print("Incorrect: ", incorrect_answers)
-	print("Timeouts: ", timeouts)
-	print("Hints used: ", hints_used)
-	print("Accuracy: %.1f%%" % accuracy)
-	print("----------------------")
+	#print("--- Battle Results ---")
+	#print("Subject: ", key)
+	#print("Result: ", "WIN" if _won else "LOSE")
+	#print("Time taken: %.1f sec" % time_taken)
+	#print("Correct: ", correct_answers)
+	#print("Incorrect: ", incorrect_answers)
+	#print("Timeouts: ", timeouts)
+	#print("Hints used: ", hints_used)
+	#print("Accuracy: %.1f%%" % _accuracy)
+	#print("----------------------")
 
 # --------------------------------------------------------------------
 # Effects
@@ -358,8 +414,9 @@ func win_battle():
 	save_battle_results(true)
 	GlobalData.record_quest_defeat_from_battle_file()
 	_flash_screen(Color(1, 1, 0, 0.5))
-	algemon_anim.play("defeat")
-	await algemon_anim.animation_finished
+	if algemon_anim != null and _has_algemon_animation("defeat"):
+		algemon_anim.play("defeat")
+		await algemon_anim.animation_finished
 	label_question.text = "You won!"
 	await get_tree().create_timer(1.0).timeout
 	GlobalData.algemon_defeated = true

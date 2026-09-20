@@ -59,4 +59,5 @@ func _on_reset_pressed() -> void:
 	GlobalData.island_time_taken = 0.0
 	GlobalData.island_stars = 0
 	GlobalData.island_time = 0.0
+	GlobalData.safe_zone_intro_seen = false
 	TransitionManager.fade_to("res://scenes/objects/Maps/Numerina Village/safe_zone.tscn")

@@ -21,11 +21,11 @@ region_rect = Rect2(293, 101, 38, 38)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dipeu"]
 texture = ExtResource("4_4djj1")
-texture_margin_left = 8.0
-texture_margin_top = 8.0
-texture_margin_right = 8.0
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
 texture_margin_bottom = 8.0
-region_rect = Rect2(292, 100, 40, 40)
+region_rect = Rect2(293, 101, 38, 38)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pctey"]
 texture = ExtResource("4_4djj1")
@@ -78,6 +78,14 @@ texture_margin_bottom = 8.0
 region_rect = Rect2(274, 178, 92, 28)
 
 [sub_resource type="Theme" id="Theme_dipeu"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yycuw"]
+texture = ExtResource("4_4djj1")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(293, 101, 38, 38)
 
 [node name="Authentication" type="Control" unique_id=1676299029]
 layout_mode = 3
@@ -179,12 +187,42 @@ grow_vertical = 2
 alignment = 1
 
 [node name="StatesLabel" type="Label" parent="CanvasLayer/VBoxContainer2" unique_id=472743376]
+visible = false
 layout_mode = 2
 theme = SubResource("Theme_dipeu")
 theme_override_fonts/font = ExtResource("6_pctey")
 text = "Not yet logged in"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="State" type="Panel" parent="CanvasLayer" unique_id=1429391951]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.0
+offset_top = -40.0
+offset_right = 264.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_yycuw")
+
+[node name="StatesLabel" type="Label" parent="CanvasLayer/State" unique_id=1353223314]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 520.0
+offset_bottom = 80.0
+theme = SubResource("Theme_dipeu")
+theme_override_fonts/font = ExtResource("6_pctey")
+theme_override_font_sizes/font_size = 24
+text = "Not yet logged in"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/LoginButton" to="." method="_on_login_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/SignupButton" to="." method="_on_signup_button_pressed"]

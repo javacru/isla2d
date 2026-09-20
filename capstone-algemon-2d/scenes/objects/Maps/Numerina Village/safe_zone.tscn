@@ -3,16 +3,10 @@
 [ext_resource type="TileSet" uid="uid://ct62fta7olbbk" path="res://tilesets/game.tres" id="1_316gq"]
 [ext_resource type="Script" uid="uid://br3bmuu7iemj4" path="res://scenes/objects/Maps/Numerina Village/safe_zone.gd" id="1_tq04a"]
 [ext_resource type="PackedScene" uid="uid://vsxae16s04tj" path="res://scenes/characters/player/player.tscn" id="2_nimf5"]
-[ext_resource type="PackedScene" uid="uid://ba0xetmqbehbr" path="res://scenes/test/touch_controls.tscn" id="3_soqjp"]
 [ext_resource type="PackedScene" uid="uid://b54bbawaqjgpt" path="res://scenes/ui/chapter 2/chapter_2_signage.tscn" id="3_vnbrk"]
 [ext_resource type="PackedScene" uid="uid://b0fk7l8t1seh1" path="res://scenes/ui/chapter 3/chapter_3_signage.tscn" id="4_ildd8"]
 [ext_resource type="PackedScene" uid="uid://cuwumvtmftye4" path="res://scenes/objects/signage/spawn_algemon_signange.tscn" id="4_ksu24"]
-[ext_resource type="PackedScene" uid="uid://dfvkj8d6wdq1p" path="res://scenes/ui/ingame_menu.tscn" id="8_u50r8"]
-[ext_resource type="Shader" uid="uid://dm5y0mnpovlj2" path="res://shader/minimap_circle.gdshader" id="9_5qfcg"]
-[ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="9_v8mog"]
-[ext_resource type="Script" uid="uid://dpirqxji6qwgt" path="res://scripts/Minimap.gd" id="10_8s1qs"]
-[ext_resource type="Script" uid="uid://b5qrnex1bo3qg" path="res://scripts/MinimapCamera.gd" id="11_qfqvm"]
-[ext_resource type="Script" uid="uid://150n3nmqw2wf" path="res://scenes/characters/player/stamina_bar.gd" id="12_8s1qs"]
+[ext_resource type="PackedScene" uid="uid://dj7352d1njo0" path="res://scenes/ui/player_ui.tscn" id="12_stqvw"]
 [ext_resource type="Script" uid="uid://ba5f2o1jta3ka" path="res://scenes/day_and_night_cycle.gd" id="13_qfqvm"]
 [ext_resource type="PackedScene" uid="uid://cnkbebghl1b13" path="res://scenes/ui/dialogue_box.tscn" id="14_2g3m1"]
 [ext_resource type="PackedScene" uid="uid://jcb57i4rc8dn" path="res://scenes/ui/chapter 1/chapter_1_signage.tscn" id="15_dk0lp"]
@@ -20,33 +14,16 @@
 [ext_resource type="PackedScene" uid="uid://bvimdbb5vvxkh" path="res://scenes/characters/human npc/professor_cal.tscn" id="18_ildd8"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_4ijr1"]
-vertices = PackedVector2Array(254, 174, 66, 174, 66, 90, 254, 90)
+vertices = PackedVector2Array(262, 190, 66, 190, 66, 98, 262, 98)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(56, 80, 264, 80, 264, 184, 56, 184)])
-
-[sub_resource type="Theme" id="Theme_al4nf"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5qfcg"]
-texture = ExtResource("9_v8mog")
-region_rect = Rect2(836, 228, 24, 24)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8s1qs"]
-texture = ExtResource("9_v8mog")
-region_rect = Rect2(868, 228, 24, 24)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v8mog"]
-texture = ExtResource("9_v8mog")
-region_rect = Rect2(836, 228, 24, 24)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ksu24"]
-shader = ExtResource("9_5qfcg")
+outlines = Array[PackedVector2Array]([PackedVector2Array(56, 88, 272, 88, 272, 200, 56, 200)])
 
 [node name="Numerina village" type="Node2D" unique_id=751037857]
 y_sort_enabled = true
 script = ExtResource("1_tq04a")
 
 [node name="ProfessorCal" parent="." unique_id=1097744896 instance=ExtResource("18_ildd8")]
-position = Vector2(-56, 376)
+position = Vector2(-8, 392)
 
 [node name="chapter 1" parent="." unique_id=1248324585 instance=ExtResource("15_dk0lp")]
 position = Vector2(0, -568)
@@ -140,83 +117,8 @@ position = Vector2(24, 288)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1126226996 groups=["nav_area"]]
 z_index = 1
-position = Vector2(-160, 264)
+position = Vector2(-168, 248)
 navigation_polygon = SubResource("NavigationPolygon_4ijr1")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1150896994]
-
-[node name="StaminaBar" type="Control" parent="CanvasLayer" unique_id=240507242]
-layout_mode = 3
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -128.0
-offset_top = -56.0
-offset_right = 72.0
-grow_horizontal = 2
-grow_vertical = 0
-script = ExtResource("12_8s1qs")
-
-[node name="BG" type="ColorRect" parent="CanvasLayer/StaminaBar" unique_id=104823874]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -20.0
-offset_right = 40.0
-offset_bottom = 20.0
-grow_vertical = 2
-
-[node name="Fill" type="ColorRect" parent="CanvasLayer/StaminaBar" unique_id=1469952194]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -20.0
-offset_right = 40.0
-offset_bottom = 20.0
-grow_vertical = 2
-
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=376484629]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="TouchControls" parent="CanvasLayer/Control" unique_id=179248112 instance=ExtResource("3_soqjp")]
-
-[node name="Menu" parent="CanvasLayer" unique_id=773755214 instance=ExtResource("8_u50r8")]
-visible = false
-offset_top = 8.0
-offset_bottom = 8.0
-
-[node name="MenuButton" type="Button" parent="CanvasLayer" unique_id=1492117690]
-offset_right = 128.0
-offset_bottom = 128.0
-theme = SubResource("Theme_al4nf")
-theme_override_styles/normal = SubResource("StyleBoxTexture_5qfcg")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_8s1qs")
-theme_override_styles/hover = SubResource("StyleBoxTexture_v8mog")
-
-[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=42052757]
-material = SubResource("ShaderMaterial_ksu24")
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -320.0
-offset_bottom = 320.0
-grow_horizontal = 0
-script = ExtResource("10_8s1qs")
-
-[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=394338037]
-handle_input_locally = false
-size = Vector2i(300, 300)
-render_target_update_mode = 4
-
-[node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=563639169]
-script = ExtResource("11_qfqvm")
 
 [node name="DayAndNightCycle" type="CanvasModulate" parent="." unique_id=1484732437]
 visible = false
@@ -229,9 +131,14 @@ script = ExtResource("13_qfqvm")
 [node name="Player" parent="." unique_id=463157282 instance=ExtResource("2_nimf5")]
 z_index = 3
 y_sort_enabled = true
-position = Vector2(-24, 312)
+position = Vector2(16, 392)
 collision_layer = 3
 
 [node name="NavigationRegion2D2" type="NavigationRegion2D" parent="." unique_id=2055961787]
 
-[connection signal="pressed" from="CanvasLayer/MenuButton" to="CanvasLayer/Menu" method="_on_menu_button_pressed"]
+[node name="CanvasLayer" parent="." unique_id=32958868 instance=ExtResource("12_stqvw")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=96371293]
+visible = false
+enabled = false
+zoom = Vector2(0.7, 0.7)

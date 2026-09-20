@@ -67,6 +67,7 @@ script = ExtResource("1_4mjmi")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2081797442]
 layer = 10
+visible = false
 
 [node name="YesButton" type="Button" parent="CanvasLayer" unique_id=2056653064]
 anchors_preset = -1
@@ -112,7 +113,7 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -400.0
-offset_top = -296.0
+offset_top = -304.0
 offset_right = 400.0
 offset_bottom = -64.0
 grow_horizontal = 2
@@ -133,9 +134,9 @@ text = "Name"
 [node name="DialogueLabel" type="Label" parent="CanvasLayer/DialoguePanel" unique_id=209393389]
 layout_mode = 0
 offset_left = 24.0
-offset_top = 48.0
+offset_top = 56.0
 offset_right = 776.0
-offset_bottom = 208.0
+offset_bottom = 216.0
 theme_override_fonts/font = ExtResource("3_h44io")
 theme_override_font_sizes/font_size = 35
 theme_override_styles/normal = SubResource("StyleBoxTexture_rdkif")
@@ -144,10 +145,10 @@ autowrap_mode = 3
 
 [node name="Button" type="Button" parent="CanvasLayer/DialoguePanel" unique_id=436984585]
 layout_mode = 0
-offset_left = 944.0
-offset_top = -408.0
-offset_right = 1024.0
-offset_bottom = -328.0
+offset_left = 744.0
+offset_top = 8.0
+offset_right = 792.0
+offset_bottom = 56.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_nfm5p")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_bjuha")
 theme_override_styles/hover = SubResource("StyleBoxTexture_2c88n")

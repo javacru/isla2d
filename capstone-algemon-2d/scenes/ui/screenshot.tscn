@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cnce5mxybybc"]
+
+[ext_resource type="Script" uid="uid://05jpnwy1rsov" path="res://scripts/screenshot.gd" id="1_422lr"]
+
+[node name="Screenshot" type="Control" unique_id=646707093]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.84003
+offset_top = -64.07999
+offset_right = 83.84003
+offset_bottom = 64.07999
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_422lr")
+
+[node name="image" type="TextureRect" parent="." unique_id=723063667]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -232.0
+offset_right = 320.0
+offset_bottom = 216.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1

@@ -21,6 +21,7 @@ var sound_volume: float = 1.0
 var music_volume: float = 1.0
 var battle_stats: Array = []
 var battle_return_scene: String = "" 
+var safe_zone_intro_seen: bool = false
 
 var addition_island_welcomed := false
 var addition_island_started := false
@@ -244,3 +245,31 @@ func _calculate_island_stars() -> int:
 	if accuracy >= 0.7:
 		return 2
 	return 1
+var unlocked_badges: Dictionary = {
+	"Addition": false,
+	"Subtraction": false,
+	"Multiplication": false,
+	"Division": false,
+	"Fraction": false,
+	"Geometry": false,
+}
+
+func unlock_badge(island: String) -> void:
+	if unlocked_badges.has(island):
+		unlocked_badges[island] = true
+
+func is_badge_unlocked(island: String) -> bool:
+	return unlocked_badges.get(island, false)
+	
+var scene_to_island := {
+	"res://scenes/objects/Maps/islands/addition_island.tscn": "Addition",
+	"res://scenes/objects/Maps/islands/division_island.tscn": "Division",
+	"res://scenes/objects/Maps/islands/fraction_island.tscn": "Fraction",
+	"res://scenes/objects/Maps/islands/geometry_island.tscn": "Geometry",
+	"res://scenes/objects/Maps/islands/multiplication_island.tscn": "Multiplication",
+	"res://scenes/objects/Maps/islands/subtraction_island.tscn": "Subtraction",  # add once created
+}
+
+func get_current_island() -> String:
+	var path = Engine.get_main_loop().current_scene.scene_file_path
+	return scene_to_island.get(path, "")

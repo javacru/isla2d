@@ -43,7 +43,7 @@ func _on_play_pressed():
 	
 	var island_scenes = {
 		"Addition": "res://scenes/objects/Maps/islands/addition_island.tscn",
-		"Subtraction": "res://scenes/objects/Maps/islands/subtraction_island.tscn",
+		"Subtraction": "res://scenes/objects/Maps/islands/subtraction_sland.tscn",
 	}
 	
 	var scene_path = island_scenes[selected_island]

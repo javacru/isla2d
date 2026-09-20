@@ -1,38 +1,53 @@
 extends Control
+
+@onready var email_line_edit = $CanvasLayer/VBoxContainer/EmailLineEdit
+@onready var password_line_edit = $CanvasLayer/VBoxContainer/PasswordLineEdit
+@onready var login_button = $CanvasLayer/VBoxContainer/LoginButton
+@onready var signup_button = $CanvasLayer/VBoxContainer/SignupButton
+@onready var state_panel = $CanvasLayer/State
+@onready var states_label = $CanvasLayer/State/StatesLabel
+
 func _ready():
 	Firebase.Auth.login_succeeded.connect(on_login_succeeded)
 	Firebase.Auth.signup_succeeded.connect(on_signup_succeeded)
 	Firebase.Auth.login_failed.connect(on_login_failed)
 	Firebase.Auth.signup_failed.connect(on_signup_failed)
 
+	_show_login_form()
+	_hide_state()
+
 	var config = ConfigFile.new()
 	if config.load("user://auth.cfg") == OK:
 		if config.get_value("auth", "stay_logged_out", false):
-			$CanvasLayer/VBoxContainer2/StatesLabel.text = "Please log in"
+			_show_state("Please log in")
 			return
 
 	if Firebase.Auth.check_auth_file():
-		$CanvasLayer/VBoxContainer2/StatesLabel.text = "Logged in"
+		_show_login_state("Logged in")
 		# Wait for login_succeeded signal to fire which will handle load_save
 	elif OS.get_name() == "Web":
 		var provider: AuthProvider = Firebase.Auth.get_GoogleProvider()
 		Firebase.Auth.set_redirect_uri("http://localhost:8060/index.html")
 		var token = Firebase.Auth.get_token_from_url(provider)
 		if token:
+			_show_login_state("Logging in")
 			Firebase.Auth.login_with_oauth(token, provider)
+
 func _on_login_button_pressed():
-	var email = $CanvasLayer/VBoxContainer/EmailLineEdit.text
-	var password = $CanvasLayer/VBoxContainer/PasswordLineEdit.text
+	var email = email_line_edit.text
+	var password = password_line_edit.text
+	_show_login_state("Logging in")
 	Firebase.Auth.login_with_email_and_password(email, password)
-	$CanvasLayer/VBoxContainer2/StatesLabel.text = "Logging in"
+
 func _on_signup_button_pressed():
-	var email = $CanvasLayer/VBoxContainer/EmailLineEdit.text
-	var password = $CanvasLayer/VBoxContainer/PasswordLineEdit.text
+	var email = email_line_edit.text
+	var password = password_line_edit.text
+	_show_login_state("Signing up")
 	Firebase.Auth.signup_with_email_and_password(email, password)
-	$CanvasLayer/VBoxContainer2/StatesLabel.text = "Signing up"
+
 func on_login_succeeded(auth):
 	print("Login succeeded: ", auth)
-	$CanvasLayer/VBoxContainer2/StatesLabel.text = "Login success!"
+	_show_login_state("Login success!")
 	Firebase.Auth.save_auth(auth)
 	var config = ConfigFile.new()
 	config.set_value("auth", "stay_logged_out", false)
@@ -42,26 +57,52 @@ func on_login_succeeded(auth):
 
 func on_signup_succeeded(auth):
 	print("Signup succeeded: ", auth)
-	$CanvasLayer/VBoxContainer2/StatesLabel.text = "Sign up success!"
+	_show_login_state("Sign up success!")
 	Firebase.Auth.save_auth(auth)
 	var config = ConfigFile.new()
 	config.set_value("auth", "stay_logged_out", false)
 	config.save("user://auth.cfg")
 	await SaveManager.load_save()
 	get_tree().change_scene_to_file("res://scenes/safe_zone.tscn")
+
 func on_login_failed(error_code, message):
 	print(error_code)
 	print(message)
-	$CanvasLayer/VBoxContainer2/StatesLabel.text = "Login failed. Error: %s" % message
+	_show_login_form()
+	_show_state("Login failed. Error: %s" % message)
 
 func on_signup_failed(error_code, message):
 	print(error_code)
 	print(message)
-	$CanvasLayer/VBoxContainer2/StatesLabel.text = "Sign up failed. Error: %s" % message
+	_show_login_form()
+	_show_state("Sign up failed. Error: %s" % message)
+
 func _on_sign_in_google_button_pressed():
 	var provider: AuthProvider = Firebase.Auth.get_GoogleProvider()
+	_show_login_state("Opening Google sign in")
 	if OS.get_name() == "Web":
 		Firebase.Auth.set_redirect_uri("http://localhost:8060/index.html")
 		Firebase.Auth.get_auth_with_redirect(provider)
 	else:
 		Firebase.Auth.get_auth_localhost(provider, 8060)
+
+func _show_login_state(message: String) -> void:
+	_set_login_form_visible(false)
+	_show_state(message)
+
+func _show_login_form() -> void:
+	_set_login_form_visible(true)
+
+func _set_login_form_visible(is_visible: bool) -> void:
+	email_line_edit.visible = is_visible
+	password_line_edit.visible = is_visible
+	login_button.visible = is_visible
+
+func _show_state(message: String) -> void:
+	states_label.text = message
+	state_panel.visible = true
+	states_label.visible = true
+
+func _hide_state() -> void:
+	state_panel.visible = false
+	states_label.visible = false

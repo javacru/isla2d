@@ -38,7 +38,7 @@ func _process(_delta) -> void:
 		GlobalData.algemon_defeated = false
 		GlobalData.battle_file = add_file
 		GlobalData.algemon_path = str(get_path())
-		TransitionManager.fade_to_battle("res://scenes/characters/algemon/addition/addition_battle_scene.tscn")
+		TransitionManager.fade_to_battle("res://scenes/characters/algemon/battle_scene.tscn")
 
 ## Marks this enemy defeated and saves it.
 func defeat() -> void:

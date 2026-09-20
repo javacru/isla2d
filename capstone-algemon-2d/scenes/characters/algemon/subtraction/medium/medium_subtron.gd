@@ -1,6 +1,6 @@
 extends NonPlayableCharacter
 
-@export var add_file: String = "subtraction.json"
+@export var add_file: String = "subtraction/medium_subtraction.json"
 @export var algemon_id: String = ""
 
 var player_nearby: bool = false
@@ -27,12 +27,13 @@ func _process(_delta) -> void:
 		var player = get_tree().get_first_node_in_group("player")
 		if player:
 			GlobalData.last_position = player.global_position
-		GlobalData.last_scene = "res://scenes/objects/Maps/Numerina Village/safe_zone.tscn"
+		GlobalData.last_scene = get_tree().current_scene.scene_file_path
+		GlobalData.battle_return_scene = get_tree().current_scene.scene_file_path
 		GlobalData.algemon_position = global_position
 		GlobalData.algemon_defeated = false
 		GlobalData.battle_file = add_file
 		GlobalData.algemon_path = str(get_path())
-		get_tree().change_scene_to_file("res://scenes/test/battle_scene.tscn")
+		TransitionManager.fade_to_battle("res://scenes/characters/algemon/battle_scene.tscn")
 
 func defeat() -> void:
 	if is_defeated:

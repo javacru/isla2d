@@ -3,7 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="1_ihgl4"]
 [ext_resource type="Script" uid="uid://cqsqrbgi6a3sp" path="res://scenes/ui/start_screen.gd" id="1_kolwf"]
 [ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_kolwf"]
-[ext_resource type="Texture2D" uid="uid://cag6sh83fosef" path="res://assets/game/enemies/slime spritesheet calciumtrice.png" id="3_adf7y"]
+[ext_resource type="Texture2D" uid="uid://dl5ftaupdumo6" path="res://assets/Badges/Addition_badge.png" id="4_4dybt"]
+[ext_resource type="Texture2D" uid="uid://4507mm26whli" path="res://assets/Badges/Subtraction_badge.png" id="5_s037r"]
+[ext_resource type="Texture2D" uid="uid://ch1jwl4i2wssv" path="res://assets/Badges/Multiplication_badge.png" id="6_h7m14"]
+[ext_resource type="Texture2D" uid="uid://lrjn4q6m2x4k" path="res://assets/Badges/Division_badge.png" id="7_6h8hs"]
+[ext_resource type="Texture2D" uid="uid://ca85coaksiixi" path="res://assets/Badges/Fraction_badge.png" id="8_r8v1o"]
+[ext_resource type="Texture2D" uid="uid://du2kt7t1bnid7" path="res://assets/Badges/Geometry_badge.png" id="9_v80uv"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a1ei0"]
 texture = ExtResource("1_ihgl4")
@@ -34,10 +39,6 @@ region_rect = Rect2(274, 210, 92, 28)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h7m14"]
 texture = ExtResource("1_ihgl4")
 region_rect = Rect2(274, 178, 92, 28)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kolwf"]
-texture = ExtResource("3_adf7y")
-region_rect = Rect2(10, 182, 12, 10)
 
 [node name="StartScreen" type="Control" unique_id=2016954245]
 layout_mode = 3
@@ -111,7 +112,7 @@ offset_right = 760.0
 offset_bottom = 95.0
 theme_override_fonts/font = ExtResource("2_kolwf")
 theme_override_font_sizes/font_size = 50
-text = "Task: Defeat addlings"
+text = "TASK"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -168,15 +169,114 @@ theme_override_font_sizes/font_size = 40
 text = "hard"
 vertical_alignment = 1
 
-[node name="Label4" type="Label" parent="Panel" unique_id=1335775563]
+[node name="Addition" type="TextureButton" parent="Panel" unique_id=589258774]
+clip_contents = true
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 0.98600006
-offset_left = 296.0
-offset_top = 88.0
-offset_right = -296.0
-offset_bottom = -335.93604
-theme_override_styles/normal = SubResource("StyleBoxTexture_kolwf")
+anchor_left = 0.41700003
+anchor_top = 0.16700001
+anchor_right = 0.583
+anchor_bottom = 0.38900003
+offset_left = -0.25601196
+offset_top = -0.19200897
+offset_right = 0.25598145
+offset_bottom = -0.06401062
+mouse_filter = 1
+texture_normal = ExtResource("4_4dybt")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Subtraction" type="TextureButton" parent="Panel" unique_id=1114357712]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.41700003
+anchor_top = 0.16700001
+anchor_right = 0.583
+anchor_bottom = 0.38900003
+offset_left = -0.25601196
+offset_top = -0.19200897
+offset_right = 0.25598145
+offset_bottom = -0.06401062
+mouse_filter = 1
+texture_normal = ExtResource("5_s037r")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Multiplication" type="TextureButton" parent="Panel" unique_id=403260764]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.41700003
+anchor_top = 0.16700001
+anchor_right = 0.583
+anchor_bottom = 0.38900003
+offset_left = -0.25601196
+offset_top = -0.19200897
+offset_right = 0.25598145
+offset_bottom = -0.06401062
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("6_h7m14")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Division" type="TextureButton" parent="Panel" unique_id=792883700]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.41700003
+anchor_top = 0.16700001
+anchor_right = 0.58400005
+anchor_bottom = 0.38900003
+offset_left = -0.25601196
+offset_top = -0.19200897
+offset_right = 0.1920166
+offset_bottom = -0.06401062
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("7_6h8hs")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Fraction" type="TextureButton" parent="Panel" unique_id=1261851855]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.41700003
+anchor_top = 0.16700001
+anchor_right = 0.583
+anchor_bottom = 0.38900003
+offset_left = -0.25601196
+offset_top = -0.19200897
+offset_right = 0.25598145
+offset_bottom = -0.06401062
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("8_r8v1o")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Geometry" type="TextureButton" parent="Panel" unique_id=2019897627]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.41700003
+anchor_top = 0.16700001
+anchor_right = 0.583
+anchor_bottom = 0.38900003
+offset_left = -0.25601196
+offset_top = -0.19200897
+offset_right = 0.25598145
+offset_bottom = -0.06401062
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("9_v80uv")
+ignore_texture_size = true
+stretch_mode = 5
 
 [connection signal="pressed" from="Panel/ReturnButton" to="." method="_on_return_button_pressed"]
