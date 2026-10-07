@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bdw2cix0fk8hp"]
+
+[ext_resource type="Script" uid="uid://ddqygiq0vodml" path="res://scripts/EnemyIndicator.gd" id="1_ag3b6"]
+[ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="2_mi654"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7q6t"]
+atlas = ExtResource("2_mi654")
+region = Rect2(642, 259, 12, 11)
+
+[node name="EnemyIndicator" type="Control" unique_id=678025098]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ag3b6")
+arrow_texture = SubResource("AtlasTexture_n7q6t")

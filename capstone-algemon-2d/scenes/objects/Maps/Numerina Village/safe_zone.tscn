@@ -6,12 +6,31 @@
 [ext_resource type="PackedScene" uid="uid://b54bbawaqjgpt" path="res://scenes/ui/chapter 2/chapter_2_signage.tscn" id="3_vnbrk"]
 [ext_resource type="PackedScene" uid="uid://b0fk7l8t1seh1" path="res://scenes/ui/chapter 3/chapter_3_signage.tscn" id="4_ildd8"]
 [ext_resource type="PackedScene" uid="uid://cuwumvtmftye4" path="res://scenes/objects/signage/spawn_algemon_signange.tscn" id="4_ksu24"]
+[ext_resource type="Texture2D" uid="uid://dmeyocnmg3uos" path="res://assets/game/tilesets/tileSet.png" id="7_qjfmn"]
+[ext_resource type="Script" uid="uid://cugooclaxi388" path="res://scenes/objects/Maps/Numerina Village/chapter_1.gd" id="8_vnbrk"]
+[ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="9_ildd8"]
 [ext_resource type="PackedScene" uid="uid://dj7352d1njo0" path="res://scenes/ui/player_ui.tscn" id="12_stqvw"]
+[ext_resource type="PackedScene" uid="uid://k06fo4qo4ybw" path="res://scenes/ui/tutorial.tscn" id="13_ipqxj"]
 [ext_resource type="Script" uid="uid://ba5f2o1jta3ka" path="res://scenes/day_and_night_cycle.gd" id="13_qfqvm"]
 [ext_resource type="PackedScene" uid="uid://cnkbebghl1b13" path="res://scenes/ui/dialogue_box.tscn" id="14_2g3m1"]
 [ext_resource type="PackedScene" uid="uid://jcb57i4rc8dn" path="res://scenes/ui/chapter 1/chapter_1_signage.tscn" id="15_dk0lp"]
 [ext_resource type="PackedScene" uid="uid://bt782h2ybs2ug" path="res://scenes/master.tscn" id="15_qjfmn"]
 [ext_resource type="PackedScene" uid="uid://bvimdbb5vvxkh" path="res://scenes/characters/human npc/professor_cal.tscn" id="18_ildd8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjfmn"]
+atlas = ExtResource("7_qjfmn")
+region = Rect2(129, 209, 14, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hnk0u"]
+radius = 64.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axns1"]
+atlas = ExtResource("7_qjfmn")
+region = Rect2(128, 241, 16, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnbrk"]
+atlas = ExtResource("7_qjfmn")
+region = Rect2(128, 225, 16, 15)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_4ijr1"]
 vertices = PackedVector2Array(262, 190, 66, 190, 66, 98, 262, 98)
@@ -75,8 +94,181 @@ tile_set = ExtResource("1_316gq")
 [node name="Decor" type="TileMapLayer" parent="." unique_id=698604541]
 z_index = 3
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAD+/wkAAAAHAAwAAAABAAkAAAAHAAwAAAD+/w4AAAAHAAwAAAABAA4AAAAHAAwAAAABAPn/CQAAAAAAAwABAPb/AAAHAAwAAAD+/wcAAAACAAwAAAD4/wIAAAACAAwAAAAEAPj/AAACAAwAAAD9/wMAAAAHAAwAAAD8//3/AAAHAAwAAAACAPz/AAAHAAwAAAAHAP7/CQAAAAAAAQD4//7/CQAAAAAAAgD1/xIAAAAMAAMAAAALABUAAAAHAAwAAAAHABUAAAAHAAwAAAD0/xUAAAAHAAwAAADu/wYAAAAEAAwAAADu/wQAAAAEAAwAAADu//z/AAAEAAwAAADu//r/AAAEAAwAAAD5/xsAAAAQABkAAAABAAgAAAACAAwAAAD4/xUAAAAHAAwAAAAAAAQABQAAAAAAAQD5/+j/AAAEABMAAAD6/+j/AAAFABMAAAD8/+j/AAAEABMAAAD9/+j/AAAFABMAAAACAOj/AAAGABMAAAADAOj/AAAHABMAAAAFAOj/AAAGABMAAAAGAOj/AAAHABMAAADp//r/AAAGABIAAADm/wcAAAAEAAwAAADr/wIAAAAEAAwAAADm/wIAAAAEAAwAAADm/wUAAAAEAAwAAAAVAPr/AAAHAAwAAAAYAPr/AAAHAAwAAAARAAEAAAAHAAwAAAALABEAAAAHAAwAAADr/wcAAAAHAAwAAADn/wIAAAAHAAwAAAD8//j/AAAHAAwAAAAUAPT/AAAHAAwAAAALAOr/AAAHAAwAAAAUAAEAAAAHAAwAAAA=")
+tile_map_data = PackedByteArray("AAD+/wkAAAAHAAwAAAABAAkAAAAHAAwAAAD+/w4AAAAHAAwAAAABAA4AAAAHAAwAAAABAPb/AAAHAAwAAAD+/wcAAAACAAwAAAD4/wIAAAACAAwAAAAEAPj/AAACAAwAAAD9/wMAAAAHAAwAAAD8//3/AAAHAAwAAAACAPz/AAAHAAwAAAD1/xIAAAAMAAMAAAALABUAAAAHAAwAAAAHABUAAAAHAAwAAAD0/xUAAAAHAAwAAADu/wYAAAAEAAwAAADu/wQAAAAEAAwAAADu//z/AAAEAAwAAADu//r/AAAEAAwAAAD5/xsAAAAQABkAAAABAAgAAAACAAwAAAD4/xUAAAAHAAwAAAAAAAQABQAAAAAAAQD5/+j/AAAEABMAAAD6/+j/AAAFABMAAAD8/+j/AAAEABMAAAD9/+j/AAAFABMAAAACAOj/AAAGABMAAAADAOj/AAAHABMAAAAFAOj/AAAGABMAAAAGAOj/AAAHABMAAADp//r/AAAGABIAAADm/wcAAAAEAAwAAADr/wIAAAAEAAwAAADm/wIAAAAEAAwAAADm/wUAAAAEAAwAAAAVAPr/AAAHAAwAAAAYAPr/AAAHAAwAAAARAAEAAAAHAAwAAADr/wcAAAAHAAwAAADn/wIAAAAHAAwAAAD8//j/AAAHAAwAAAAUAPT/AAAHAAwAAAALAOr/AAAHAAwAAAAUAAEAAAAHAAwAAAA=")
 tile_set = ExtResource("1_316gq")
+
+[node name="Chapter 1" type="Sprite2D" parent="Decor" unique_id=1361324627]
+z_index = 3
+y_sort_enabled = true
+position = Vector2(24, -136)
+texture = SubResource("AtlasTexture_qjfmn")
+script = ExtResource("8_vnbrk")
+
+[node name="Area2D" type="Area2D" parent="Decor/Chapter 1" unique_id=144439412]
+z_index = 3
+y_sort_enabled = true
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Decor/Chapter 1/Area2D" unique_id=1580320002]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_hnk0u")
+debug_color = Color(0.6143243, 0.5374973, 1.92523e-07, 0.41960785)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Decor/Chapter 1" unique_id=362856910]
+
+[node name="ZoneLabel" type="Label" parent="Decor/Chapter 1/CanvasLayer" unique_id=1342753942]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -328.0
+offset_top = 72.0
+offset_right = 326.0
+offset_bottom = 168.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("9_ildd8")
+theme_override_font_sizes/font_size = 70
+text = "Chapter 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chapter 2" type="Sprite2D" parent="Decor" unique_id=552715534]
+z_index = 3
+y_sort_enabled = true
+position = Vector2(-120, -40)
+texture = SubResource("AtlasTexture_axns1")
+script = ExtResource("8_vnbrk")
+
+[node name="Area2D" type="Area2D" parent="Decor/Chapter 2" unique_id=628727600]
+z_index = 3
+y_sort_enabled = true
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Decor/Chapter 2/Area2D" unique_id=1254939679]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_hnk0u")
+debug_color = Color(0.6143243, 0.5374973, 1.92523e-07, 0.41960785)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Decor/Chapter 2" unique_id=137596607]
+
+[node name="ZoneLabel" type="Label" parent="Decor/Chapter 2/CanvasLayer" unique_id=1033856781]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -328.0
+offset_top = 72.0
+offset_right = 326.0
+offset_bottom = 168.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("9_ildd8")
+theme_override_font_sizes/font_size = 70
+text = "Chapter 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chapter 3" type="Sprite2D" parent="Decor" unique_id=2063726528]
+z_index = 3
+y_sort_enabled = true
+position = Vector2(120, -40)
+texture = SubResource("AtlasTexture_vnbrk")
+script = ExtResource("8_vnbrk")
+
+[node name="Area2D" type="Area2D" parent="Decor/Chapter 3" unique_id=1110378086]
+z_index = 3
+y_sort_enabled = true
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Decor/Chapter 3/Area2D" unique_id=836415588]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_hnk0u")
+debug_color = Color(0.6143243, 0.5374973, 1.92523e-07, 0.41960785)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Decor/Chapter 3" unique_id=341573336]
+
+[node name="ZoneLabel" type="Label" parent="Decor/Chapter 3/CanvasLayer" unique_id=1704195583]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -328.0
+offset_top = 72.0
+offset_right = 326.0
+offset_bottom = 168.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("9_ildd8")
+theme_override_font_sizes/font_size = 70
+text = "Chapter 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chapter 3" type="Sprite2D" parent="Decor/Chapter 3" unique_id=1204409175]
+z_index = 3
+y_sort_enabled = true
+position = Vector2(64, 312)
+texture = SubResource("AtlasTexture_vnbrk")
+script = ExtResource("8_vnbrk")
+
+[node name="Area2D" type="Area2D" parent="Decor/Chapter 3/Chapter 3" unique_id=1396001981]
+z_index = 3
+y_sort_enabled = true
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Decor/Chapter 3/Chapter 3/Area2D" unique_id=729645280]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_hnk0u")
+debug_color = Color(0.6143243, 0.5374973, 1.92523e-07, 0.41960785)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Decor/Chapter 3/Chapter 3" unique_id=1703635443]
+
+[node name="ZoneLabel" type="Label" parent="Decor/Chapter 3/Chapter 3/CanvasLayer" unique_id=674110785]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -328.0
+offset_top = 72.0
+offset_right = 326.0
+offset_bottom = 168.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("9_ildd8")
+theme_override_font_sizes/font_size = 70
+text = "Chapter 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chapter 4" type="Sprite2D" parent="Decor" unique_id=791893464]
+z_index = 3
+y_sort_enabled = true
+position = Vector2(-184, 272)
+texture = SubResource("AtlasTexture_axns1")
+script = ExtResource("8_vnbrk")
+
+[node name="Area2D" type="Area2D" parent="Decor/Chapter 4" unique_id=69211023]
+z_index = 3
+y_sort_enabled = true
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Decor/Chapter 4/Area2D" unique_id=1758620797]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_hnk0u")
+debug_color = Color(0.6143243, 0.5374973, 1.92523e-07, 0.41960785)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Decor/Chapter 4" unique_id=1436264106]
+
+[node name="ZoneLabel" type="Label" parent="Decor/Chapter 4/CanvasLayer" unique_id=1283470979]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -328.0
+offset_top = 72.0
+offset_right = 326.0
+offset_bottom = 168.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("9_ildd8")
+theme_override_font_sizes/font_size = 70
+text = "Chapter 2"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Hill" type="TileMapLayer" parent="." unique_id=740997734]
 tile_map_data = PackedByteArray("AAALABcAAAAFAAwAAAAMABYAAAAFAAwAAAANABUAAAAFAAwAAAA=")
@@ -142,3 +334,7 @@ collision_layer = 3
 visible = false
 enabled = false
 zoom = Vector2(0.7, 0.7)
+
+[node name="Tutorial" type="CanvasLayer" parent="." unique_id=333782890]
+
+[node name="Tutorial" parent="Tutorial" unique_id=558600396 instance=ExtResource("13_ipqxj")]

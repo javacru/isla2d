@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://t2xyltekqmto" path="res://scenes/characters/algemon/battle_scene.gd" id="1_4r8cr"]
 [ext_resource type="AudioStream" uid="uid://dxeki4ywuikh1" path="res://assets/audio/battle_bg.mp3" id="2_vyw35"]
+[ext_resource type="Texture2D" uid="uid://1f5ei5i6ds5g" path="res://assets/bg-battle.jpg" id="3_r5uhj"]
 [ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="3_xgjm5"]
 [ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="4_8byht"]
 [ext_resource type="Theme" uid="uid://drocnf7cq4owo" path="res://assets/ui/themes/ui.tres" id="5_2xhi7"]
@@ -1706,6 +1707,14 @@ alignment = 1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="VBoxContainer" unique_id=1395403011]
 follow_viewport_enabled = true
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/CanvasLayer" unique_id=1057879039]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_r5uhj")
 
 [node name="questionsPanel" type="Panel" parent="VBoxContainer/CanvasLayer" unique_id=1814582442]
 anchors_preset = 5

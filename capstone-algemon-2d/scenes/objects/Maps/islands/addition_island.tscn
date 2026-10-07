@@ -34,9 +34,6 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(-200, 760, 200, 760, 20
 [node name="addition island" type="Node2D" unique_id=1091874988]
 y_sort_enabled = true
 script = ExtResource("1_3qpso")
-default_easy_algemon_count = 0
-default_medium_algemon_count = 0
-default_hard_algemon_count = 0
 
 [node name="Zone 1" parent="." unique_id=1568840670 instance=ExtResource("2_5kiwq")]
 z_index = 3
@@ -137,8 +134,11 @@ navigation_polygon = SubResource("NavigationPolygon_lrtdk")
 position = Vector2(-104, 816)
 
 [node name="CanvasLayer" parent="." unique_id=32958868 instance=ExtResource("7_3qpso")]
-visible = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2042074786]
 enabled = false
 zoom = Vector2(0.45, 0.45)
+
+[node name="Bounds" type="TileMapLayer" parent="." unique_id=1421208673]
+tile_map_data = PackedByteArray("AADg//f/AAAJAAUAAADh//f/AAAJAAUAAADi//f/AAAJAAUAAADj//f/AAAJAAUAAADk//f/AAAJAAUAAADl//f/AAAJAAUAAADf//j/AAAJAAUAAADe//n/AAAJAAUAAADe//r/AAAJAAUAAADe//v/AAAJAAUAAADe//z/AAAJAAUAAADe//3/AAAJAAUAAADY//3/AAAJAAUAAADY//z/AAAJAAUAAADY//v/AAAJAAUAAADY//r/AAAJAAUAAADY//n/AAAJAAUAAADY//j/AAAJAAUAAADX//j/AAAJAAUAAADL//7/AAAJAAUAAADL////AAAJAAUAAADL/wAAAAAJAAUAAADQ/wgAAAAJAAUAAADP/wgAAAAJAAUAAADT/wgAAAAJAAUAAADU/wgAAAAJAAUAAAA=")
+tile_set = ExtResource("1_rsrpr")

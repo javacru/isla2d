@@ -10,8 +10,7 @@
 [ext_resource type="Script" uid="uid://b5qrnex1bo3qg" path="res://scripts/MinimapCamera.gd" id="8_l7mll"]
 [ext_resource type="PackedScene" uid="uid://k7qcspcvxfi2" path="res://scenes/ui/start_screen.tscn" id="9_6ng2q"]
 [ext_resource type="PackedScene" uid="uid://bpnoxayftdov7" path="res://scenes/ui/badges_panel.tscn" id="10_snth3"]
-[ext_resource type="PackedScene" uid="uid://cnce5mxybybc" path="res://scenes/ui/screenshot.tscn" id="11_yrfg3"]
-[ext_resource type="Texture2D" uid="uid://c5a4j2a3tjv48" path="res://assets/ui/screenshot_button.png" id="12_llniq"]
+[ext_resource type="PackedScene" uid="uid://5tq0mw5kbfwh" path="res://scenes/ui/quest_marker.tscn" id="13_ayl2b"]
 
 [sub_resource type="Theme" id="Theme_2vyo8"]
 
@@ -44,18 +43,6 @@ load_path = "res://.godot/imported/basic_ui_sprites.png-f1365ff47f1f008f610f3c55
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g1rgr"]
 texture = SubResource("CompressedTexture2D_se4yl")
 region_rect = Rect2(740, 100, 24, 24)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ayl2b"]
-texture = ExtResource("12_llniq")
-region_rect = Rect2(5, 4, 22, 24)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yh683"]
-texture = ExtResource("12_llniq")
-region_rect = Rect2(37, 4, 22, 24)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bjiww"]
-texture = ExtResource("12_llniq")
-region_rect = Rect2(5, 4, 22, 24)
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=32958868]
 
@@ -103,11 +90,6 @@ offset_bottom = 40.0
 
 [node name="TouchControls" parent="Control" unique_id=179248112 instance=ExtResource("3_llniq")]
 
-[node name="Menu" parent="." unique_id=773755214 instance=ExtResource("4_ayl2b")]
-visible = false
-offset_top = 8.0
-offset_bottom = 8.0
-
 [node name="MenuButton" type="Button" parent="." unique_id=1853207297]
 offset_right = 128.0
 offset_bottom = 128.0
@@ -124,6 +106,7 @@ anchor_right = 1.0
 offset_left = -320.0
 offset_bottom = 320.0
 grow_horizontal = 0
+mouse_filter = 2
 script = ExtResource("7_gbuk3")
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=839438511]
@@ -133,6 +116,12 @@ render_target_update_mode = 4
 
 [node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport" unique_id=337192967]
 script = ExtResource("8_l7mll")
+
+[node name="QuestMarker" parent="." unique_id=1306161696 instance=ExtResource("13_ayl2b")]
+offset_top = -1.0
+offset_bottom = -1.0
+mouse_filter = 2
+quest_target_position = Vector2(24, 288)
 
 [node name="StartScreen" parent="." unique_id=2016954245 instance=ExtResource("9_6ng2q")]
 visible = false
@@ -154,28 +143,12 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_g1rgr")
 [node name="BadgesPanel" parent="." unique_id=1554971228 instance=ExtResource("10_snth3")]
 visible = false
 
-[node name="Screenshot" parent="." unique_id=646707093 instance=ExtResource("11_yrfg3")]
-visible = false
-offset_left = -388.0
-offset_top = -196.0
-offset_right = 388.0
-offset_bottom = 196.0
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2015397860]
+layer = 5
 
-[node name="ScreenshotButton" type="Button" parent="." unique_id=485999898]
+[node name="Menu" parent="CanvasLayer" unique_id=773755214 instance=ExtResource("4_ayl2b")]
 visible = false
-anchors_preset = -1
-anchor_left = 1.0
-anchor_top = -0.011000001
-anchor_right = 1.0
-anchor_bottom = -0.011000001
-offset_left = -456.0
-offset_top = 23.92
-offset_right = -392.0
-offset_bottom = 87.92
-theme_override_styles/normal = SubResource("StyleBoxTexture_ayl2b")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_yh683")
-theme_override_styles/hover = SubResource("StyleBoxTexture_bjiww")
+top_level = true
 
-[connection signal="pressed" from="MenuButton" to="Menu" method="_on_menu_button_pressed"]
+[connection signal="pressed" from="MenuButton" to="CanvasLayer/Menu" method="_on_menu_button_pressed"]
 [connection signal="pressed" from="BadgesButton" to="BadgesPanel" method="_on_badges_button_pressed"]
-[connection signal="pressed" from="ScreenshotButton" to="Screenshot" method="take_screenshot"]

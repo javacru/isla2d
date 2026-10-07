@@ -81,11 +81,11 @@ region_rect = Rect2(274, 178, 92, 28)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yycuw"]
 texture = ExtResource("4_4djj1")
-texture_margin_left = 8.0
-texture_margin_top = 8.0
-texture_margin_right = 8.0
-texture_margin_bottom = 8.0
-region_rect = Rect2(293, 101, 38, 38)
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(275, 212, 90, 25)
 
 [node name="Authentication" type="Control" unique_id=1676299029]
 layout_mode = 3
@@ -148,6 +148,7 @@ theme = SubResource("Theme_gj8uh")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_dipeu")
 placeholder_text = "Password"
+secret = true
 
 [node name="LoginButton" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=166855808]
 layout_mode = 2
@@ -172,53 +173,22 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_7kxh8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_dlevw")
 text = "REGISTER HERE"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer" unique_id=108632497]
+[node name="StatesLabel" type="Label" parent="CanvasLayer" unique_id=1353223314]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -72.0
-offset_top = 136.0
-offset_right = 63.0
-offset_bottom = 176.0
+offset_left = -256.0
+offset_top = -36.0
+offset_right = 256.0
+offset_bottom = 36.0
 grow_horizontal = 2
 grow_vertical = 2
-alignment = 1
-
-[node name="StatesLabel" type="Label" parent="CanvasLayer/VBoxContainer2" unique_id=472743376]
-visible = false
-layout_mode = 2
-theme = SubResource("Theme_dipeu")
-theme_override_fonts/font = ExtResource("6_pctey")
-text = "Not yet logged in"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="State" type="Panel" parent="CanvasLayer" unique_id=1429391951]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -264.0
-offset_top = -40.0
-offset_right = 264.0
-offset_bottom = 48.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_yycuw")
-
-[node name="StatesLabel" type="Label" parent="CanvasLayer/State" unique_id=1353223314]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 520.0
-offset_bottom = 80.0
 theme = SubResource("Theme_dipeu")
 theme_override_fonts/font = ExtResource("6_pctey")
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_yycuw")
 text = "Not yet logged in"
 horizontal_alignment = 1
 vertical_alignment = 1

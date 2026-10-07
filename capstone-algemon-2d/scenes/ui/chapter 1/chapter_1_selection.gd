@@ -19,6 +19,7 @@ func _ready():
 
 	play_button.pressed.connect(_on_play_pressed)
 	back_button.pressed.connect(_on_back_pressed)
+	
 
 func _on_island_pressed(button: Button, island_name: String):
 	if button.button_pressed:
@@ -45,7 +46,7 @@ func _on_play_pressed():
 		"Addition": "res://scenes/objects/Maps/islands/addition_island.tscn",
 		"Subtraction": "res://scenes/objects/Maps/islands/subtraction_sland.tscn",
 	}
-	
+	GlobalData.clear_quest_marker_target()
 	var scene_path = island_scenes[selected_island]
 	TransitionManager.fade_to(scene_path)
 

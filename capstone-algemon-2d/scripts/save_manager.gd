@@ -1,6 +1,6 @@
 extends Node
 
-const SAVE_PATH = "user://savegame.json"
+const SAVE_PATH_PREFIX = "user://savegame_"
 const COLLECTION_ID = "saves"
 
 ## Saves progress locally and to cloud when logged in.
@@ -33,7 +33,25 @@ func save():
 		"island_time_taken": GlobalData.island_time_taken,
 		"island_stars": GlobalData.island_stars,
 		"island_time": GlobalData.island_time,
+		"island_algemon_total": GlobalData.island_algemon_total,
 		"safe_zone_intro_seen": GlobalData.safe_zone_intro_seen,
+		"quest_marker_target_scene": GlobalData.quest_marker_target_scene,
+		"quest_marker_target_position": {
+			"x": GlobalData.quest_marker_target_position.x,
+			"y": GlobalData.quest_marker_target_position.y
+		},
+		"unlocked_badges": GlobalData.unlocked_badges,
+		"pending_badge_unlocks": GlobalData.pending_badge_unlocks,
+		"addition_island_welcomed": GlobalData.addition_island_welcomed,
+		"addition_island_started": GlobalData.addition_island_started,
+		"subtraction_island_welcomed": GlobalData.subtraction_island_welcomed,
+		"multiplication_island_welcomed": GlobalData.multiplication_island_welcomed,
+		"division_island_welcomed": GlobalData.division_island_welcomed,
+		"fraction_island_welcomed": GlobalData.fraction_island_welcomed,
+		"geometry_island_welcomed": GlobalData.geometry_island_welcomed,
+		"easy_addling_defeated_count": GlobalData.easy_addling_defeated_count,
+		"medium_addling_defeated_count": GlobalData.medium_addling_defeated_count,
+		"hard_addling_defeated_count": GlobalData.hard_addling_defeated_count,
 	}
 
 	_save_local(data)
@@ -45,24 +63,32 @@ func save():
 
 ## Loads cloud progress first, or local progress offline.
 func load_save():
+	GlobalData.reset_save_data()
 	var auth = Firebase.Auth.auth
 	if auth and auth.localid:
 		await load_from_firestore()
-	elif FileAccess.file_exists(SAVE_PATH):
-		_load_local()
 
 func delete_save():
-	if FileAccess.file_exists(SAVE_PATH):
-		DirAccess.remove_absolute(SAVE_PATH)
+	var save_path = _get_save_path()
+	if not save_path.is_empty() and FileAccess.file_exists(save_path):
+		DirAccess.remove_absolute(save_path)
 
 func _save_local(data: Dictionary):
-	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var save_path = _get_save_path()
+	if save_path.is_empty():
+		return
+
+	var file = FileAccess.open(save_path, FileAccess.WRITE)
 	if file:
 		file.store_string(JSON.stringify(data))
 		file.close()
 
 func _load_local():
-	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var save_path = _get_save_path()
+	if save_path.is_empty():
+		return
+
+	var file = FileAccess.open(save_path, FileAccess.READ)
 	if not file:
 		return
 
@@ -70,6 +96,12 @@ func _load_local():
 	file.close()
 	if parsed is Dictionary:
 		_apply_save(parsed)
+
+func _get_save_path() -> String:
+	var auth = Firebase.Auth.auth
+	if not auth or not auth.localid:
+		return ""
+	return "%s%s.json" % [SAVE_PATH_PREFIX, str(auth.localid).validate_filename()]
 
 ## Copies loaded save data back into the game state.
 func _apply_save(data: Dictionary):
@@ -116,7 +148,36 @@ func _apply_save(data: Dictionary):
 	GlobalData.island_time_taken = data.get("island_time_taken", 0.0)
 	GlobalData.island_stars = data.get("island_stars", 0)
 	GlobalData.island_time = data.get("island_time", 0.0)
+	GlobalData.island_algemon_total = data.get("island_algemon_total", 0)
 	GlobalData.safe_zone_intro_seen = data.get("safe_zone_intro_seen", false)
+	var quest_marker_target_scene: String = data.get("quest_marker_target_scene", GlobalData.SAFE_ZONE_SCENE_PATH)
+	var quest_marker_target_position: Dictionary = data.get("quest_marker_target_position", {})
+	GlobalData.set_quest_marker_target(quest_marker_target_scene, Vector2(
+		quest_marker_target_position.get("x", GlobalData.TRIAL_SIGN_TARGET_POSITION.x),
+		quest_marker_target_position.get("y", GlobalData.TRIAL_SIGN_TARGET_POSITION.y)
+	))
+	GlobalData.unlocked_badges = data.get("unlocked_badges", {
+		"Addition": false,
+		"Subtraction": false,
+		"Multiplication": false,
+		"Division": false,
+		"Fraction": false,
+		"Geometry": false,
+	})
+	GlobalData.pending_badge_unlocks.clear()
+	for island in data.get("pending_badge_unlocks", []):
+		if island is String and island not in GlobalData.pending_badge_unlocks:
+			GlobalData.pending_badge_unlocks.append(island)
+	GlobalData.addition_island_welcomed = data.get("addition_island_welcomed", false)
+	GlobalData.addition_island_started = data.get("addition_island_started", false)
+	GlobalData.subtraction_island_welcomed = data.get("subtraction_island_welcomed", false)
+	GlobalData.multiplication_island_welcomed = data.get("multiplication_island_welcomed", false)
+	GlobalData.division_island_welcomed = data.get("division_island_welcomed", false)
+	GlobalData.fraction_island_welcomed = data.get("fraction_island_welcomed", false)
+	GlobalData.geometry_island_welcomed = data.get("geometry_island_welcomed", false)
+	GlobalData.easy_addling_defeated_count = data.get("easy_addling_defeated_count", 0)
+	GlobalData.medium_addling_defeated_count = data.get("medium_addling_defeated_count", 0)
+	GlobalData.hard_addling_defeated_count = data.get("hard_addling_defeated_count", 0)
 	GlobalData.apply_audio_settings()
 
 func load_from_firestore():
@@ -126,7 +187,7 @@ func load_from_firestore():
 		var document = await collection.get_doc(auth.localid)
 		if document and not document.keys().is_empty():
 			_apply_save(document.get_unsafe_document())
-		elif FileAccess.file_exists(SAVE_PATH):
+		elif FileAccess.file_exists(_get_save_path()):
 			_load_local()
 
 func _serialize_positions(positions: Array) -> Array:

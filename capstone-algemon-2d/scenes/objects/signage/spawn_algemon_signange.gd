@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var algemon_scenes: Array[PackedScene]
-@export var spawn_count: int = 3
+@export var spawn_count: int = 1
 @export var signage_id: String = "signage_1"
 
 var player_nearby: bool = false
@@ -13,7 +13,7 @@ func _ready():
 	$Area2D.body_entered.connect(_on_body_entered)
 	$Area2D.body_exited.connect(_on_body_exited)
 	$InteractLabel.visible = false
-
+	
 	if GlobalData.signage_survivors.has(signage_id):
 		var survivors = GlobalData.signage_survivors[signage_id]
 		if not survivors.is_empty():
@@ -49,6 +49,10 @@ func _start_dialogue():
 		return
 	dialogue_started = true
 	$InteractLabel.visible = false
+	
+	for marker in get_tree().get_nodes_in_group("quest_marker"):
+		marker.complete_quest()
+	
 	dialogue.start([
 		{"speaker": "Sign", "text": "Enemies have been spotted nearby!"},
 		{"speaker": "Sign", "text": "Defeat all Algemons to proceed."}
@@ -152,7 +156,6 @@ func _get_random_point(nav_region: NavigationRegion2D) -> Vector2:
 	return nav_region.global_position + point
 
 func _on_all_defeated():
-	print("=== ALL DEFEATED ===")
 	spawned = false
 	dialogue_started = false
 	spawned_algemons.clear()
@@ -165,6 +168,10 @@ func _on_all_defeated():
 		GlobalData.defeated_algemon_ids.erase(id)
 
 	GlobalData.signage_survivors.erase(signage_id)
+	GlobalData.set_quest_marker_target(
+		GlobalData.SAFE_ZONE_SCENE_PATH,
+		GlobalData.CHAPTER_1_SIGN_TARGET_POSITION
+	)
 	SaveManager.save()
 
 	# show completion dialogue
@@ -174,6 +181,5 @@ func _on_all_defeated():
 			{"speaker": "Sign", "text": "All enemies defeated! Well done!"},
 			{"speaker": "Sign", "text": "More enemies may appear. Stay alert!"}
 		])
-
 	if player_nearby:
 		$InteractLabel.visible = true

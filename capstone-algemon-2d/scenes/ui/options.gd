@@ -56,4 +56,12 @@ func _on_sync_button_pressed() -> void:
 	QuestionsSync.progress_updated.disconnect(_on_sync_progress)
 	progress.value = progress.max_value
 	update.text = "Complete"
-	
+
+func _on_logout_pressed() -> void:
+	if Firebase.Auth.auth != null:
+		Firebase.Auth.logout()
+	ProjectSettings.set_setting("user/stay_logged_out", true)
+	var config = ConfigFile.new()
+	config.set_value("auth", "stay_logged_out", true)
+	config.save("user://auth.cfg")
+	TransitionManager.fade_to("res://scenes/ui/authentication.tscn")

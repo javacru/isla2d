@@ -1,5 +1,11 @@
 extends Control
 
+@onready var touch_controls = $"../Control/TouchControls"
+@onready var menu_button = $"../MenuButton"
+@onready var badges_button = $"../BadgesButton"
+@onready var stamina_bar = $"../StaminaBar"
+@onready var quest = $"../Quest"
+@onready var quest_marker = $"../QuestMarker"
 @onready var badges := {
 	"Addition": $Panel/Addition,
 	"Subtraction": $Panel/Subtraction,
@@ -46,6 +52,14 @@ func _ready() -> void:
 		label.modulate.a = 0.0
 		label.visible = false
 
+func _set_background_blocked(blocked: bool) -> void:
+	var mode = Node.PROCESS_MODE_DISABLED if blocked else Node.PROCESS_MODE_INHERIT
+	touch_controls.process_mode = mode
+	menu_button.process_mode = mode
+	badges_button.process_mode = mode
+	stamina_bar.process_mode = mode
+	quest.process_mode = mode
+	
 func _on_badge_pressed(badge_name: String) -> void:
 	_play_tap_animation(badge_name)
 	_show_badge_label(badge_name)
@@ -103,6 +117,8 @@ func _play_unlock_animation(badge_name: String) -> void:
 
 func _on_badges_button_pressed() -> void:
 	visible = not visible
-	
+	_set_background_blocked(visible)
+
 func _on_exit_button_pressed() -> void:
 	visible = not visible
+	_set_background_blocked(visible)

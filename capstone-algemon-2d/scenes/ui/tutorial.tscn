@@ -1,8 +1,25 @@
 [gd_scene format=3 uid="uid://k06fo4qo4ybw"]
 
 [ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="1_k8r76"]
+[ext_resource type="Script" uid="uid://ol0f0prpqaey" path="res://scenes/ui/tutorial.gd" id="1_vic77"]
+[ext_resource type="Shader" uid="uid://b17j1gpeapi43" path="res://scenes/ui/ingame_menu.gdshader" id="2_av8bs"]
 [ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="3_4de72"]
 [ext_resource type="Texture2D" uid="uid://cag6sh83fosef" path="res://assets/game/enemies/slime spritesheet calciumtrice.png" id="3_6e533"]
+[ext_resource type="Texture2D" uid="uid://c1h6ofv4jons7" path="res://assets/game/enemies/slime spritesheet calciumtrice 2.png" id="4_4de72"]
+[ext_resource type="Texture2D" uid="uid://dl5ftaupdumo6" path="res://assets/Badges/Addition_badge.png" id="5_2cweq"]
+[ext_resource type="Texture2D" uid="uid://4507mm26whli" path="res://assets/Badges/Subtraction_badge.png" id="6_vic77"]
+[ext_resource type="Texture2D" uid="uid://ch1jwl4i2wssv" path="res://assets/Badges/Multiplication_badge.png" id="7_2adkx"]
+[ext_resource type="Texture2D" uid="uid://lrjn4q6m2x4k" path="res://assets/Badges/Division_badge.png" id="8_4xe7e"]
+[ext_resource type="Texture2D" uid="uid://du2kt7t1bnid7" path="res://assets/Badges/Geometry_badge.png" id="9_qndl6"]
+[ext_resource type="Texture2D" uid="uid://ca85coaksiixi" path="res://assets/Badges/Fraction_badge.png" id="10_av8bs"]
+[ext_resource type="Texture2D" uid="uid://uypprbcpqg0i" path="res://assets/ui/ui pack/Sprite sheets/UI Settings Buttons.png" id="11_rrqj4"]
+[ext_resource type="Texture2D" uid="uid://cwf0lc5k2cuj0" path="res://assets/game/characters/character.png" id="12_4xe7e"]
+[ext_resource type="Texture2D" uid="uid://dprhh8yghnj6f" path="res://assets/game/characters/NPC template.png" id="13_qndl6"]
+[ext_resource type="Texture2D" uid="uid://dqkv3rf5fwm73" path="res://assets/tutorial/Battle_UI.png" id="15_qndl6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rrqj4"]
+shader = ExtResource("2_av8bs")
+shader_parameter/blur_amount = 2.5
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xlqdv"]
 texture = ExtResource("1_k8r76")
@@ -11,6 +28,118 @@ texture_margin_top = 7.0
 texture_margin_right = 7.0
 texture_margin_bottom = 7.0
 region_rect = Rect2(293, 5, 38, 38)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uquod"]
+texture = ExtResource("1_k8r76")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+region_rect = Rect2(293, 53, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4de72"]
+atlas = ExtResource("3_6e533")
+region = Rect2(10, 246, 12, 10)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2cweq"]
+texture = ExtResource("1_k8r76")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+region_rect = Rect2(293, 101, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gcvyo"]
+atlas = ExtResource("3_6e533")
+region = Rect2(10, 150, 12, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrihu"]
+atlas = ExtResource("3_6e533")
+region = Rect2(10, 374, 12, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egd42"]
+atlas = ExtResource("3_6e533")
+region = Rect2(10, 502, 12, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysljr"]
+atlas = ExtResource("4_4de72")
+region = Rect2(10, 342, 12, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_suxr8"]
+atlas = ExtResource("4_4de72")
+region = Rect2(10, 118, 12, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmdvm"]
+atlas = ExtResource("1_k8r76")
+region = Rect2(455, 37, 18, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xe7e"]
+atlas = ExtResource("11_rrqj4")
+region = Rect2(71, 54, 18, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ik06"]
+atlas = ExtResource("11_rrqj4")
+region = Rect2(71, 86, 18, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qndl6"]
+atlas = ExtResource("12_4xe7e")
+region = Rect2(1, 6, 14, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gg0y"]
+atlas = ExtResource("13_qndl6")
+region = Rect2(0, 0, 15, 22)
+
+[sub_resource type="Theme" id="Theme_qndl6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_av8bs"]
+texture = ExtResource("1_k8r76")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(10, 10, 28, 30)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rrqj4"]
+texture = ExtResource("1_k8r76")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(106, 10, 28, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nmdvm"]
+texture = ExtResource("1_k8r76")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(58, 10, 28, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qndl6"]
+texture = ExtResource("1_k8r76")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(11, 11, 26, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7gg0y"]
+texture = ExtResource("1_k8r76")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+region_rect = Rect2(293, 5, 38, 38)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0ik06"]
+texture = ExtResource("1_k8r76")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+region_rect = Rect2(293, 101, 38, 38)
+
+[sub_resource type="Theme" id="Theme_wqi5d"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k8r76"]
 texture = ExtResource("1_k8r76")
@@ -48,12 +177,21 @@ region_rect = Rect2(436, 82, 7, 12)
 texture = ExtResource("1_k8r76")
 region_rect = Rect2(420, 82, 7, 12)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4de72"]
-atlas = ExtResource("3_6e533")
-region = Rect2(10, 182, 12, 10)
-
 [node name="Tutorial" type="Control" unique_id=558600396]
+z_index = 1
 layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_vic77")
+
+[node name="BlurBackground" type="ColorRect" parent="." unique_id=471903393]
+material = SubResource("ShaderMaterial_rrqj4")
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -61,16 +199,943 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="Panel" parent="." unique_id=379151502]
+clip_contents = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.089
-anchor_right = 0.85
-anchor_bottom = 0.90000004
-offset_top = -0.08000183
+anchor_left = 0.503
+anchor_top = 0.53800005
+anchor_right = 0.503
+anchor_bottom = 0.53800005
+offset_left = -379.84003
+offset_top = -323.36005
+offset_right = 380.15997
+offset_bottom = 252.63995
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_xlqdv")
 
-[node name="Button" type="Button" parent="Panel" unique_id=889486184]
+[node name="Algemons2" type="Label" parent="Panel" unique_id=909693216]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 0
+offset_left = 288.0
+offset_top = 8.0
+offset_right = 464.0
+offset_bottom = 64.0
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_uquod")
+text = "GUIDE"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Algemons" type="VBoxContainer" parent="Panel" unique_id=1369702488]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.011000001
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.360001
+offset_top = 65.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -20
+
+[node name="Algemons" type="Label" parent="Panel/Algemons" unique_id=868110186]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 25
+text = "Algemons"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Panel/Algemons" unique_id=1790358626]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AlgemonsGridContainer" type="GridContainer" parent="Panel/Algemons/AspectRatioContainer" unique_id=245040889]
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 0
+columns = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer" unique_id=1269266686]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Addling" type="TextureRect" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer/CenterContainer" unique_id=653796493]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = SubResource("AtlasTexture_4de72")
+stretch_mode = 5
+
+[node name="Addling2" type="Label" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer/CenterContainer/Addling" unique_id=1322001155]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 0
+offset_left = -3.0
+offset_top = 137.0
+offset_right = 147.0
+offset_bottom = 177.0
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_2cweq")
+text = "Addling"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer2" type="CenterContainer" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer" unique_id=1596345073]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Subtron" type="TextureRect" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer/CenterContainer2" unique_id=1140543082]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = SubResource("AtlasTexture_gcvyo")
+stretch_mode = 5
+
+[node name="Subtron2" type="Label" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer/CenterContainer2/Subtron" unique_id=1933838450]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 0
+offset_top = 137.0
+offset_right = 150.0
+offset_bottom = 177.0
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_2cweq")
+text = "Subtron"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer3" type="CenterContainer" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer" unique_id=1333959960]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Multiplug" type="TextureRect" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer/CenterContainer3" unique_id=1497986843]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = SubResource("AtlasTexture_nrihu")
+stretch_mode = 5
+
+[node name="Multiplug2" type="Label" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer/CenterContainer3/Multiplug" unique_id=1086495379]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 137.0
+offset_right = 151.0
+offset_bottom = 180.0
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_2cweq")
+text = "Multiplug"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer4" type="CenterContainer" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer" unique_id=691838633]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Dividor" type="TextureRect" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer/CenterContainer4" unique_id=421528490]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = SubResource("AtlasTexture_egd42")
+stretch_mode = 5
+
+[node name="Dividor2" type="Label" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer/CenterContainer4/Dividor" unique_id=689376616]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 136.0
+offset_right = 155.0
+offset_bottom = 176.0
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_2cweq")
+text = "Dividor	"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer5" type="CenterContainer" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer" unique_id=1682397796]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Geomon" type="TextureRect" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer/CenterContainer5" unique_id=812856485]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = SubResource("AtlasTexture_ysljr")
+stretch_mode = 5
+
+[node name="Geomon2" type="Label" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer/CenterContainer5/Geomon" unique_id=467803604]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 0
+offset_top = 136.0
+offset_right = 150.0
+offset_bottom = 176.0
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_2cweq")
+text = "Geomon"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer6" type="CenterContainer" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer" unique_id=133797034]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Fractur" type="TextureRect" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer/CenterContainer6" unique_id=458205824]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = SubResource("AtlasTexture_suxr8")
+stretch_mode = 5
+
+[node name="Fractur2" type="Label" parent="Panel/Algemons/AspectRatioContainer/AlgemonsGridContainer/CenterContainer6/Fractur" unique_id=626246433]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 136.0
+offset_right = 151.0
+offset_bottom = 176.0
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_2cweq")
+text = "Fractur"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Badges" type="VBoxContainer" parent="Panel" unique_id=465843945]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.011000001
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.360001
+offset_top = 65.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -20
+
+[node name="Algemons" type="Label" parent="Panel/Badges" unique_id=1778361260]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 25
+text = "Badges"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Panel/Badges" unique_id=2034581205]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AlgemonsGridContainer" type="GridContainer" parent="Panel/Badges/AspectRatioContainer" unique_id=13559288]
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 0
+columns = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer" unique_id=166906945]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Addling" type="TextureRect" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer/CenterContainer" unique_id=1233002458]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = ExtResource("5_2cweq")
+stretch_mode = 5
+
+[node name="Addling2" type="Label" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer/CenterContainer/Addling" unique_id=1952546240]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 0
+offset_left = -3.0
+offset_top = 137.0
+offset_right = 147.0
+offset_bottom = 177.0
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_2cweq")
+text = "Addition"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer2" type="CenterContainer" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer" unique_id=1558301599]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Subtron" type="TextureRect" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer/CenterContainer2" unique_id=275909322]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = ExtResource("6_vic77")
+stretch_mode = 5
+
+[node name="Subtron2" type="Label" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer/CenterContainer2/Subtron" unique_id=2021697230]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 0
+offset_top = 137.0
+offset_right = 150.0
+offset_bottom = 177.0
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_2cweq")
+text = "Subtraction"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer3" type="CenterContainer" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer" unique_id=1170790009]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Multiplug" type="TextureRect" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer/CenterContainer3" unique_id=1227991137]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = ExtResource("7_2adkx")
+stretch_mode = 5
+
+[node name="Multiplug2" type="Label" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer/CenterContainer3/Multiplug" unique_id=1939301133]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 137.0
+offset_right = 151.0
+offset_bottom = 180.0
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxTexture_2cweq")
+text = "Multiplication"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer4" type="CenterContainer" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer" unique_id=340296537]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Dividor" type="TextureRect" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer/CenterContainer4" unique_id=1611881739]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = ExtResource("8_4xe7e")
+stretch_mode = 5
+
+[node name="Dividor2" type="Label" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer/CenterContainer4/Dividor" unique_id=74962188]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 136.0
+offset_right = 155.0
+offset_bottom = 176.0
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_2cweq")
+text = "Division"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer5" type="CenterContainer" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer" unique_id=869779005]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Geomon" type="TextureRect" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer/CenterContainer5" unique_id=840079373]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = ExtResource("9_qndl6")
+stretch_mode = 5
+
+[node name="Geomon2" type="Label" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer/CenterContainer5/Geomon" unique_id=691791254]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 0
+offset_top = 136.0
+offset_right = 150.0
+offset_bottom = 176.0
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_2cweq")
+text = "Geometry"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer6" type="CenterContainer" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer" unique_id=195107699]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Fractur" type="TextureRect" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer/CenterContainer6" unique_id=811541650]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = ExtResource("10_av8bs")
+stretch_mode = 5
+
+[node name="Fractur2" type="Label" parent="Panel/Badges/AspectRatioContainer/AlgemonsGridContainer/CenterContainer6/Fractur" unique_id=211704003]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 136.0
+offset_right = 151.0
+offset_bottom = 176.0
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_2cweq")
+text = "Fraction"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Controls" type="VBoxContainer" parent="Panel" unique_id=98378364]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.011000001
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.360001
+offset_top = 65.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -20
+
+[node name="Controls" type="Label" parent="Panel/Controls" unique_id=1939949632]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 25
+text = "Player Controls"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Panel/Controls" unique_id=1878037515]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AlgemonsGridContainer" type="GridContainer" parent="Panel/Controls/AspectRatioContainer" unique_id=1800248708]
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Panel/Controls/AspectRatioContainer/AlgemonsGridContainer" unique_id=1529161187]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Image" type="TextureRect" parent="Panel/Controls/AspectRatioContainer/AlgemonsGridContainer/CenterContainer" unique_id=424333410]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = SubResource("AtlasTexture_nmdvm")
+stretch_mode = 5
+
+[node name="CenterContainer2" type="CenterContainer" parent="Panel/Controls/AspectRatioContainer/AlgemonsGridContainer" unique_id=1435342202]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Label" type="Label" parent="Panel/Controls/AspectRatioContainer/AlgemonsGridContainer/CenterContainer2" unique_id=1556119771]
+custom_minimum_size = Vector2(300, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 35
+text = "Movement"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer3" type="CenterContainer" parent="Panel/Controls/AspectRatioContainer/AlgemonsGridContainer" unique_id=182334870]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Image" type="TextureRect" parent="Panel/Controls/AspectRatioContainer/AlgemonsGridContainer/CenterContainer3" unique_id=1418001281]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = SubResource("AtlasTexture_4xe7e")
+stretch_mode = 5
+
+[node name="CenterContainer4" type="CenterContainer" parent="Panel/Controls/AspectRatioContainer/AlgemonsGridContainer" unique_id=424379677]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Label" type="Label" parent="Panel/Controls/AspectRatioContainer/AlgemonsGridContainer/CenterContainer4" unique_id=1443247078]
+custom_minimum_size = Vector2(300, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 35
+text = "Attack/Interact"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer5" type="CenterContainer" parent="Panel/Controls/AspectRatioContainer/AlgemonsGridContainer" unique_id=806519118]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Image" type="TextureRect" parent="Panel/Controls/AspectRatioContainer/AlgemonsGridContainer/CenterContainer5" unique_id=1391364935]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = SubResource("AtlasTexture_0ik06")
+stretch_mode = 5
+
+[node name="CenterContainer6" type="CenterContainer" parent="Panel/Controls/AspectRatioContainer/AlgemonsGridContainer" unique_id=64432948]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Label" type="Label" parent="Panel/Controls/AspectRatioContainer/AlgemonsGridContainer/CenterContainer6" unique_id=753985567]
+custom_minimum_size = Vector2(300, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 35
+text = "Run"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Characters" type="VBoxContainer" parent="Panel" unique_id=1146336563]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.011000001
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.360001
+offset_top = 65.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -20
+
+[node name="Characters" type="Label" parent="Panel/Characters" unique_id=1469312253]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 25
+text = "Characters"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Panel/Characters" unique_id=597740350]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AlgemonsGridContainer" type="GridContainer" parent="Panel/Characters/AspectRatioContainer" unique_id=533972036]
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Panel/Characters/AspectRatioContainer/AlgemonsGridContainer" unique_id=620993028]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Image" type="TextureRect" parent="Panel/Characters/AspectRatioContainer/AlgemonsGridContainer/CenterContainer" unique_id=1400636039]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = SubResource("AtlasTexture_qndl6")
+stretch_mode = 5
+
+[node name="CenterContainer2" type="CenterContainer" parent="Panel/Characters/AspectRatioContainer/AlgemonsGridContainer" unique_id=614679626]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Label" type="Label" parent="Panel/Characters/AspectRatioContainer/AlgemonsGridContainer/CenterContainer2" unique_id=497481777]
+custom_minimum_size = Vector2(300, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 35
+text = "Player / You"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer3" type="CenterContainer" parent="Panel/Characters/AspectRatioContainer/AlgemonsGridContainer" unique_id=1713599246]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Image" type="TextureRect" parent="Panel/Characters/AspectRatioContainer/AlgemonsGridContainer/CenterContainer3" unique_id=1993842925]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = SubResource("AtlasTexture_7gg0y")
+stretch_mode = 5
+
+[node name="CenterContainer4" type="CenterContainer" parent="Panel/Characters/AspectRatioContainer/AlgemonsGridContainer" unique_id=839659661]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Label" type="Label" parent="Panel/Characters/AspectRatioContainer/AlgemonsGridContainer/CenterContainer4" unique_id=95293876]
+custom_minimum_size = Vector2(300, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 35
+text = "Professor Cal"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Quiz combat" type="VBoxContainer" parent="Panel" unique_id=266965676]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.011000001
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.360001
+offset_top = 80.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -20
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Panel/Quiz combat" unique_id=565850018]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AlgemonsGridContainer" type="GridContainer" parent="Panel/Quiz combat/AspectRatioContainer" unique_id=2031382166]
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 0
+
+[node name="CenterContainer" type="CenterContainer" parent="Panel/Quiz combat/AspectRatioContainer/AlgemonsGridContainer" unique_id=1136073690]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Image" type="TextureRect" parent="Panel/Quiz combat/AspectRatioContainer/AlgemonsGridContainer/CenterContainer" unique_id=1561237]
+custom_minimum_size = Vector2(600, 320)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+texture = ExtResource("15_qndl6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CenterContainer2" type="CenterContainer" parent="Panel/Quiz combat/AspectRatioContainer/AlgemonsGridContainer" unique_id=1211742748]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Label" type="Label" parent="Panel/Quiz combat/AspectRatioContainer/AlgemonsGridContainer/CenterContainer2" unique_id=1077658810]
+custom_minimum_size = Vector2(300, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 35
+text = "QUIZ COMBAT"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Quiz" type="VBoxContainer" parent="Panel" unique_id=1593334347]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.011000001
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.360001
+offset_top = 65.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -20
+
+[node name="UI" type="Label" parent="Panel/Quiz" unique_id=330336205]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 25
+text = "Quiz combat"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Panel/Quiz" unique_id=2073976223]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AlgemonsGridContainer" type="GridContainer" parent="Panel/Quiz/AspectRatioContainer" unique_id=1984996702]
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = -100
+columns = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer" unique_id=69385735]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Image" type="TextureRect" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer/CenterContainer" unique_id=629870760]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+stretch_mode = 5
+
+[node name="hintButon" type="Button" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer/CenterContainer/Image" unique_id=251466369]
+layout_mode = 0
+offset_top = 3.0
+offset_right = 176.0
+offset_bottom = 46.0
+theme = SubResource("Theme_qndl6")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_colors/font_disabled_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_av8bs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rrqj4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nmdvm")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_qndl6")
+disabled = true
+text = "HINT -10hp
+"
+autowrap_mode = 3
+
+[node name="CenterContainer2" type="CenterContainer" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer" unique_id=895967081]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Label" type="Label" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer/CenterContainer2" unique_id=1655140]
+custom_minimum_size = Vector2(400, 20)
+layout_mode = 2
+theme_override_constants/line_spacing = 10
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+text = "Only use a hint if you are completely stuck."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer3" type="CenterContainer" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer" unique_id=835623411]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Image" type="TextureRect" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer/CenterContainer3" unique_id=134286932]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+stretch_mode = 5
+
+[node name="hintButon4" type="Button" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer/CenterContainer3/Image" unique_id=1320453828]
+layout_mode = 0
+offset_left = -7.0
+offset_top = -3.0
+offset_right = 185.0
+offset_bottom = 58.0
+theme = SubResource("Theme_qndl6")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_colors/font_disabled_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_av8bs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rrqj4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nmdvm")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_7gg0y")
+disabled = true
+text = "
+"
+autowrap_mode = 3
+
+[node name="hintButon" type="Button" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer/CenterContainer3/Image" unique_id=1736995607]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 5.0
+offset_right = 50.0
+offset_bottom = 48.0
+theme = SubResource("Theme_qndl6")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_colors/font_disabled_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_av8bs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rrqj4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nmdvm")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_qndl6")
+disabled = true
+text = "1"
+autowrap_mode = 3
+
+[node name="hintButon2" type="Button" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer/CenterContainer3/Image" unique_id=1033736561]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 5.0
+offset_right = 115.0
+offset_bottom = 48.0
+theme = SubResource("Theme_qndl6")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_colors/font_disabled_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_av8bs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rrqj4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nmdvm")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_qndl6")
+disabled = true
+text = "2"
+autowrap_mode = 3
+
+[node name="hintButon3" type="Button" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer/CenterContainer3/Image" unique_id=1244989648]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 5.0
+offset_right = 176.0
+offset_bottom = 48.0
+theme = SubResource("Theme_qndl6")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_colors/font_disabled_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_av8bs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rrqj4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nmdvm")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_qndl6")
+disabled = true
+text = "3"
+autowrap_mode = 3
+
+[node name="CenterContainer4" type="CenterContainer" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer" unique_id=183869084]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Label" type="Label" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer/CenterContainer4" unique_id=767446878]
+custom_minimum_size = Vector2(400, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+text = "Read the question carefully, pick the best choice!"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CenterContainer5" type="CenterContainer" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer" unique_id=1070880845]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Image" type="TextureRect" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer/CenterContainer5" unique_id=671789984]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+stretch_mode = 5
+
+[node name="hintButon4" type="Button" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer/CenterContainer5/Image" unique_id=10105520]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 1.0
+offset_right = 185.0
+offset_bottom = 49.0
+theme = SubResource("Theme_qndl6")
+theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_colors/font_disabled_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_av8bs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rrqj4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nmdvm")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_0ik06")
+disabled = true
+text = "
+"
+autowrap_mode = 3
+
+[node name="labelHP" type="Label" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer/CenterContainer5/Image" unique_id=344424021]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.8
+offset_left = 1.0
+offset_top = 9.0
+offset_right = 27.0
+offset_bottom = 1.0
+theme = SubResource("Theme_wqi5d")
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+text = "HP / Timer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer6" type="CenterContainer" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer" unique_id=149033544]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Label" type="Label" parent="Panel/Quiz/AspectRatioContainer/AlgemonsGridContainer/CenterContainer6" unique_id=456718048]
+custom_minimum_size = Vector2(400, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_4de72")
+theme_override_font_sizes/font_size = 20
+text = "Keep your health and time full. Wrong answers and hints cost health—run out of time, and it's Game Over!"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Panel" unique_id=889486184]
+z_index = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -113,97 +1178,4 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_ysljr")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_suxr8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_wlew2")
 
-[node name="Algemons" type="Label" parent="Panel" unique_id=868110186]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.21400002
-anchor_top = 0.014
-anchor_right = 0.786
-anchor_bottom = 0.116000004
-offset_left = 0.25598145
-offset_top = -0.1760006
-offset_right = -0.25598145
-offset_bottom = 0.2559967
-theme_override_fonts/font = ExtResource("3_4de72")
-theme_override_font_sizes/font_size = 50
-text = "Algemons"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Addition" type="TextureRect" parent="Panel/Algemons" unique_id=653796493]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.125
-anchor_top = 1.067
-anchor_right = 0.125
-anchor_bottom = 3.0670002
-offset_top = 7.9799957
-offset_bottom = -0.020004272
-texture = SubResource("AtlasTexture_4de72")
-expand_mode = 1
-
-[node name="Addition2" type="TextureRect" parent="Panel/Algemons" unique_id=1140543082]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.37500003
-anchor_top = 1.067
-anchor_right = 0.625
-anchor_bottom = 3.0670002
-offset_left = -1.5258789e-05
-offset_top = 7.9799957
-offset_bottom = -0.020004272
-texture = SubResource("AtlasTexture_4de72")
-expand_mode = 1
-
-[node name="Addition3" type="TextureRect" parent="Panel/Algemons" unique_id=1497986843]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.87500006
-anchor_top = 1.067
-anchor_right = 1.125
-anchor_bottom = 3.0670002
-offset_left = -3.0517578e-05
-offset_top = 7.9799957
-offset_bottom = -0.020004272
-texture = SubResource("AtlasTexture_4de72")
-expand_mode = 1
-
-[node name="Addition4" type="TextureRect" parent="Panel/Algemons" unique_id=421528490]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.125
-anchor_top = 5.4670005
-anchor_right = 0.125
-anchor_bottom = 7.333
-offset_top = -0.020019531
-offset_bottom = 0.019989014
-texture = SubResource("AtlasTexture_4de72")
-expand_mode = 1
-
-[node name="Addition5" type="TextureRect" parent="Panel/Algemons" unique_id=812856485]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.125
-anchor_top = 1.067
-anchor_right = 0.125
-anchor_bottom = 3.0670002
-offset_left = 256.0
-offset_top = 263.97998
-offset_right = 256.0
-offset_bottom = 255.98
-texture = SubResource("AtlasTexture_4de72")
-expand_mode = 1
-
-[node name="Addition6" type="TextureRect" parent="Panel/Algemons" unique_id=458205824]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.125
-anchor_top = 1.067
-anchor_right = 0.125
-anchor_bottom = 3.0670002
-offset_left = 512.0
-offset_top = 263.97998
-offset_right = 512.0
-offset_bottom = 255.98
-texture = SubResource("AtlasTexture_4de72")
-expand_mode = 1
+[connection signal="pressed" from="Panel/BackButton" to="." method="_on_back_button_pressed"]

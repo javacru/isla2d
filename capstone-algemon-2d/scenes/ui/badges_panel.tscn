@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="1_d0o60"]
 [ext_resource type="Script" uid="uid://b6y0sjciglr4b" path="res://scenes/ui/badges_panel.gd" id="1_sgvl0"]
+[ext_resource type="Shader" uid="uid://b17j1gpeapi43" path="res://scenes/ui/ingame_menu.gdshader" id="2_k63x1"]
 [ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_sgvl0"]
 [ext_resource type="Texture2D" uid="uid://dl5ftaupdumo6" path="res://assets/Badges/Addition_badge.png" id="3_k63x1"]
 [ext_resource type="Texture2D" uid="uid://4507mm26whli" path="res://assets/Badges/Subtraction_badge.png" id="4_oeyv3"]
@@ -9,6 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://lrjn4q6m2x4k" path="res://assets/Badges/Division_badge.png" id="6_fiioh"]
 [ext_resource type="Texture2D" uid="uid://ca85coaksiixi" path="res://assets/Badges/Fraction_badge.png" id="7_q538t"]
 [ext_resource type="Texture2D" uid="uid://du2kt7t1bnid7" path="res://assets/Badges/Geometry_badge.png" id="8_l6yhu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oeyv3"]
+shader = ExtResource("2_k63x1")
+shader_parameter/blur_amount = 2.5
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pfvy7"]
 texture = ExtResource("1_d0o60")
@@ -39,6 +44,15 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_sgvl0")
+
+[node name="BlurBackground" type="ColorRect" parent="." unique_id=1061702141]
+material = SubResource("ShaderMaterial_oeyv3")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Panel" type="Panel" parent="." unique_id=88235300]
 layout_mode = 1

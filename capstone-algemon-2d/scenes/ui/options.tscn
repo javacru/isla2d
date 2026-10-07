@@ -48,6 +48,24 @@ region_rect = Rect2(274, 210, 92, 28)
 texture = ExtResource("1_lr2b1")
 region_rect = Rect2(274, 178, 92, 28)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l4ffv"]
+load_path = "res://.godot/imported/basic_ui_sprites.png-f1365ff47f1f008f610f3c558cf47256.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h7yhf"]
+texture = SubResource("CompressedTexture2D_l4ffv")
+region_rect = Rect2(275, 178, 90, 27)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hhwow"]
+load_path = "res://.godot/imported/basic_ui_sprites.png-f1365ff47f1f008f610f3c558cf47256.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ghja5"]
+texture = SubResource("CompressedTexture2D_hhwow")
+region_rect = Rect2(274, 212, 92, 26)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cikbk"]
+texture = ExtResource("1_lr2b1")
+region_rect = Rect2(275, 178, 90, 27)
+
 [node name="Options" type="Control" unique_id=662507121]
 layout_mode = 3
 anchors_preset = 15
@@ -204,4 +222,26 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_b0jeg")
 theme_override_styles/hover = SubResource("StyleBoxTexture_epl0h")
 text = "Update"
 
+[node name="Logout" type="Button" parent="." unique_id=1332667016]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45100003
+anchor_top = 0.72200006
+anchor_right = 0.551
+anchor_bottom = 0.77800006
+offset_left = -0.2800293
+offset_top = 0.15997314
+offset_right = -0.2800293
+offset_bottom = 0.8399658
+theme_override_colors/font_color = Color(0.93670046, 0.29337206, 0.3574912, 1)
+theme_override_fonts/font = ExtResource("2_l4ffv")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_h7yhf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ghja5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_cikbk")
+action_mode = 0
+text = "Logout"
+icon_alignment = 1
+
 [connection signal="pressed" from="menuPanel/SyncButton" to="." method="_on_sync_button_pressed"]
+[connection signal="pressed" from="Logout" to="." method="_on_logout_pressed"]

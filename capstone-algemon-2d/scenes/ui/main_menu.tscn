@@ -7,8 +7,9 @@
 [ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="3_m1kxf"]
 [ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="4_x2yvf"]
 [ext_resource type="PackedScene" uid="uid://drhdtinp8kf87" path="res://scenes/ui/options.tscn" id="7_btxxm"]
+[ext_resource type="PackedScene" uid="uid://bioomyhiqs6yp" path="res://scenes/ui/terms_and_condition.tscn" id="8_wb0q5"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uhagc"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q85j6"]
 texture = ExtResource("4_x2yvf")
 texture_margin_left = 6.0
 texture_margin_top = 6.0
@@ -31,6 +32,38 @@ texture_margin_top = 4.0
 texture_margin_right = 6.0
 texture_margin_bottom = 8.0
 region_rect = Rect2(274, 178, 92, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uhagc"]
+texture = ExtResource("4_x2yvf")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(274, 178, 92, 28)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8g5eo"]
+texture = ExtResource("4_x2yvf")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(709, 196, 22, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7suek"]
+texture = ExtResource("4_x2yvf")
+texture_margin_left = 4.0
+texture_margin_top = 6.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(741, 196, 22, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_otr3d"]
+texture = ExtResource("4_x2yvf")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+region_rect = Rect2(709, 196, 22, 24)
 
 [node name="Main menu" type="Control" unique_id=639662444]
 layout_mode = 3
@@ -80,11 +113,12 @@ scale = Vector2(0.15, 0.15)
 texture = ExtResource("2_1g8jr")
 
 [node name="Start Game" type="Button" parent="VBoxContainer" unique_id=40102641]
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
 theme_override_fonts/font = ExtResource("3_m1kxf")
 theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxTexture_uhagc")
+theme_override_styles/normal = SubResource("StyleBoxTexture_q85j6")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_btxxm")
 theme_override_styles/hover = SubResource("StyleBoxTexture_wb0q5")
 action_mode = 0
@@ -92,6 +126,7 @@ text = ">PLAY GAME<"
 icon_alignment = 1
 
 [node name="Options" type="Button" parent="VBoxContainer" unique_id=1893726704]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
 theme_override_fonts/font = ExtResource("3_m1kxf")
@@ -104,6 +139,7 @@ text = "Options"
 icon_alignment = 1
 
 [node name="Logout" type="Button" parent="VBoxContainer" unique_id=1084895587]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.41960785, 0.29411766, 0.35686275, 1)
 theme_override_fonts/font = ExtResource("3_m1kxf")
@@ -119,6 +155,27 @@ icon_alignment = 1
 visible = false
 layout_mode = 1
 
+[node name="TermsAndConditionButton" type="Button" parent="." unique_id=2069171969]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -80.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_8g5eo")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7suek")
+theme_override_styles/hover = SubResource("StyleBoxTexture_otr3d")
+
+[node name="TermsAndCondition" parent="." unique_id=625955942 instance=ExtResource("8_wb0q5")]
+layout_mode = 1
+
 [connection signal="pressed" from="VBoxContainer/Start Game" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="VBoxContainer/Logout" to="." method="_on_logout_pressed"]
+[connection signal="pressed" from="TermsAndConditionButton" to="." method="_on_terms_and_condition_button_pressed"]

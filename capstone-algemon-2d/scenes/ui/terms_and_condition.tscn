@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://bioomyhiqs6yp"]
+
+[ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="1_40dui"]
+[ext_resource type="Script" uid="uid://ciu0tbhhrc314" path="res://scenes/ui/terms_and_condition.gd" id="1_hntcp"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_40dui"]
+texture = ExtResource("1_40dui")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+region_rect = Rect2(293, 53, 38, 38)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7wj7f"]
+texture = ExtResource("1_40dui")
+region_rect = Rect2(451, 162, 10, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hntcp"]
+texture = ExtResource("1_40dui")
+region_rect = Rect2(467, 162, 10, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_prbfu"]
+texture = ExtResource("1_40dui")
+region_rect = Rect2(451, 162, 10, 12)
+
+[node name="TermsAndCondition" type="Control" unique_id=625955942]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hntcp")
+
+[node name="Panel" type="Panel" parent="." unique_id=734308724]
+custom_minimum_size = Vector2(500, 530)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -512.0
+offset_top = -304.0
+offset_right = 512.0
+offset_bottom = 288.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_40dui")
+
+[node name="ColorRect" type="ColorRect" parent="Panel" unique_id=577345618]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 72.0
+offset_right = -64.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1628935499]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -465.0
+offset_top = -242.5
+offset_right = 465.0
+offset_bottom = 242.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel/MarginContainer" unique_id=1384623447]
+custom_minimum_size = Vector2(870, 425)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center][font_size=28][b]Terms and Conditions for Parents and Guardians[/b][/font_size][/center]
+[center][font_size=22][b]I.S.L.A.[/b][/font_size][/center]
+
+[center][color=#888888]Last Updated: September 28, 2026[/color][/center]
+
+[font_size=20][b]AGREEMENT TO TERMS[/b][/font_size]
+
+Because I.S.L.A. (Instructional Sipnayan Learning Adventure) is designed specifically for Grade 3 students, these Terms and Conditions are directed at you—the parent or legal guardian.
+
+Minors cannot legally consent to legal agreements. By permitting your child to access and play the I.S.L.A. mobile application, you agree to be bound by these terms on their behalf.
+
+If you do not agree with these terms, you must ensure your child discontinues use of the platform.
+
+[font_size=20][b]ACCOUNT SETUP AND LRN USAGE[/b][/font_size]
+
+You do not need to register or create an account for your child. All access to I.S.L.A. is set up directly by your child's teachers or school administrators.
+
+The school issues login credentials tied directly to your child's official Learner Reference Number (LRN). This ensures that your child's progress is accurately mapped to their real-world academic profile.
+
+You and your child are responsible for keeping these login details private to prevent others from accessing your child's educational records.
+
+[font_size=20][b]DATA COLLECTION AND TEACHER DASHBOARD[/b][/font_size]
+
+I.S.L.A. is not just a game; it is an assessment tool.
+
+As your child plays, the application continuously records their math problem accuracy, the levels they complete, and the time they spend on specific modules.
+
+You acknowledge that this gameplay data is not private from your child's school. It synchronizes via a secure cloud database directly to a web-based analytics portal.
+
+Authorized teachers use this dashboard to monitor your child's performance, identify areas where they might be struggling, and adjust their teaching strategies accordingly.
+
+[font_size=20][b]COMPLIANCE WITH THE DATA PRIVACY ACT OF 2012[/b][/font_size]
+
+We are committed to protecting your child’s information in strict compliance with the Data Privacy Act of 2012 (Republic Act No. 10173) of the Philippines.
+
+Under this law:
+
+[b]• Roles:[/b] Your child's school acts as the Personal Information Controller (PIC), as they determine the purpose of collecting the LRN and academic data. The developers of I.S.L.A. act as the Personal Information Processor (PIP), managing and securing the cloud database on the school's behalf.
+
+[b]• Consent:[/b] By allowing your child to use school-issued credentials to access I.S.L.A., you are granting explicit consent for the collection and processing of their educational data for academic assessment purposes.
+
+[b]• Your Rights as a Data Subject:[/b] As a parent or guardian acting on behalf of a minor, you have the right to be informed about how your child's data is processed, the right to access the data being collected, the right to object to processing outside of its educational scope, and the right to request the erasure of the data once it is no longer needed for academic evaluation.
+
+[font_size=20][b]PRIVACY AND SECURITY[/b][/font_size]
+
+We treat your child's LRN and gameplay metrics as sensitive personal information.
+
+We deploy industry-standard technical, organizational, and physical security measures to protect this data from unauthorized access or breaches.
+
+We do not sell this data to third parties, nor do we use it for advertising or marketing. Access to the analytics dashboard is strictly limited to authorized educational personnel.
+
+[font_size=20][b]ACCEPTABLE USE AND SUPERVISION[/b][/font_size]
+
+As the parent or guardian, you agree to monitor your child's use of the platform to ensure it is used solely for its intended educational purpose.
+
+You must ensure your child does not attempt to:
+
+[b]•[/b] Manipulate the game's scoring systems
+
+[b]•[/b] Bypass authentication screens
+
+[b]•[/b] Access the accounts of other students
+
+[b]•[/b] Reverse-engineer the application
+
+[font_size=20][b]INTELLECTUAL PROPERTY[/b][/font_size]
+
+The I.S.L.A. application, including its game design, characters, source code, artwork, and educational modules, is our proprietary property.
+
+The game is provided for your child's personal, educational use. You may not copy, distribute, sell, or modify any part of the application without our explicit written permission.
+
+[font_size=20][b]MODIFICATIONS AND AVAILABILITY[/b][/font_size]
+
+We routinely update the game to introduce new math modules, fix bugs, or improve the interface.
+
+We cannot guarantee the platform will be online at all times, as cloud databases and servers occasionally require maintenance.
+
+We reserve the right to modify these terms as the platform evolves, and continued use of the game constitutes your acceptance of any updates.
+
+[font_size=20][b]DISCLAIMER AND LIMITATION OF LIABILITY[/b][/font_size]
+
+I.S.L.A. is provided on an as-is basis as a supplemental educational tool.
+
+While we use secure infrastructure to sync your child's progress, we are not liable for data loss, network interruptions, or specific academic outcomes resulting from the use of the game.
+
+In no event will we be liable for any indirect or incidental damages arising from your child's use of the platform.
+
+[font_size=20][b]GOVERNING LAW[/b][/font_size]
+
+These Terms and Conditions are governed by and construed in accordance with the laws of the Republic of the Philippines.
+
+[font_size=20][b]CONTACT INFORMATION[/b][/font_size]
+
+To exercise your rights under the Data Privacy Act, such as requesting access to or deletion of your child's data, please contact your school administrator first, as they are the Personal Information Controller.
+
+For technical inquiries, you may reach the developers at:
+
+[center][color=#80c8ff][cruz.356801@caloocan.sti.edu.ph][/color][/center]
+"
+tab_size = 1
+
+[node name="ExitButton" type="Button" parent="Panel" unique_id=1946797456]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 72.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_7wj7f")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hntcp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_prbfu")
+
+[connection signal="pressed" from="Panel/ExitButton" to="." method="_on_exit_button_pressed"]

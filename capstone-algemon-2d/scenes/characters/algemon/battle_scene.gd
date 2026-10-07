@@ -352,19 +352,23 @@ func get_accuracy() -> float:
 	return float(correct_answers) / float(total) * 100.0
 
 ## Adds this battle's score into the island results.
-func save_battle_results(_won: bool):
+func save_battle_results(won: bool):
 	var time_taken = get_battle_time()
-	var _accuracy = get_accuracy()
-	var key = get_subject_key()
+	_record_subject_analytics(time_taken)
+	if won:
+		_record_island_progress(time_taken)
 
-	# update subject specific record
+## Always records analytics, win or lose.
+func _record_subject_analytics(time_taken: float) -> void:
+	var key = get_subject_key()
 	GlobalData.subject_records[key]["correct"] += correct_answers
 	GlobalData.subject_records[key]["total"] += correct_answers + incorrect_answers + timeouts
 	GlobalData.subject_records[key]["hints"] += hints_used
 	GlobalData.subject_records[key]["timeouts"] += timeouts
 	GlobalData.subject_records[key]["time"] += time_taken
 
-	# update island totals
+## Only counted toward the island stars when the battle is actually won.
+func _record_island_progress(time_taken: float) -> void:
 	GlobalData.island_correct_answers += correct_answers
 	GlobalData.island_total_questions += correct_answers + incorrect_answers + timeouts
 	GlobalData.island_hints_used += hints_used

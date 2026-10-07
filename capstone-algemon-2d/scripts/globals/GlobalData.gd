@@ -1,7 +1,9 @@
 extends Node
 
+const SETTINGS_PATH := "user://settings.cfg"
 signal quest_updated
 signal quest_completed
+signal badge_unlocked(island: String)
 
 var last_scene: String = ""
 var last_position: Vector2 = Vector2.ZERO
@@ -22,6 +24,7 @@ var music_volume: float = 1.0
 var battle_stats: Array = []
 var battle_return_scene: String = "" 
 var safe_zone_intro_seen: bool = false
+var terms_and_conditions_seen: bool = false
 
 var addition_island_welcomed := false
 var addition_island_started := false
@@ -30,16 +33,19 @@ var medium_addling_defeated_count: int = 0
 var hard_addling_defeated_count: int = 0
 
 var subtraction_island_welcomed := false
-
 var multiplication_island_welcomed := false
-
 var division_island_welcomed := false
-
 var fraction_island_welcomed := false
-
 var geometry_island_welcomed := false
 
+const SAFE_ZONE_SCENE_PATH := "res://scenes/objects/Maps/Numerina Village/safe_zone.tscn"
+const TRIAL_SIGN_TARGET_POSITION := Vector2(24, 288)
+const CHAPTER_1_SIGN_TARGET_POSITION := Vector2(0, -568)
 
+var quest_marker_ref: Node = null
+var quest_marker_target_scene: String = SAFE_ZONE_SCENE_PATH
+var quest_marker_target_position: Vector2 = TRIAL_SIGN_TARGET_POSITION
+var pending_badge_unlocks: Array[String] = []
 var subject_records: Dictionary = {
 	"addition_easy": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
 	"addition_medium": { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 },
@@ -99,8 +105,86 @@ var _session_start_time: float = 0.0
 func _ready() -> void:
 	_session_start_time = Time.get_ticks_msec() / 1000.0
 	get_tree().node_added.connect(_on_node_added)
+	_load_terms_seen()
 	SaveManager.load_save()
 	call_deferred("apply_audio_settings")
+
+func _load_terms_seen() -> void:
+	var config = ConfigFile.new()
+	if config.load(SETTINGS_PATH) == OK:
+		terms_and_conditions_seen = config.get_value("player", "terms_seen", false)
+
+func mark_terms_seen() -> void:
+	terms_and_conditions_seen = true
+	var config = ConfigFile.new()
+	config.load(SETTINGS_PATH) # keep any other saved settings
+	config.set_value("player", "terms_seen", true)
+	config.save(SETTINGS_PATH)
+
+func set_quest_marker_target(scene_path: String, target_position: Vector2) -> void:
+	quest_marker_target_scene = scene_path
+	quest_marker_target_position = target_position
+	if is_instance_valid(quest_marker_ref) and quest_marker_ref.has_method("set_quest_target"):
+		quest_marker_ref.set_quest_target(scene_path, target_position)
+
+func clear_quest_marker_target() -> void:
+	set_quest_marker_target("", Vector2.ZERO)
+	
+func reset_save_data() -> void:
+	last_scene = ""
+	last_position = Vector2.ZERO
+	algemon_position = Vector2.ZERO
+	algemon_defeated = false
+	defeated_algemon_positions = []
+	battle_file = ""
+	algemon_states = {}
+	algemon_id = []
+	algemon_defeated_count = 0
+	algemon_path = ""
+	defeated_algemon_ids = []
+	signage_survivors = {}
+	current_island = "numerina"
+	defeated_slime_positions = []
+	sound_volume = 1.0
+	music_volume = 1.0
+	battle_stats = []
+	battle_return_scene = ""
+	safe_zone_intro_seen = false
+	addition_island_welcomed = false
+	addition_island_started = false
+	easy_addling_defeated_count = 0
+	medium_addling_defeated_count = 0
+	hard_addling_defeated_count = 0
+	subtraction_island_welcomed = false
+	multiplication_island_welcomed = false
+	division_island_welcomed = false
+	fraction_island_welcomed = false
+	geometry_island_welcomed = false
+	set_quest_marker_target(SAFE_ZONE_SCENE_PATH, TRIAL_SIGN_TARGET_POSITION)
+	pending_badge_unlocks = []
+	for subject in subject_records:
+		subject_records[subject] = { "correct": 0, "total": 0, "hints": 0, "timeouts": 0, "time": 0.0 }
+	island_correct_answers = 0
+	island_total_questions = 0
+	island_hints_used = 0
+	island_timeouts = 0
+	island_time_taken = 0.0
+	island_stars = 0
+	island_time = 0.0
+	island_algemon_total = 0
+	current_quest = {}
+	completed_quests = {}
+	unlocked_badges = {
+		"Addition": false,
+		"Subtraction": false,
+		"Multiplication": false,
+		"Division": false,
+		"Fraction": false,
+		"Geometry": false,
+	}
+	total_playtime_seconds = 0.0
+	_session_start_time = Time.get_ticks_msec() / 1000.0
+	apply_audio_settings()
 
 func get_total_playtime() -> float:
 	return total_playtime_seconds + (Time.get_ticks_msec() / 1000.0 - _session_start_time)
@@ -255,8 +339,11 @@ var unlocked_badges: Dictionary = {
 }
 
 func unlock_badge(island: String) -> void:
-	if unlocked_badges.has(island):
+	if unlocked_badges.has(island) and not unlocked_badges[island]:
 		unlocked_badges[island] = true
+		pending_badge_unlocks.append(island)
+		SaveManager.save()
+		badge_unlocked.emit(island)
 
 func is_badge_unlocked(island: String) -> bool:
 	return unlocked_badges.get(island, false)

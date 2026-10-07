@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://df2peypkqo1rv" path="res://assets/audio/sfx_walking.mp3" id="6_6avc5"]
 [ext_resource type="Script" uid="uid://vh0eyc6v1din" path="res://scenes/characters/player/attack_state.gd" id="7_42irl"]
 [ext_resource type="Texture2D" uid="uid://c2vhy0xocgy28" path="res://assets/light.png" id="8_xuses"]
+[ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="10_3xnwo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6nfx3"]
 atlas = ExtResource("1_7uws0")
@@ -390,3 +391,15 @@ limit_smoothed = true
 position_smoothing_enabled = true
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
+
+[node name="DistanceLabel" type="Label" parent="." unique_id=1173136967]
+offset_left = -64.0
+offset_top = 8.0
+offset_right = 64.0
+offset_bottom = 24.0
+theme_override_fonts/font = ExtResource("10_3xnwo")
+theme_override_font_sizes/font_size = 12
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

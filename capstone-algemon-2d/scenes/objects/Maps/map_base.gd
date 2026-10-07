@@ -27,7 +27,7 @@ func _ready():
 				break
 	call_deferred("_check_defeated_algemons")
 	get_tree().set_auto_accept_quit(false)
-
+	
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		GlobalData.total_playtime_seconds = GlobalData.get_total_playtime()

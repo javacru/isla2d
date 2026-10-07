@@ -29,7 +29,6 @@ func _set_hud_visible(value: bool):
 	touch_controls.visible = value
 	stamina_bar.visible = value
 
-	
 func on_chapter_closed():
 	chapter_selection.hide()
 	_set_hud_visible(true)

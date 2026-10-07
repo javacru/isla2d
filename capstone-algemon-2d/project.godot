@@ -10,11 +10,13 @@ config_version=5
 
 [application]
 
-config/name="Algemon"
-config/description="A 2D Island adventure game for enchancing Math skills"
-config/version="1.2"
+config/name="I.S.L.A."
+config/description="A 2D Island adventure game for practicing Mathematics"
+config/version="1.3"
 run/main_scene="uid://cemcg2gwr6djd"
 config/features=PackedStringArray("4.6", "Mobile")
+config/icon="uid://byeguncovnvd"
+config/windows_native_icon="res://assets/ui/islaicon.ico"
 
 [audio]
 
@@ -31,7 +33,7 @@ QuestionsSync="*uid://dedvqqscf3mrp"
 
 [display]
 
-window/size/viewport_width=1280
+window/size/viewport_width=1600
 window/size/viewport_height=720
 
 [dotnet]

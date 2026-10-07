@@ -1,6 +1,8 @@
 extends Control
 
 func _ready():
+	if GlobalData.terms_and_conditions_seen:
+		$TermsAndCondition.hide()
 	TransitionManager.fade_in()
 	$Options.visible = false
 func _on_start_game_pressed() -> void:
@@ -17,3 +19,6 @@ func _on_logout_pressed() -> void:
 	config.set_value("auth", "stay_logged_out", true)
 	config.save("user://auth.cfg")
 	TransitionManager.fade_to("res://scenes/ui/authentication.tscn")
+
+func _on_terms_and_condition_button_pressed() -> void:
+	$TermsAndCondition.visible = true

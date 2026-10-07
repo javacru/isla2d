@@ -2,8 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://b84exkrdvog7b" path="res://assets/ui/basic_ui_sprites.png" id="1_ms88n"]
 [ext_resource type="Script" uid="uid://c6qvck32ustlt" path="res://scenes/ui/ingame_menu.gd" id="1_xpr0l"]
+[ext_resource type="Shader" uid="uid://b17j1gpeapi43" path="res://scenes/ui/ingame_menu.gdshader" id="2_27ixc"]
 [ext_resource type="FontFile" uid="uid://lksw1l66qu83" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_aw6v6"]
 [ext_resource type="PackedScene" uid="uid://drhdtinp8kf87" path="res://scenes/ui/options.tscn" id="4_nitjr"]
+[ext_resource type="PackedScene" uid="uid://k06fo4qo4ybw" path="res://scenes/ui/tutorial.tscn" id="5_ro13r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0omvc"]
+shader = ExtResource("2_27ixc")
+shader_parameter/blur_amount = 2.5
 
 [sub_resource type="Theme" id="Theme_aw6v6"]
 
@@ -14,6 +20,18 @@ texture_margin_top = 7.0
 texture_margin_right = 7.0
 texture_margin_bottom = 7.0
 region_rect = Rect2(293, 5, 38, 38)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0omvc"]
+texture = ExtResource("1_ms88n")
+region_rect = Rect2(836, 132, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5romy"]
+texture = ExtResource("1_ms88n")
+region_rect = Rect2(868, 134, 24, 22)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_47v46"]
+texture = ExtResource("1_ms88n")
+region_rect = Rect2(836, 132, 24, 24)
 
 [sub_resource type="Theme" id="Theme_nitjr"]
 
@@ -38,6 +56,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_xpr0l")
 
+[node name="BlurBackground" type="ColorRect" parent="." unique_id=2132850564]
+material = SubResource("ShaderMaterial_0omvc")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="menuPanel" type="Panel" parent="." unique_id=353385063]
 layout_mode = 1
 anchors_preset = 8
@@ -53,6 +80,20 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_aw6v6")
 theme_override_styles/panel = SubResource("StyleBoxTexture_xpr0l")
+
+[node name="BackButton" type="Button" parent="menuPanel" unique_id=828972201]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -112.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 112.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_0omvc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5romy")
+theme_override_styles/hover = SubResource("StyleBoxTexture_47v46")
 
 [node name="Options" type="Button" parent="menuPanel" unique_id=77075526]
 layout_mode = 1
@@ -74,7 +115,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_27ixc")
 theme_override_styles/hover = SubResource("StyleBoxTexture_nitjr")
 text = "Options"
 
-[node name="LogoutButton" type="Button" parent="menuPanel" unique_id=25010018]
+[node name="MenuButton" type="Button" parent="menuPanel" unique_id=25010018]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -95,6 +136,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_nitjr")
 text = "MAIN MENU"
 
 [node name="Reset" type="Button" parent="menuPanel" unique_id=1738890915]
+visible = false
 layout_mode = 0
 offset_left = 120.0
 offset_top = 464.0
@@ -120,7 +162,7 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxTexture_ro13r")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_27ixc")
 theme_override_styles/hover = SubResource("StyleBoxTexture_nitjr")
-text = "Tutorial"
+text = "HELP / GUIDE"
 
 [node name="Label" type="Label" parent="menuPanel" unique_id=205643962]
 layout_mode = 0
@@ -158,6 +200,12 @@ text = "Return to Numerina"
 visible = false
 layout_mode = 1
 
-[connection signal="pressed" from="menuPanel/LogoutButton" to="." method="_on_logout_button_pressed"]
+[node name="Tutorial" parent="." unique_id=558600396 instance=ExtResource("5_ro13r")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="menuPanel/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="menuPanel/MenuButton" to="." method="_on_return_menu_button_pressed"]
 [connection signal="pressed" from="menuPanel/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="menuPanel/TutorialButton" to="." method="_on_tutorial_button_pressed"]
 [connection signal="pressed" from="menuPanel/ReturnButton" to="." method="_on_return_button_pressed"]
